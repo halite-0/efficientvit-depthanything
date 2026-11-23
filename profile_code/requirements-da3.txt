@@ -1,0 +1,46 @@
+# Depth Anything 3 — inference/profiling dependencies for a plain venv.
+#
+# Python 3.11 or 3.12 (DA3 declares requires-python ">=3.9, <=3.13").
+# Create the venv, then install torch with the CUDA build that matches the
+# cluster driver *before* this file, e.g.:
+#
+#   python3.11 -m venv ~/venvs/da3
+#   source ~/venvs/da3/bin/activate
+#   pip install -U pip wheel
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements-da3.txt
+#   pip install -e /path/to/Depth-Anything-3 --no-deps
+#
+# The torch lines below are only a fallback; an already-installed torch
+# satisfies them and is left untouched.
+
+torch>=2.4
+torchvision>=0.19
+
+# --- required at `import depth_anything_3.api` --------------------------------
+numpy>=1.26,<2
+pillow>=10
+opencv-python-headless>=4.9,<5     # GUI build needs libGL/Qt -> breaks on compute nodes
+einops>=0.7
+huggingface_hub>=0.23
+safetensors>=0.4
+omegaconf>=2.3
+addict>=2.4                        # depth_anything_3.bench / Dict helper (missing from pyproject)
+moviepy==1.0.3                     # gs.py imports moviepy.editor; 2.x removed it
+pycolmap>=0.6                      # export/colmap.py
+trimesh>=4.0                       # export/glb.py
+imageio>=2.34
+evo>=1.25                          # utils/pose_align.py
+scipy>=1.11
+tqdm>=4.66
+requests>=2.31
+typer>=0.9
+e3nn>=0.5
+plyfile>=1.0
+
+# --- optional -----------------------------------------------------------------
+# fastapi>=0.110                   # depth_anything_3.services
+# uvicorn>=0.29
+# open3d>=0.18                     # depth_anything_3.bench (DTU/ETH3D evaluation)
+# pillow_heif>=0.16                # HEIF inputs
+# gsplat                          # only for infer_gs=True (install from git per pyproject)
