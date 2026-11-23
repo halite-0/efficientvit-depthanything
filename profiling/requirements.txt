@@ -1,0 +1,21 @@
+# Dependencies for profile_da3.py (install torch + torchvision first, matching your CUDA).
+numpy<2
+moviepy<2          # DA3 imports moviepy.editor, removed in moviepy 2
+addict             # used by DA3 but missing from its requirements.txt
+scipy              # same
+omegaconf
+einops
+opencv-python-headless
+pillow
+pillow_heif
+safetensors
+huggingface_hub
+imageio
+matplotlib
+tqdm
+trimesh
+plyfile
+pycolmap
+open3d
+evo
+e3nn
