@@ -19,7 +19,7 @@
 set -euo pipefail
 
 # ---- settings (override via environment variables when submitting) ----
-DATA_ROOT="${DATA_ROOT:?set DATA_ROOT=/path/to/scannetpp}"
+DATA_ROOT="${DATA_ROOT:-/home/joycequ/dataset/scannetpp}"
 DATASET="${DATASET:-scannetpp-da3}"       # or: scannetpp | generic
 MODEL="${MODEL:-depth-anything/DA3-LARGE}" # HF id or local checkpoint dir
 VIEWS="${VIEWS:-1 4 16 50 100}"
