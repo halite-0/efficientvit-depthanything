@@ -33,7 +33,18 @@ cd "$REPO/profiling"
 mkdir -p logs results
 
 # ---- environment (edit if you use `module load` + venv instead of conda) ----
-source "$CONDA_ROOT/bin/activate" "$CONDA_ENV"
+# Pick ONE by setting a variable at submit time (or edit the default below):
+#   VENV=/path/to/venv                  -> sources $VENV/bin/activate
+#   CONDA_ROOT=/path/to/conda  (+ CONDA_ENV=name)
+#   MODULES="python/3.10 cuda"          -> `module load` these first (run before activation)
+if [ -n "${MODULES:-}" ]; then module load $MODULES; fi
+if [ -n "${VENV:-}" ]; then
+  source "$VENV/bin/activate"
+elif [ -f "$CONDA_ROOT/bin/activate" ]; then
+  source "$CONDA_ROOT/bin/activate" "$CONDA_ENV"
+else
+  echo "!! no environment found: set VENV=... or CONDA_ROOT=... (see comments)" >&2; exit 1
+fi
 
 echo "== node: $(hostname)  date: $(date)"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
