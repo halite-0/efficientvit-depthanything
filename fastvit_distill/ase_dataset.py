@@ -35,6 +35,17 @@ INVALID_DEPTH_MM = (0, 65535)
 SPLITS = ("train", "val", "test")
 MAX_FRAMES_PER_SCENE = 100
 
+# make_calibration.py saves its files here, next to this script.
+CALIBRATION_DIR = Path(__file__).resolve().parent / "calibration"
+
+
+def calibration_path(size: int, focal: float | None = None) -> Path:
+    """
+    Return where the saved camera mapping for these settings belongs.
+    """
+    name = "native" if focal is None else str(float(focal))
+    return CALIBRATION_DIR / f"ase_pinhole_{size}_{name}.npz"
+
 
 def scene_split(scene_id: int) -> str:
     """
@@ -119,13 +130,52 @@ class FisheyeToPinhole:
     """
     Resample ASE fisheye images to a centered square pinhole camera.
 
-    Aria's camera model is evaluated once per output pixel at startup. After
-    that, each image needs only one grid_sample call.
+    The mapping comes from a file saved by make_calibration.py, if there is one
+    for these settings. Otherwise, it's calculated with projectaria_tools. That
+    package can't be installed alongside DA3, so the DA3 environment needs the
+    saved file. Each image then needs only one grid_sample call.
     """
 
-    def __init__(self, size: int, focal: float | None = None):
-        # imported here so the file helpers above work without projectaria_tools.
-        from projectaria_tools.projects.ase import get_ase_rgb_calibration
+    def __init__(self, size: int, focal: float | None = None, use_saved: bool = True):
+        path = calibration_path(size, focal)
+        if use_saved and path.is_file():
+            with np.load(path) as data:
+                self.src_w, self.src_h = (int(v) for v in data["src_size"])
+                self.focal = float(data["focal"])
+                self.size = size
+                grid, valid = data["grid"], data["valid"]
+        else:
+            grid, valid = self._compute(size, focal)
+
+        # a point at ray distance d has z = d / ||(x, y, 1)||.
+        coords = (np.arange(size, dtype=np.float64) - (size - 1) / 2.0) / self.focal
+        yy, xx = np.meshgrid(coords, coords, indexing="ij")
+        ray_to_z = 1.0 / np.sqrt(xx**2 + yy**2 + 1.0)
+
+        self.grid = torch.from_numpy(grid)
+        self.valid = torch.from_numpy(valid)
+        self.ray_to_z = torch.from_numpy(ray_to_z.astype(np.float32))
+
+    def save(self, path: Path) -> None:
+        """
+        Save the mapping so it can be used without projectaria_tools.
+        """
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(path, src_size=np.array([self.src_w, self.src_h]),
+                            focal=np.array(self.focal, dtype=np.float64),
+                            grid=self.grid.numpy(), valid=self.valid.numpy())
+
+    def _compute(self, size: int, focal: float | None) -> tuple[np.ndarray, np.ndarray]:
+        """
+        Calculate the sampling grid and valid mask from Aria's camera model.
+        """
+        try:
+            from projectaria_tools.projects.ase import get_ase_rgb_calibration
+        except ImportError as exc:
+            raise ImportError(
+                f"There's no saved camera mapping at {calibration_path(size, focal)}, and "
+                "projectaria_tools couldn't be imported. Run make_calibration.py in the "
+                "Aria environment with the same size and focal length.") from exc
 
         calib = get_ase_rgb_calibration()
         self.src_w, self.src_h = (int(v) for v in calib.get_image_size())
@@ -160,14 +210,7 @@ class FisheyeToPinhole:
         grid[..., 0] = 2.0 * source[..., 0] / (self.src_w - 1) - 1.0
         grid[..., 1] = 2.0 * source[..., 1] / (self.src_h - 1) - 1.0
         grid[~valid] = 2.0  # outside [-1, 1], so grid_sample returns zero
-
-        # a point at ray distance d has z = d / ||(x, y, 1)||.
-        yy, xx = np.meshgrid(coords, coords, indexing="ij")
-        ray_to_z = 1.0 / np.sqrt(xx**2 + yy**2 + 1.0)
-
-        self.grid = torch.from_numpy(grid.astype(np.float32))
-        self.valid = torch.from_numpy(valid)
-        self.ray_to_z = torch.from_numpy(ray_to_z.astype(np.float32))
+        return grid.astype(np.float32), valid
 
     def intrinsics(self) -> torch.Tensor:
         # the camera is square and centered, so a 90-degree image rotation
