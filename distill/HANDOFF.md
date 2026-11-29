@@ -45,13 +45,3 @@ script runs and resumes from last.pt; `reparameterize()` changes outputs by ~1e-
 Maximize size without upsampling: top bucket = `max` (=700x700 for 704 frames). Mix with 504x504 (DA3 base), 672x672
 (teacher's token ceiling) and native-scale crops `c700x504`, `c504x700` (aspect variety, zero resampling). Batch size
 per bucket keeps tokens/step ~constant. Bucket requests larger than the frame are clamped, not upsampled.
-
-## Next steps
-1. Env on the server: Python 3.9-3.13 (the old env was 3.6), torch from default PyPI, `pip install -r distill/requirements.txt`.
-2. Run `python -m distill.test_distill` on a GPU node; then overfit test with the REAL teacher:
-   `python -m distill.train_stage1 --data-root ... --out runs/overfit --overfit 16 --steps 300 --buckets 504x504 --loss rel`
-   (feature loss should go near zero).
-3. Look at `[teacher feature variance per layer]` printed at startup; if layers differ by orders of magnitude, use `--loss rel`.
-4. Submit `distill/run_stage1.sh` (from repo root, `mkdir -p distill/logs` first). Resubmit to resume after time limits.
-5. Write stage 2 (attach DA3 head, L1 + depth-gradient loss vs teacher depth; mask invalid depth if GT is used).
-6. Final report must say clearly that depth-agreement numbers are on TRAINING images, not held out.

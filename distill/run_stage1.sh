@@ -10,10 +10,10 @@
 #SBATCH -c 8
 #SBATCH --mem=32G
 #SBATCH -t 06:00:00
-#SBATCH --output=slurm_%x_%j.out
-#SBATCH --error=slurm_%x_%j.err
+#SBATCH --output=logs/slurm_%x_%j.out
+#SBATCH --error=logs/slurm_%x_%j.err
 
-PYTHON=/home/joycequ/efficientvit-depthanything/env        # <-- FILL IN (output of `which python` in your env)
+PYTHON=/home/joycequ/efficientvit-depthanything/env/bin/python       # <-- FILL IN (output of `which python` in your env)
 DATA_ROOT=/home/joycequ/dataset/aria         # <-- FILL IN if different
 OUT=runs/stage1
 

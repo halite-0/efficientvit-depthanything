@@ -1,3 +1,7 @@
 env/
 projectaria_tools/
 */__pycache__/
+logs/
+slurm_*.out
+slurm_*.err
+runs/*/last.pt

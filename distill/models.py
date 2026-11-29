@@ -37,6 +37,9 @@ def backbone_spec(net) -> dict:
 @torch.no_grad()
 def teacher_features(net, x: torch.Tensor):
     """x: (B,3,H,W) -> list of 4 (patch[B,N,C], cam[B,C]); each image treated as a 1-view scene."""
+    if x.ndim == 5:  # (B,S,3,H,W): multi-view scene, the teacher's cross-view attention is active
+        feats, _ = net.backbone(x, cam_token=None, export_feat_layers=[])
+        return [(p.flatten(0, 1), c.flatten(0, 1)) for p, c in feats]   # -> (B*S,N,C), (B*S,C)
     feats, _ = net.backbone(x[:, None], cam_token=None, export_feat_layers=[])
     return [(p[:, 0], c[:, 0]) for p, c in feats]
 
@@ -56,6 +59,33 @@ class DWBlock(nn.Module):
         return x + self.pw2(F.gelu(self.pw1(self.norm(self.dw(x)))))
 
 
+class CrossViewAttn(nn.Module):
+    """Global attention over the tokens of all S views of a scene (like the teacher's cross-view blocks), cheap version.
+
+    Runs on `pool`x-downsampled tokens, residual + zero-init output projection, so at init the module is the identity
+    (the model starts out as the per-view student). With S=1 it is plain self-attention inside one view.
+    """
+
+    def __init__(self, dim: int, heads: int = 4, pool: int = 2):
+        super().__init__()
+        self.pool, self.heads = pool, heads
+        self.norm = nn.LayerNorm(dim)
+        self.qkv = nn.Linear(dim, 3 * dim)
+        self.proj = nn.Linear(dim, dim)
+        nn.init.zeros_(self.proj.weight); nn.init.zeros_(self.proj.bias)
+
+    def forward(self, f, views: int):  # f: (B*S, dim, gh, gw) -> same
+        BS, C, gh, gw = f.shape
+        B = BS // views
+        z = F.avg_pool2d(f, self.pool, ceil_mode=True) if self.pool > 1 else f
+        ph, pw = z.shape[-2:]
+        t = z.flatten(2).transpose(1, 2).reshape(B, views * ph * pw, C)           # all views' tokens in one sequence
+        q, k, v = self.qkv(self.norm(t)).view(B, -1, 3, self.heads, C // self.heads).permute(2, 0, 3, 1, 4)
+        o = F.scaled_dot_product_attention(q, k, v).transpose(1, 2).reshape(B, -1, C)
+        o = self.proj(o).reshape(BS, ph * pw, C).transpose(1, 2).reshape(BS, C, ph, pw)
+        return f + F.interpolate(o, size=(gh, gw), mode="bilinear", align_corners=False)
+
+
 class RepViTStudent(nn.Module):
     """RepViT trunk + adapter that emits DA3-backbone-shaped features.
 
@@ -66,7 +96,7 @@ class RepViTStudent(nn.Module):
     """
 
     def __init__(self, out_dim: int, n_layers: int = 4, name: str = "repvit_m1_5", pretrained: bool = True,
-                 dim: int = 256, neck_blocks: int = 2):
+                 dim: int = 256, neck_blocks: int = 2, xview: bool = False):
         super().__init__()
         import timm
         self.trunk = timm.create_model(name, pretrained=pretrained, features_only=True, out_indices=(1, 2, 3))
@@ -77,8 +107,9 @@ class RepViTStudent(nn.Module):
         self.cam_mlp = nn.ModuleList(
             nn.Sequential(nn.Linear(dim, dim), nn.GELU(), nn.Linear(dim, out_dim)) for _ in range(n_layers))
         self.out_dim, self.n_layers = out_dim, n_layers
+        self.xattn = CrossViewAttn(dim) if xview else None
 
-    def encode(self, x):  # (B,3,H,W) -> list of (patch[B,N,C], cam[B,C])
+    def encode(self, x, views: int = 1):  # (B*views,3,H,W) -> list of (patch[B*views,N,C], cam[B*views,C])
         H, W = x.shape[-2:]
         assert H % PATCH == 0 and W % PATCH == 0, f"input {H}x{W} must be a multiple of {PATCH}"
         gh, gw = H // PATCH, W // PATCH
@@ -86,6 +117,8 @@ class RepViTStudent(nn.Module):
         fused = sum(F.interpolate(l(f), size=(gh, gw), mode="bilinear", align_corners=False)
                     for l, f in zip(self.lateral, fmaps))
         fused = self.neck(fused)                                   # (B,dim,gh,gw)
+        if self.xattn is not None:
+            fused = self.xattn(fused, views)                       # views of one scene attend to each other
         tok = fused.flatten(2).transpose(1, 2)                     # (B,N,dim)
         g = tok.mean(1)                                            # (B,dim)
         return [(self.patch_proj[i](tok), self.cam_mlp[i](g)) for i in range(self.n_layers)]
@@ -93,7 +126,7 @@ class RepViTStudent(nn.Module):
     def forward(self, x, cam_token=None, export_feat_layers=None, ref_view_strategy=None, **kw):
         """Drop-in for DA3's backbone: x (B,S,3,H,W); views are folded into the batch (no cross-view mixing)."""
         B, S = x.shape[:2]
-        outs = self.encode(x.flatten(0, 1))
+        outs = self.encode(x.flatten(0, 1), views=S)
         feats = tuple((p.view(B, S, *p.shape[1:]), c.view(B, S, -1)) for p, c in outs)
         return feats, []
 
@@ -115,16 +148,28 @@ class BackboneIdentityWrapper(nn.Module):
         return self.inner(x, **kw)
 
 
+class _Fp32Out(nn.Module):
+    """Casts student features to fp32 (the student emits bf16 under autocast; DA3's head runs in fp32)."""
+
+    def __init__(self, inner):
+        super().__init__()
+        self.inner = inner
+
+    def forward(self, *a, **kw):
+        feats, aux = self.inner(*a, **kw)
+        return tuple((p.float(), c.float()) for p, c in feats), aux
+
+
 @torch.no_grad()
 def depth_agreement(net, student, x: torch.Tensor) -> dict:
     """Plug `student` into the frozen DA3 net (head/cam_dec unchanged) and compare depth to the teacher's.
 
-    x: (B,3,H,W). Returns AbsRel and delta1 of student depth vs teacher depth. Training-set sanity signal only.
+    x: (B,3,H,W) single-view, or (B,S,3,H,W) multi-view. Returns AbsRel and delta1 of student depth vs teacher depth.
     """
     original = net.backbone
-    x5 = x[:, None]
+    x5 = x[:, None] if x.ndim == 4 else x
     ref = net(x5, None, None, [], False, False, "saddle_balanced")["depth"].float()
-    net.backbone = student
+    net.backbone = _Fp32Out(student)  # DA3 runs its head with autocast disabled, so features must be fp32
     try:
         out = net(x5, None, None, [], False, False, "saddle_balanced")["depth"].float()
     finally:
