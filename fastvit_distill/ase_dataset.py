@@ -33,6 +33,7 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 INVALID_DEPTH_MM = (0, 65535)
 
 SPLITS = ("train", "val", "test")
+MAX_FRAMES_PER_SCENE = 100
 
 
 def scene_split(scene_id: int) -> str:
@@ -77,6 +78,20 @@ def rgb_frames(scene: Path) -> dict[int, Path]:
 
 def depth_frames(scene: Path) -> dict[int, Path]:
     return index_frames(scene / "depth", (".png",))
+
+
+def select_frames(frame_ids, max_frames: int | None = MAX_FRAMES_PER_SCENE) -> list[int]:
+    """
+    Choose up to max_frames evenly spaced frame IDs (None keeps them all).
+
+    There's no randomness, so everyone gets the same frames. Each chosen frame
+    is the middle of one of max_frames equal parts of the video.
+    """
+    frame_ids = sorted(frame_ids)
+    n = len(frame_ids)
+    if max_frames is None or n <= max_frames:
+        return frame_ids
+    return [frame_ids[(2 * i + 1) * n // (2 * max_frames)] for i in range(max_frames)]
 
 
 def load_rgb(path: Path) -> torch.Tensor:
@@ -201,8 +216,8 @@ class ASEDataset(Dataset):
         size: Output side length; must be a multiple of 14.
         focal: Pinhole focal length in pixels. A smaller value gives a wider
             view. By default, it's the native focal length scaled to ``size``.
-        frame_stride: Keep every Nth frame, since neighboring video frames are
-            nearly identical.
+        max_frames_per_scene: Use at most this many evenly spaced frames from
+            each scene, so long scenes don't dominate. None keeps every frame.
         rotate_cw90: Rotate 90 degrees clockwise after undistortion. Check the
             direction in the check_ase.py previews.
         load_depth: Set to False when only teacher outputs are needed.
@@ -214,7 +229,7 @@ class ASEDataset(Dataset):
         split: str = "train",
         size: int = 700,
         focal: float | None = None,
-        frame_stride: int = 1,
+        max_frames_per_scene: int | None = MAX_FRAMES_PER_SCENE,
         rotate_cw90: bool = True,
         load_depth: bool = True,
     ):
@@ -222,8 +237,8 @@ class ASEDataset(Dataset):
             raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
         if size <= 0 or size % PATCH_SIZE:
             raise ValueError(f"size must be a positive multiple of {PATCH_SIZE}, got {size}")
-        if frame_stride < 1:
-            raise ValueError("frame_stride must be at least 1")
+        if max_frames_per_scene is not None and max_frames_per_scene < 1:
+            raise ValueError("max_frames_per_scene must be at least 1, or None")
 
         self.rotate_cw90 = rotate_cw90
         self.load_depth = load_depth
@@ -234,7 +249,7 @@ class ASEDataset(Dataset):
                 continue
             rgb = rgb_frames(scene)
             depth = depth_frames(scene) if load_depth else {}
-            for frame_id in sorted(rgb)[::frame_stride]:
+            for frame_id in select_frames(rgb, max_frames_per_scene):
                 if load_depth and frame_id not in depth:
                     raise FileNotFoundError(
                         f"Scene {scene_id}, frame {frame_id} has RGB but no matching depth "
