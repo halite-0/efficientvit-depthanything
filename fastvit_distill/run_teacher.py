@@ -167,14 +167,16 @@ def main() -> None:
             with torch.no_grad():
                 if step == 0:
                     # this untimed run leaves GPU startup costs out of the results.
-                    teacher.decode(teacher.encode(images[:1]), height, width)
+                    teacher.decode(teacher.encode(images[:1]), height, width,
+                                   full_head=True)
                 features, seconds, peak = timed(lambda: teacher.encode(images))
                 encode_s, encode_gib = encode_s + seconds, max(encode_gib, peak)
                 if step == 0:
                     print_features(teacher, features)
                     check_independence(teacher, images, features)
                 (depth, _), seconds, peak = timed(
-                    lambda: teacher.decode(features, height, width, args.head_chunk))
+                    lambda: teacher.decode(features, height, width, args.head_chunk,
+                                           full_head=True))
                 decode_s, decode_gib = decode_s + seconds, max(decode_gib, peak)
         except torch.cuda.OutOfMemoryError as exc:
             raise SystemExit(f"FATAL: out of GPU memory. Try a smaller --batch-size, or a "
