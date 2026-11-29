@@ -16,6 +16,6 @@ tqdm
 trimesh
 plyfile
 pycolmap
-open3d
+# open3d intentionally omitted: only DA3's bench/ evaluation code imports it, and it has no wheels for Python 3.13
 evo
 e3nn
