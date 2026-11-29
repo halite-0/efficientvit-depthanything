@@ -88,7 +88,8 @@ IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 PRESETS = {
     "scannetpp": ("*/iphone/rgb/*.jpg", "first"),                  # official layout
     "scannetpp-da3": ("*/merge_dslr_iphone/images/*iphone*.jpg", "first"),  # DA3 benchmark layout
-    "cityscapes": ("leftImg8bit/*/*/*.png", "parent"),             # one group per city
+    "ase": ("*/rgb/*.jpg", "first"),                               # Aria Synthetic Environments
+    "cityscapes":("leftImg8bit/*/*/*.png", "parent"),             # one group per city
     "generic": ("**/*", "parent"),                                 # any folder of images
 }
 
