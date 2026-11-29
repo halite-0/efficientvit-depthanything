@@ -13,7 +13,7 @@
 #SBATCH --output=slurm_%x_%j.out
 #SBATCH --error=slurm_%x_%j.err
 
-PYTHON=/path/to/your/env/bin/python          # <-- FILL IN (output of `which python` in your env)
+PYTHON=/home/joycequ/efficientvit-depthanything/env        # <-- FILL IN (output of `which python` in your env)
 DATA_ROOT=/home/joycequ/dataset/aria         # <-- FILL IN if different
 OUT=runs/stage1
 
