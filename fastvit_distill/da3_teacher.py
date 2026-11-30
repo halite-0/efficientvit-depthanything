@@ -43,9 +43,13 @@ class DA3Teacher(nn.Module):
         return super().train(False)
 
     @torch.no_grad()
-    def encode(self, images: torch.Tensor) -> list[torch.Tensor]:
+    def encode(self, images: torch.Tensor,
+               mixed_precision: bool = True) -> list[torch.Tensor]:
         """
         Encode normalized images [B, 3, H, W], each as its own single-view scene.
+
+        mixed_precision=False uses fp32, which is better for CPU timing because
+        many CPUs are slow at bf16.
 
         Returns one float32 tensor per output layer, each [B, patches, channels].
         The first half of the channels comes from the latest within-image block,
@@ -59,7 +63,7 @@ class DA3Teacher(nn.Module):
         device_type = images.device.type
         use_bf16 = device_type != "cuda" or torch.cuda.is_bf16_supported()
         dtype = torch.bfloat16 if use_bf16 else torch.float16
-        with torch.autocast(device_type=device_type, dtype=dtype):
+        with torch.autocast(device_type=device_type, dtype=dtype, enabled=mixed_precision):
             # [B, 1, 3, H, W] makes every image a separate one-view scene.
             outputs, _ = self.backbone(images.unsqueeze(1), cam_token=None,
                                        export_feat_layers=[])

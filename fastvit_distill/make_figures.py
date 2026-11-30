@@ -4,14 +4,16 @@ Make figures from the results saved by evaluate.py. This doesn't need a GPU.
 
     python make_figures.py --eval ~/TinyML/eval/sa12_10ep_val \\
         --train-log ~/TinyML/runs/sa12_10ep/metrics.jsonl \\
-        --speed ~/TinyML/student_test/student_results.json
+        --speed ~/TinyML/student_test/student_results.json \\
+        --cpu-speed ~/TinyML/cpu_speed/cpu_results.json
 
 Figures saved in <eval>/figures:
     depth_maps.png           depth and error maps, from low to high student error
     accuracy.png             DA3 and the student against ground truth
     error_distribution.png   how much the error varies between images
     training_curves.png      losses and validation error (needs --train-log)
-    speed.png                encoder and depth-head times (needs --speed)
+    speed.png                GPU encoder and depth-head times (needs --speed)
+    speed_cpu.png            the same times on a CPU (needs --cpu-speed)
 """
 
 from __future__ import annotations
@@ -185,27 +187,32 @@ def plot_speed(speed_path: Path, path: Path) -> None:
     sizes = sorted(by_batch, key=int)
     longest = max(times["teacher_encoder"]["ms_per_image"]
                   + times["depth_only_head"]["ms_per_image"] for times in by_batch.values())
-    fig, axes = plt.subplots(1, len(sizes), figsize=(5.5 * len(sizes), 3), squeeze=False)
+    # use seconds for long times, such as DA3's on a CPU.
+    unit, divisor = ("s", 1000) if longest >= 1000 else ("ms", 1)
+    longest /= divisor
+    fig, axes = plt.subplots(1, len(sizes), figsize=(max(8, 5.5 * len(sizes)), 3.2),
+                             squeeze=False)
     for ax, size in zip(axes[0], sizes):
         times = by_batch[size]
         encoders = np.array([times["teacher_encoder"]["ms_per_image"],
-                             times["student_encoder"]["ms_per_image"]])
-        head = times["depth_only_head"]["ms_per_image"]
+                             times["student_encoder"]["ms_per_image"]]) / divisor
+        head = times["depth_only_head"]["ms_per_image"] / divisor
         labels = ["DA3", "Student"]
         ax.barh(labels, encoders, height=0.4, color=ENCODER_COLOR, edgecolor="white",
                 label="Encoder (student includes adapters)")
         ax.barh(labels, [head, head], left=encoders, height=0.4, color=HEAD_COLOR,
                 edgecolor="white", label="Depth-only head")
         for y, total in enumerate(encoders + head):
-            ax.text(total + 0.015 * longest, y, f"{total:.1f} ms", va="center")
+            ax.text(total + 0.015 * longest, y, f"{total:.1f} {unit}", va="center")
         ax.invert_yaxis()
         ax.set(title=f"Batch size {size}: {times['full_model_speedup']:.1f}× faster overall",
-               xlabel="Time per image (ms)", xlim=(0, 1.2 * longest))
+               xlabel=f"Time per image ({unit})", xlim=(0, 1.2 * longest))
         ax.grid(axis="x")
     handles, names = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, names, loc="outside lower center", ncols=2)
-    fig.suptitle(f"Inference time ({data['gpu']}, {data['image_size'][0]}×"
-                 f"{data['image_size'][1]} images)")
+    device = data.get("device") or data["gpu"]
+    fig.suptitle(f"Inference time, {data['image_size'][0]}×{data['image_size'][1]} "
+                 f"images\n{device}")
     save(fig, path)
 
 
@@ -217,6 +224,8 @@ def main() -> None:
     parser.add_argument("--train-log", type=Path, help="metrics.jsonl saved by train.py")
     parser.add_argument("--speed", type=Path,
                         help="student_results.json saved by test_student.py")
+    parser.add_argument("--cpu-speed", type=Path,
+                        help="cpu_results.json saved by benchmark_cpu.py")
     args = parser.parse_args()
 
     folder = args.eval.expanduser()
@@ -233,7 +242,8 @@ def main() -> None:
     plot_accuracy(results, figures / "accuracy.png")
     plot_error_distribution(rows, results["split"], figures / "error_distribution.png")
     for source, plot, name in ((args.train_log, plot_training, "training_curves.png"),
-                               (args.speed, plot_speed, "speed.png")):
+                               (args.speed, plot_speed, "speed.png"),
+                               (args.cpu_speed, plot_speed, "speed_cpu.png")):
         if source is None or not source.expanduser().is_file():
             print(f"skipped {name}: its input file wasn't given or doesn't exist ({source})")
         else:
