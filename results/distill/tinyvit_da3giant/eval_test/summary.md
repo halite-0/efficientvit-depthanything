@@ -1,0 +1,85 @@
+# TinyViT-DA3 vs DA3-GIANT
+
+checkpoint `results/distill/tinyvit_da3giant/best.pt` (step 17000), res 504, GT depth = z (ray*cos)
+
+Backbone params: teacher 1136.5M, student 48.3M; shared head 69.0M
+
+| views | metric | value |
+|---|---|---|
+| 1 | teacher_sec | 0.0613 |
+| 1 | student_sec | 0.0267 |
+| 1 | s_vs_t_abs_rel | 0.1053 |
+| 1 | s_vs_t_delta1 | 0.8819 |
+| 1 | s_vs_t_rmse | 0.1100 |
+| 1 | teacher_vs_gt_abs_rel | 0.1710 |
+| 1 | teacher_vs_gt_delta1 | 0.7822 |
+| 1 | teacher_vs_gt_rmse | 0.4595 |
+| 1 | teacher_vs_gt_pv_abs_rel | 0.1710 |
+| 1 | teacher_vs_gt_pv_delta1 | 0.7822 |
+| 1 | teacher_vs_gt_pv_rmse | 0.4595 |
+| 1 | teacher_vs_gtray_abs_rel | 0.1875 |
+| 1 | teacher_vs_gtray_delta1 | 0.7130 |
+| 1 | teacher_vs_gtray_rmse | 0.7404 |
+| 1 | student_vs_gt_abs_rel | 0.1524 |
+| 1 | student_vs_gt_delta1 | 0.8255 |
+| 1 | student_vs_gt_rmse | 0.4080 |
+| 1 | student_vs_gt_pv_abs_rel | 0.1524 |
+| 1 | student_vs_gt_pv_delta1 | 0.8255 |
+| 1 | student_vs_gt_pv_rmse | 0.4080 |
+| 1 | student_vs_gtray_abs_rel | 0.1510 |
+| 1 | student_vs_gtray_delta1 | 0.7803 |
+| 1 | student_vs_gtray_rmse | 0.6286 |
+| 1 | gpu_speedup | 2.3012 |
+| 1 | num_scenes | 23 |
+| 4 | teacher_sec | 0.2083 |
+| 4 | student_sec | 0.0949 |
+| 4 | s_vs_t_abs_rel | 0.0963 |
+| 4 | s_vs_t_delta1 | 0.9181 |
+| 4 | s_vs_t_rmse | 0.0825 |
+| 4 | s_vs_t_rot_err_deg | 32.6204 |
+| 4 | teacher_vs_gt_abs_rel | 0.1827 |
+| 4 | teacher_vs_gt_delta1 | 0.7812 |
+| 4 | teacher_vs_gt_rmse | 0.4773 |
+| 4 | teacher_vs_gt_pv_abs_rel | 0.1768 |
+| 4 | teacher_vs_gt_pv_delta1 | 0.7736 |
+| 4 | teacher_vs_gt_pv_rmse | 0.4790 |
+| 4 | teacher_vs_gtray_abs_rel | 0.1606 |
+| 4 | teacher_vs_gtray_delta1 | 0.7832 |
+| 4 | teacher_vs_gtray_rmse | 0.6432 |
+| 4 | student_vs_gt_abs_rel | 0.1826 |
+| 4 | student_vs_gt_delta1 | 0.7558 |
+| 4 | student_vs_gt_rmse | 0.5254 |
+| 4 | student_vs_gt_pv_abs_rel | 0.1751 |
+| 4 | student_vs_gt_pv_delta1 | 0.7665 |
+| 4 | student_vs_gt_pv_rmse | 0.5177 |
+| 4 | student_vs_gtray_abs_rel | 0.1612 |
+| 4 | student_vs_gtray_delta1 | 0.7591 |
+| 4 | student_vs_gtray_rmse | 0.6868 |
+| 4 | gpu_speedup | 2.1935 |
+| 4 | num_scenes | 23 |
+| 8 | teacher_sec | 0.4850 |
+| 8 | student_sec | 0.1917 |
+| 8 | s_vs_t_abs_rel | 0.0994 |
+| 8 | s_vs_t_delta1 | 0.9167 |
+| 8 | s_vs_t_rmse | 0.0757 |
+| 8 | s_vs_t_rot_err_deg | 41.2240 |
+| 8 | teacher_vs_gt_abs_rel | 0.2110 |
+| 8 | teacher_vs_gt_delta1 | 0.7466 |
+| 8 | teacher_vs_gt_rmse | 0.4621 |
+| 8 | teacher_vs_gt_pv_abs_rel | 0.1971 |
+| 8 | teacher_vs_gt_pv_delta1 | 0.7579 |
+| 8 | teacher_vs_gt_pv_rmse | 0.4627 |
+| 8 | teacher_vs_gtray_abs_rel | 0.1721 |
+| 8 | teacher_vs_gtray_delta1 | 0.7962 |
+| 8 | teacher_vs_gtray_rmse | 0.5889 |
+| 8 | student_vs_gt_abs_rel | 0.2051 |
+| 8 | student_vs_gt_delta1 | 0.7420 |
+| 8 | student_vs_gt_rmse | 0.4970 |
+| 8 | student_vs_gt_pv_abs_rel | 0.1910 |
+| 8 | student_vs_gt_pv_delta1 | 0.7527 |
+| 8 | student_vs_gt_pv_rmse | 0.4957 |
+| 8 | student_vs_gtray_abs_rel | 0.1770 |
+| 8 | student_vs_gtray_delta1 | 0.7656 |
+| 8 | student_vs_gtray_rmse | 0.6462 |
+| 8 | gpu_speedup | 2.5298 |
+| 8 | num_scenes | 23 |
