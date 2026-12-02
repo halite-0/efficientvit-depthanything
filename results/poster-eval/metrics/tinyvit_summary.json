@@ -1,0 +1,29 @@
+{
+  "model": "tinyvit",
+  "checkpoint": "results/distill/tinyvit_da3giant/best.pt",
+  "step": 17000,
+  "manifest": "data/distillation/ase_holdout400/test.jsonl",
+  "protocol": "monocular, first 20 frames per scene, 700x700 input, student internal 512x512, per-image median scaling, depth-only head",
+  "device": "NVIDIA L40S",
+  "git": {
+    "commit": "c1debeb",
+    "branch": "tinyvit",
+    "dirty": true
+  },
+  "metrics": {
+    "teacher_vs_gt_abs_rel": 0.1731968430057168,
+    "teacher_vs_gt_rmse": 0.6687160847336053,
+    "teacher_vs_gt_delta1": 0.7406963350616718,
+    "student_vs_gt_abs_rel": 0.17809786707162856,
+    "student_vs_gt_rmse": 0.7003087697923184,
+    "student_vs_gt_delta1": 0.7156836512175198,
+    "student_vs_teacher_abs_rel": 0.11037767062895,
+    "student_vs_teacher_rmse": 0.41428093172609803,
+    "student_vs_teacher_delta1": 0.8828574515263264,
+    "teacher_ms": 85.05315008694915,
+    "student_ms": 26.270645459407202,
+    "num_scenes": 10,
+    "num_images": 200,
+    "gpu_speedup": 3.237573672042863
+  }
+}
