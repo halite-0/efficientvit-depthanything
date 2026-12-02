@@ -1,0 +1,118 @@
+{
+ "ckpt": "runs/stage1_s320/last.pt",
+ "threads": 8,
+ "torch": "2.5.1+cu121",
+ "repeats": 5,
+ "cpu": "AMD EPYC 9474F 48-Core Processor",
+ "node": "node3303",
+ "sizes": {
+  "504x504": {
+   "teacher_backbone_ms": 2631.505126133561,
+   "student_backbone_ms": 152.62452699244022,
+   "teacher_full_ms": 4869.144185446203,
+   "student_full_ms": 2432.630667462945,
+   "backbone_speedup": 17.24169226263289,
+   "full_speedup": 2.001596152910611
+  },
+  "700x700": {
+   "teacher_backbone_ms": 5170.646202750504,
+   "student_backbone_ms": 199.65804927051067,
+   "teacher_full_ms": 9355.607252568007,
+   "student_full_ms": 3762.2823482379317,
+   "backbone_speedup": 25.89750937486598,
+   "full_speedup": 2.486683982383649
+  }
+ },
+ "scaling": {
+  "504x504": {
+   "batch": {
+    "1": {
+     "teacher_backbone_ms": 2631.505126133561,
+     "student_backbone_ms": 152.62452699244022,
+     "teacher_full_ms": 4869.144185446203,
+     "student_full_ms": 2432.630667462945,
+     "backbone_speedup": 17.24169226263289,
+     "full_speedup": 2.001596152910611,
+     "repeats": 5
+    },
+    "2": {
+     "teacher_backbone_ms": 5319.620420224965,
+     "student_backbone_ms": 734.2509953305125,
+     "teacher_full_ms": 8767.386903055012,
+     "student_full_ms": 5085.262262262404,
+     "backbone_speedup": 7.244961810137437,
+     "full_speedup": 1.7240776288211441,
+     "repeats": 5
+    },
+    "4": {
+     "teacher_backbone_ms": 9871.150852181017,
+     "student_backbone_ms": 3804.558854550123,
+     "teacher_full_ms": 16700.596563518047,
+     "student_full_ms": 10600.371320731938,
+     "backbone_speedup": 2.594558588671971,
+     "full_speedup": 1.575472788472555,
+     "repeats": 5
+    },
+    "8": {
+     "teacher_backbone_ms": 19804.003610275686,
+     "student_backbone_ms": 745.3877283260226,
+     "teacher_full_ms": 31475.320730358362,
+     "student_full_ms": 14219.698867760599,
+     "backbone_speedup": 26.568727734156738,
+     "full_speedup": 2.2135012156776623,
+     "repeats": 3
+    },
+    "16": {
+     "teacher_backbone_ms": 40049.774331972,
+     "student_backbone_ms": 1767.6569055765867,
+     "teacher_full_ms": 60191.76677428186,
+     "student_full_ms": 26734.81698334217,
+     "backbone_speedup": 22.656984059306627,
+     "full_speedup": 2.2514373975997635,
+     "repeats": 3
+    }
+   }
+  },
+  "700x700": {
+   "batch": {
+    "1": {
+     "teacher_backbone_ms": 5170.646202750504,
+     "student_backbone_ms": 199.65804927051067,
+     "teacher_full_ms": 9355.607252568007,
+     "student_full_ms": 3762.2823482379317,
+     "backbone_speedup": 25.89750937486598,
+     "full_speedup": 2.486683982383649,
+     "repeats": 5
+    },
+    "2": {
+     "teacher_backbone_ms": 10523.128665983677,
+     "student_backbone_ms": 531.9268703460693,
+     "teacher_full_ms": 16906.277992762625,
+     "student_full_ms": 9138.718464411795,
+     "backbone_speedup": 19.78303645224272,
+     "full_speedup": 1.84996157378077,
+     "repeats": 5
+    },
+    "4": {
+     "teacher_backbone_ms": 21607.559582218528,
+     "student_backbone_ms": 5111.025796271861,
+     "teacher_full_ms": 36116.6325379163,
+     "student_full_ms": 16866.705806925893,
+     "backbone_speedup": 4.227636573069098,
+     "full_speedup": 2.1412973553547077,
+     "repeats": 5
+    },
+    "8": {
+     "teacher_backbone_ms": 41065.810850821435,
+     "student_backbone_ms": 1496.421940624714,
+     "teacher_full_ms": 62073.511907830834,
+     "student_full_ms": 26671.94010782987,
+     "backbone_speedup": 27.442668231446554,
+     "full_speedup": 2.3272964642571465,
+     "repeats": 3
+    }
+   }
+  }
+ },
+ "input": "scene 400, first N frames (vignette0000000.jpg ...)"
+}

@@ -17,14 +17,15 @@ PYTHON=/home/joycequ/efficientvit-depthanything/env/bin/python
 DOWNLOADER=/home/joycequ/efficientvit-depthanything/projectaria_tools/projects/AriaSyntheticEnvironment/aria_synthetic_environments_downloader.py
 CDN_FILE=/home/joycequ/dataset/aria/aria_synthetic_environments_dataset_download_urls.json   # signed URLs expire; re-download from the ASE site if so
 OLD_ROOT=/home/joycequ/dataset/aria            # scenes 0-99 already here
-DEST=/home/joycequ/orcd/scratch/ase_0-399      # new combined root
-FIRST_CHUNK=10 LAST_CHUNK=39                   # scenes 100-399
+DEST=${DEST:-/home/joycequ/orcd/scratch/ase_0-399}      # new combined root (override with --export=ALL,DEST=...)
+FIRST_CHUNK=${FIRST_CHUNK:-10} LAST_CHUNK=${LAST_CHUNK:-39}   # scenes 100-399 (chunk c = scenes 10c .. 10c+9)
+LINK_OLD=${LINK_OLD:-1}                        # 0 = do not symlink scenes 0-99 into $DEST
 
 set -u
 mkdir -p "$DEST"
 
 # scenes 0-99: symlink to the existing copy (no duplication)
-for i in $(seq 0 99); do
+[ "$LINK_OLD" = 1 ] && for i in $(seq 0 99); do
     [ -d "$OLD_ROOT/$i" ] && ln -sfn "$OLD_ROOT/$i" "$DEST/$i" || echo "WARN: $OLD_ROOT/$i missing"
 done
 

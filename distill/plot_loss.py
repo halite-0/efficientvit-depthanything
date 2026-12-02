@@ -49,7 +49,9 @@ def main():
 
     rows, depth, held_out = load(a.run / "log.jsonl")
     steps = [r["step"] for r in rows]
-    panels = [("loss", "total loss", True), ("L3/cos", "cos(L3) last layer", False), ("grad_norm", "grad norm", True)]
+    panels = [("loss", "training loss: feature MSE vs teacher (patch + camera token, summed over 4 layers)", True),
+              ("L3/cos", "last-layer patch features: cosine similarity, student vs teacher (1 = identical)", False),
+              ("grad_norm", "gradient norm (before clipping)", True)]
     if depth:
         panels.append(("depth", "depth agreement vs teacher (%s)" % ("held-out val scenes" if held_out else "train imgs"), False))
 
@@ -65,10 +67,11 @@ def main():
             ax.plot(steps, smooth(ys, a.smooth), lw=1.5)
             if log:
                 ax.set_yscale("log")
-        ax.set_title(title)
+        ax.set_title(title, fontsize=10)
         ax.grid(alpha=0.3)
     axes[-1].set_xlabel("step")
-    fig.tight_layout()
+    fig.suptitle(f"Stage-1 distillation, DA3-LARGE teacher to RepViT student: {a.run.name}", fontsize=13, fontweight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
     out = a.out or a.run / "loss.png"
     fig.savefig(out, dpi=120)
     print(f"wrote {out} ({len(rows)} points, steps {steps[0]}-{steps[-1]})")

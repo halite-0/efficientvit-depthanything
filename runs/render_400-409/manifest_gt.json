@@ -1,0 +1,2802 @@
+{
+ "scene400_f0000000_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   893.0,
+   7766.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000001_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   907.0,
+   7667.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000002_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   935.0,
+   7578.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000003_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   979.0,
+   7490.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000004_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1027.0,
+   7408.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000005_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1050.0,
+   7320.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000006_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1041.0,
+   7224.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000007_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1032.0,
+   7144.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000008_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1114.0,
+   7085.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000009_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1238.0,
+   6978.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000010_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1202.0,
+   6369.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000011_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1165.0,
+   5909.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000012_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1133.0,
+   5677.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000013_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1110.0,
+   5573.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000014_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1100.0,
+   6049.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000015_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1067.0,
+   5271.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000016_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1552.0,
+   5128.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000017_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1555.0,
+   5237.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000018_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1555.0,
+   5310.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene400_f0000019_ground_truth_gt.png": {
+  "scene": "400",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1508.0,
+   5051.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000000_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1393.0,
+   4456.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000001_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1382.0,
+   4353.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000002_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1374.0,
+   4249.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000003_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1368.0,
+   4145.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000004_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1364.0,
+   4028.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000005_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1361.0,
+   3902.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000006_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1358.0,
+   3774.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000007_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1357.0,
+   3644.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000008_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1350.0,
+   3512.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000009_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1338.0,
+   3378.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000010_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1328.0,
+   3243.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000011_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1326.0,
+   3105.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000012_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1341.0,
+   2968.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000013_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1303.0,
+   2829.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000014_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1207.0,
+   2690.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000015_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1121.0,
+   2552.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000016_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1055.0,
+   2415.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000017_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1013.0,
+   2281.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000018_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1027.0,
+   2150.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene401_f0000019_ground_truth_gt.png": {
+  "scene": "401",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   936.0,
+   2028.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000000_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1420.0,
+   5402.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000001_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1346.0,
+   5098.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000002_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1153.0,
+   5161.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000003_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   845.0,
+   5163.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000004_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   669.0,
+   4728.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000005_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   521.0,
+   4288.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000006_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   400.0,
+   6033.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000007_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   363.0,
+   5979.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000008_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   363.0,
+   5836.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000009_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   314.0,
+   3708.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000010_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   268.0,
+   4095.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000011_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   218.0,
+   5173.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000012_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   207.0,
+   5881.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000013_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1142.0,
+   6007.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000014_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0,
+   5046.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000015_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1276.0,
+   3836.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000016_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1220.0,
+   3142.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000017_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1166.0,
+   2888.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000018_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1106.0,
+   2712.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene402_f0000019_ground_truth_gt.png": {
+  "scene": "402",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1146.0,
+   2570.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000000_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   849.0,
+   9943.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000001_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   791.0,
+   10064.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000002_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   733.0,
+   10465.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000003_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   680.0,
+   10365.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000004_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   634.0,
+   10229.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000005_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   587.0,
+   10093.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000006_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   641.0,
+   9956.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000007_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   776.0,
+   9821.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000008_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   775.0,
+   9685.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000009_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   785.0,
+   9549.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000010_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   948.0,
+   9416.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000011_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   957.0,
+   9285.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000012_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   969.0,
+   9161.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000013_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   964.0,
+   9048.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000014_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   915.0,
+   8942.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000015_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   794.0,
+   8821.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000016_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   691.0,
+   8679.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000017_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   663.0,
+   8545.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000018_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   688.0,
+   8401.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene403_f0000019_ground_truth_gt.png": {
+  "scene": "403",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   739.0,
+   8288.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000000_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1097.0,
+   4837.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000001_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   815.0,
+   4800.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000002_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   901.0,
+   4710.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000003_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   863.960000000001,
+   4679.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000004_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   871.0,
+   4416.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000005_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1040.0,
+   4294.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000006_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1050.0,
+   4198.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000007_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1443.0,
+   4108.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000008_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1384.0,
+   4055.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000009_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1268.0,
+   4396.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000010_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1146.0,
+   4260.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000011_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1029.0,
+   4153.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000012_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   945.0,
+   4035.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000013_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   888.0,
+   3916.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000014_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   839.0,
+   3802.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000015_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   815.0,
+   3695.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000016_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   810.0,
+   3594.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000017_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   805.0,
+   3496.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000018_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   797.0,
+   3447.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene404_f0000019_ground_truth_gt.png": {
+  "scene": "404",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   788.0,
+   3346.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000000_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1280.0,
+   9783.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000001_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1259.0,
+   9676.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000002_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1060.0,
+   9496.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000003_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1306.0,
+   9389.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000004_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1341.0,
+   9200.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000005_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1400.0,
+   9159.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000006_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1339.0,
+   9063.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000007_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1221.0,
+   8963.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000008_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0,
+   8870.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000009_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1122.0,
+   8750.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000010_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1136.0,
+   8683.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000011_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0,
+   8669.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000012_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1232.0,
+   8678.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000013_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1180.0,
+   8647.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000014_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1075.0,
+   8600.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000015_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   971.0,
+   8656.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000016_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   852.0,
+   8937.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000017_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   727.0,
+   8284.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000018_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   610.0,
+   7549.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene405_f0000019_ground_truth_gt.png": {
+  "scene": "405",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   528.0,
+   5905.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000000_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1677.0,
+   3166.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000001_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1698.0,
+   2969.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000002_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1627.0,
+   2845.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000003_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1609.0,
+   2789.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000004_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1624.0,
+   3174.0200000000186
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000005_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1514.0,
+   3451.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000006_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1374.0,
+   3362.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000007_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1262.0,
+   3268.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000008_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1195.0,
+   3179.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000009_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1152.0,
+   3094.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000010_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1059.0,
+   3008.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000011_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   969.0,
+   2915.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000012_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   882.0,
+   2818.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000013_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   799.0,
+   2722.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000014_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   718.0,
+   2630.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000015_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   639.0,
+   2540.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000016_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   559.0,
+   2448.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000017_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   484.0,
+   2370.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000018_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   414.0,
+   2328.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene406_f0000019_ground_truth_gt.png": {
+  "scene": "406",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   355.0,
+   2341.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000000_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1350.0,
+   9855.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000001_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1340.0,
+   9495.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000002_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1335.0,
+   9262.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000003_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1327.0,
+   9056.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000004_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1310.0,
+   8900.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000005_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1023.0,
+   8775.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000006_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1181.0,
+   8672.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000007_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1162.0,
+   8585.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000008_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1163.0,
+   8523.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000009_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1142.0,
+   8506.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000010_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1110.0,
+   8543.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000011_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1050.0,
+   8755.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000012_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1004.0,
+   9320.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000013_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   998.0,
+   9355.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000014_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1001.0,
+   9285.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000015_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1018.0,
+   9147.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000016_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1050.0,
+   8961.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000017_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1094.0,
+   8800.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000018_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1083.0,
+   8727.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene407_f0000019_ground_truth_gt.png": {
+  "scene": "407",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1000.0,
+   8720.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000000_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1026.0,
+   9015.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000001_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1073.0,
+   8968.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000002_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1342.0,
+   8769.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000003_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1323.0,
+   8599.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000004_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1256.0,
+   8522.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000005_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1159.0,
+   8499.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000006_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1033.0,
+   8483.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000007_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   913.9799999999996,
+   8421.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000008_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   834.0,
+   8298.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000009_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   756.0,
+   8114.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000010_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   724.0,
+   7877.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000011_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   707.0,
+   7613.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000012_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   695.0,
+   7331.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000013_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   691.0,
+   7074.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000014_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   708.0,
+   6894.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000015_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   695.0,
+   6821.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000016_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   725.0,
+   6919.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000017_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   770.0,
+   7052.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000018_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   892.0,
+   7128.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene408_f0000019_ground_truth_gt.png": {
+  "scene": "408",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   912.0,
+   7125.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000000_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   940.0,
+   5383.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000001_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   882.0,
+   5377.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000002_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   931.0,
+   5422.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000003_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1044.0,
+   5347.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000004_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1128.0,
+   5239.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000005_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1160.0,
+   5098.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000006_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1163.0,
+   4899.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000007_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1154.0,
+   4697.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000008_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1143.0,
+   4549.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000009_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1136.0,
+   4474.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000010_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1134.0,
+   4399.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000011_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0,
+   4336.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000012_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1145.0,
+   4354.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000013_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1149.0,
+   4911.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000014_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1150.0,
+   7367.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000015_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1147.0,
+   8293.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000016_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1144.0,
+   8215.020000000019
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000017_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1142.0,
+   8081.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000018_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1141.0,
+   7984.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ },
+ "scene409_f0000019_ground_truth_gt.png": {
+  "scene": "409",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1142.0,
+   7913.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": false
+ }
+}

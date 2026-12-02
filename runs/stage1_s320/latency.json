@@ -1,0 +1,24 @@
+{
+ "ckpt": "runs/stage1_s320/last.pt",
+ "threads": 8,
+ "torch": "2.5.1+cu121",
+ "repeats": 5,
+ "sizes": {
+  "504x504": {
+   "teacher_backbone_ms": 2581.8073954433203,
+   "student_backbone_ms": 131.5021738409996,
+   "teacher_full_ms": 4259.049281477928,
+   "student_full_ms": 1965.7363332808018,
+   "backbone_speedup": 19.633191756700583,
+   "full_speedup": 2.166643211182652
+  },
+  "700x700": {
+   "teacher_backbone_ms": 5332.106750458479,
+   "student_backbone_ms": 203.50779965519905,
+   "teacher_full_ms": 8835.870327427983,
+   "student_full_ms": 3733.2177702337503,
+   "backbone_speedup": 26.200994553980767,
+   "full_speedup": 2.3668242441894134
+  }
+ }
+}

@@ -1,0 +1,49 @@
+model,run,ckpt_step,eval_set,frames,views,size,scene,frame,pred,ref,align,n_frames,absrel,delta1,rmse,rmse_unit
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,400,mean,student,teacher,none,20,0.11385819986462593,0.8807143837213516,0.10517379064112901,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,401,mean,student,teacher,none,20,0.06690696962177753,0.9757671266794204,0.05703657697886229,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,402,mean,student,teacher,none,20,0.08594963308423757,0.962156617641449,0.07872211635112762,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,403,mean,student,teacher,none,20,0.19858790561556816,0.6674159094691277,0.14096996635198594,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,404,mean,student,teacher,none,20,0.09686694964766503,0.936512240767479,0.08923573493957519,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,405,mean,student,teacher,none,20,0.1193503588438034,0.8585852950811386,0.1307022776454687,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,406,mean,student,teacher,none,20,0.08437386937439442,0.9453105986118316,0.07319037169218064,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,407,mean,student,teacher,none,20,0.10620721150189638,0.921131718158722,0.10095665641129017,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,408,mean,student,teacher,none,20,0.16961268782615663,0.750475499033928,0.155604350194335,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,409,mean,student,teacher,none,20,0.1180921245366335,0.8644027441740036,0.1237820703536272,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,ALL_FRAMES,mean,student,teacher,none,200,0.11598059099167585,0.8762472133338451,0.10553739115595817,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,SCENE_MEAN,mean,student,teacher,none,10,0.11598059099167586,0.8762472133338451,0.10553739115595817,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,400,mean,student,teacher,median,20,0.11226139888167382,0.8756790667772293,0.10815337263047695,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,401,mean,student,teacher,median,20,0.06623735465109348,0.9769327431917191,0.056536172516644,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,402,mean,student,teacher,median,20,0.09109720177948474,0.940653458237648,0.081184346601367,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,403,mean,student,teacher,median,20,0.19025954864919187,0.6787289649248123,0.1447868224233389,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,404,mean,student,teacher,median,20,0.09733545258641244,0.916111308336258,0.09259414002299308,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,405,mean,student,teacher,median,20,0.11799929309636355,0.8672591745853424,0.12958860490471125,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,406,mean,student,teacher,median,20,0.08086297139525414,0.9556731551885604,0.0766394218429923,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,407,mean,student,teacher,median,20,0.0960723802447319,0.9314024329185486,0.11571825742721557,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,408,mean,student,teacher,median,20,0.1504839913919568,0.7650506004691124,0.18426357731223106,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,409,mean,student,teacher,median,20,0.13356465697288514,0.8219058036804199,0.13333240039646627,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,ALL_FRAMES,mean,student,teacher,median,200,0.11361742496490479,0.872939670830965,0.11227971160784364,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,SCENE_MEAN,mean,student,teacher,median,10,0.11361742496490479,0.872939670830965,0.11227971160784364,da3_units
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,400,mean,student,gt,median,20,0.18709921687841416,0.6465144991874695,0.6763226076960563,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,401,mean,student,gt,median,20,0.12143434472382068,0.8671915143728256,0.3363798432052135,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,402,mean,student,gt,median,20,0.2909847542643547,0.6741730332374573,0.6869422271847725,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,403,mean,student,gt,median,20,0.3315064743161201,0.44264284819364547,1.2960123628377915,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,404,mean,student,gt,median,20,0.15848456956446172,0.7854148417711257,0.487218976020813,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,405,mean,student,gt,median,20,0.2028394989669323,0.7092296794056893,1.2834324359893798,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,406,mean,student,gt,median,20,0.14783910028636454,0.7753938674926758,0.35315273255109786,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,407,mean,student,gt,median,20,0.18602533712983133,0.6344268292188644,1.1894222438335418,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,408,mean,student,gt,median,20,0.18322443440556527,0.6812066227197647,0.7907127663493156,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,409,mean,student,gt,median,20,0.1500585675239563,0.787811416387558,0.5772160410881042,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,ALL_FRAMES,mean,student,gt,median,200,0.1959496298059821,0.7004005151987076,0.7676812236756086,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,SCENE_MEAN,mean,student,gt,median,10,0.1959496298059821,0.7004005151987076,0.7676812236756086,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,400,mean,teacher,gt,median,20,0.15961792767047883,0.766838601231575,0.6854967668652534,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,401,mean,teacher,gt,median,20,0.12998430542647837,0.8487649828195571,0.3590807385742664,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,402,mean,teacher,gt,median,20,0.24712014198303223,0.7437114447355271,0.6205388486385346,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,403,mean,teacher,gt,median,20,0.21083078235387803,0.6641076400876045,1.089793211221695,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,404,mean,teacher,gt,median,20,0.14737503454089165,0.7908835738897324,0.4768893361091614,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,405,mean,teacher,gt,median,20,0.18598638623952865,0.7309574440121651,1.1908630847930908,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,406,mean,teacher,gt,median,20,0.14341841004788874,0.7923115223646164,0.3558659553527832,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,407,mean,teacher,gt,median,20,0.1585081249475479,0.7412084639072418,1.0348991692066192,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,408,mean,teacher,gt,median,20,0.15779459178447724,0.7577884584665299,0.6717519536614418,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,409,mean,teacher,gt,median,20,0.17942450307309626,0.7447014153003693,0.5780661836266517,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,ALL_FRAMES,mean,teacher,gt,median,200,0.1720060208067298,0.7581273546814918,0.7063245248049498,m (GT assumed mm)
+repvit_m1_5,stage1_s320,35740,ase_400-409_extra,first20_stride1,1,max,SCENE_MEAN,mean,teacher,gt,median,10,0.1720060208067298,0.7581273546814918,0.7063245248049498,m (GT assumed mm)

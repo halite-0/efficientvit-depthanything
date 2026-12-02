@@ -29,12 +29,34 @@ python distill/make_split.py --root ~/orcd/scratch/ase_0-399 --n 400 --val 40 --
 sbatch distill/run_stage1_split.sh    # baseline, per-view student, 20 epochs; depth check on held-out val scenes
 sbatch distill/run_stage1_xview.sh    # same + cross-view attention (4 views/sample) -> runs/stage1_s320_xview/
 ```
+Test-scene eval (never used for training or tuning) and CPU latency, writing `eval_test.json` / `latency.json` next to the checkpoint:
+```bash
+sbatch distill/run_eval_stage1.sh     # CKPT=runs/stage1_s320/last.pt; accuracy vs teacher and vs GT depth (median-aligned)
+sbatch distill/run_latency.sh         # student vs teacher on 8 CPU threads, 504 and 700 px
+```
+Figures: `python -m distill.visualize_eval runs/stage1_s320` (summary plots, instant) and `sbatch distill/run_visualize.sh` (RGB/GT/teacher/student/error grid for best→worst test scenes).
 `--epochs N` sets steps = N × n_images / mean images per step. Cross-view: `CrossViewAttn` in `models.py` (global attention over all views' 2x-pooled tokens, residual, zero-init so it starts as the baseline); teacher targets are computed with the same views together. The xview log also has `depth_sanity_mv` (multi-view depth vs multi-view teacher).
 
-## Results of run 1 (`runs/stage1/`, 100 scenes, no split)
-- `last.pt`: final checkpoint (step 20000). `log.jsonl`: per-step metrics. `loss.png`: curves.
-- Loss 323 → 6.3; last-layer feature cosine 0.99.
-- Depth vs teacher at step 20000: AbsRel 0.076, delta1 0.960 (**training images only**, not held-out).
+## Results (run 2: `runs/stage1_s320/`, `runs/stage1_s320_xview/`; run 1 in `runs/stage1/`)
+Files per run: `last.pt` (gitignored), `log.jsonl`, `loss.png`, `eval_test.json`, `eval_summary.png`.
+
+**Data split:** We used ASE scenes 0–399 and randomly split them by scene (seed 0) into 320 train / 40 val / 40 test, taking every 10th frame, so train is ~18.9k images and test is 2,066. Val was only used for the quick held-out depth check during training, and test was only touched for the final eval (never for training or tuning).
+
+**Accuracy (baseline, 40 test scenes, 2,066 frames, 700x700)**
+- Against ground truth (AbsRel / delta1), the student gets 0.211 / 0.688 and the teacher gets 0.196 / 0.727. So the student is only 0.014 AbsRel / 0.04 delta1 behind the teacher, which is pretty close.
+- Training went smoothly: loss dropped from ~320 to 5.8 and last-layer cosine got to 0.991.
+
+**Speed (CPU, 8 threads, fp32, batch 1)**
+- Backbone is way faster: 20x at 504 px, 26x at 700 px.
+- But the full depth pipeline is only 2.2x (504) and 2.4x (700) faster, since the depth head ends up taking most of the time now.
+
+**Cross-view student (4 views, extra attention block)**
+- Didn't really work. Loss got stuck at ~67 vs 5.8 for the baseline.
+- Almost all the error is in the deepest layer's patch and camera-token features. Best guess (from claude) is that the teacher's late features depend on the other views and on which view it picks as the reference, and one small attention block can't reproduce that. Haven't verified this.
+- On the test set vs ground truth it gets 0.267 / 0.606 with 1 view and 0.268 / 0.600 with 4 views (baseline: 0.211 / 0.688), so giving it 4 views doesn't help at all.
+- Multi-view does seem to help the teacher, so there's probably something off with (claude's) design here. Will iterate on this if time permits.
+
+**Run 1** (100 scenes, no split, 20k steps): loss 323 → 6.3; depth vs teacher AbsRel 0.076 / delta1 0.960 on training images only, so not comparable to the test numbers above.
 
 ## Not done yet
-Held-out / ground-truth eval, CPU latency, stage 2 (end-to-end fine-tune with the depth head).
+Stage 2 (end-to-end fine-tune with the depth head, which now dominates CPU time); a pinhole-camera dataset for trustworthy ground-truth numbers (ASE frames are fisheye); diagnosing the cross-view scale mismatch.

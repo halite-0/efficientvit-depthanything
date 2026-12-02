@@ -1,0 +1,10 @@
+model,run,cpu,threads,size,mode,batch,repeats,teacher_backbone_ms,student_backbone_ms,teacher_full_ms,student_full_ms,teacher_backbone_ms_per_img,student_backbone_ms_per_img,teacher_full_ms_per_img,student_full_ms_per_img,backbone_speedup,full_speedup,input
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,504x504,batch,1,5,2631.5,152.6,4869.1,2432.6,2631.5,152.6,4869.1,2432.6,17.24,2.0,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,504x504,batch,2,5,5319.6,734.3,8767.4,5085.3,2659.8,367.1,4383.7,2542.6,7.24,1.72,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,504x504,batch,4,5,9871.2,3804.6,16700.6,10600.4,2467.8,951.1,4175.1,2650.1,2.59,1.58,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,504x504,batch,8,3,19804.0,745.4,31475.3,14219.7,2475.5,93.2,3934.4,1777.5,26.57,2.21,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,504x504,batch,16,3,40049.8,1767.7,60191.8,26734.8,2503.1,110.5,3762.0,1670.9,22.66,2.25,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,700x700,batch,1,5,5170.6,199.7,9355.6,3762.3,5170.6,199.7,9355.6,3762.3,25.9,2.49,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,700x700,batch,2,5,10523.1,531.9,16906.3,9138.7,5261.6,266.0,8453.1,4569.4,19.78,1.85,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,700x700,batch,4,5,21607.6,5111.0,36116.6,16866.7,5401.9,1277.8,9029.2,4216.7,4.23,2.14,scene400
+repvit_m1_5,stage1_s320,AMD EPYC 9474F 48-Core Processor,8,700x700,batch,8,3,41065.8,1496.4,62073.5,26671.9,5133.2,187.1,7759.2,3334.0,27.44,2.33,scene400
