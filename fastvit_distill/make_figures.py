@@ -123,7 +123,8 @@ def plot_accuracy(results: dict, path: Path) -> None:
         ax.set(title=title, xlim=(-0.6, 1.6), ylim=(0, 1.15 * max(values)))
         ax.grid(axis="y")
     fig.suptitle(f"Accuracy against ground truth ({results['images_with_gt']:,} "
-                 f"{results['split']} images, per-image median scaling)")
+                 f"{results.get('label', results['split'])} images, "
+                 "per-image median scaling)")
     save(fig, path)
 
 
@@ -223,9 +224,9 @@ def main() -> None:
                         help="folder saved by evaluate.py")
     parser.add_argument("--train-log", type=Path, help="metrics.jsonl saved by train.py")
     parser.add_argument("--speed", type=Path,
-                        help="student_results.json saved by test_student.py")
+                        help="GPU results saved by test_student.py or benchmark_speed.py")
     parser.add_argument("--cpu-speed", type=Path,
-                        help="cpu_results.json saved by benchmark_cpu.py")
+                        help="CPU results saved by benchmark_cpu.py or benchmark_speed.py")
     args = parser.parse_args()
 
     folder = args.eval.expanduser()
@@ -238,9 +239,11 @@ def main() -> None:
     with np.load(folder / "examples.npz") as data:
         examples = {name: data[name] for name in data.files}
 
-    plot_depth_maps(examples, results["split"], figures / "depth_maps.png")
+    # older results don't have a label.
+    label = results.get("label", results["split"])
+    plot_depth_maps(examples, label, figures / "depth_maps.png")
     plot_accuracy(results, figures / "accuracy.png")
-    plot_error_distribution(rows, results["split"], figures / "error_distribution.png")
+    plot_error_distribution(rows, label, figures / "error_distribution.png")
     for source, plot, name in ((args.train_log, plot_training, "training_curves.png"),
                                (args.speed, plot_speed, "speed.png"),
                                (args.cpu_speed, plot_speed, "speed_cpu.png")):

@@ -1,0 +1,102 @@
+{
+  "checkpoint": "/home/gwang2/TinyML/runs/sa12_10ep/best.pt",
+  "step": 6440,
+  "teacher": "depth-anything/DA3-GIANT",
+  "student": "fastvit_sa12.apple_dist_in1k",
+  "device": "AMD EPYC 9474F 48-Core Processor, 8 threads",
+  "torch": "2.6.0+cu124",
+  "encoder_precision": "fp32",
+  "head_precision": "fp32",
+  "fused": true,
+  "image_size": [
+    700,
+    700
+  ],
+  "head_chunk": 4,
+  "warmup": 2,
+  "scenes": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409
+  ],
+  "max_frames_per_scene": 20,
+  "frame_selection": "first",
+  "images": [
+    [
+      400,
+      10
+    ],
+    [
+      401,
+      10
+    ],
+    [
+      402,
+      10
+    ],
+    [
+      403,
+      10
+    ],
+    [
+      404,
+      10
+    ],
+    [
+      405,
+      10
+    ],
+    [
+      406,
+      10
+    ],
+    [
+      407,
+      10
+    ],
+    [
+      408,
+      10
+    ],
+    [
+      409,
+      10
+    ]
+  ],
+  "speed_by_batch_size": {
+    "1": {
+      "runs": 10,
+      "different_images": 10,
+      "teacher_encoder": {
+        "ms_per_image": 16769.389833323658,
+        "min_ms": 16625.298984348774,
+        "max_ms": 16852.877732366323
+      },
+      "student_encoder": {
+        "ms_per_image": 206.75156731158495,
+        "min_ms": 202.66754738986492,
+        "max_ms": 209.1146521270275
+      },
+      "depth_only_head": {
+        "ms_per_image": 1746.159196831286,
+        "min_ms": 1555.663613602519,
+        "max_ms": 1865.0140315294266
+      },
+      "full_head": {
+        "ms_per_image": 3882.309409789741,
+        "min_ms": 3610.591020435095,
+        "max_ms": 3990.382194519043
+      },
+      "encoder_speedup": 81.10888856310989,
+      "full_model_speedup": 9.481001062678553,
+      "full_model_speedup_full_head": 5.050474756615901
+    }
+  }
+}

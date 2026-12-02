@@ -10,6 +10,9 @@ required.
     python evaluate.py --root ~/TinyML/data/ase_raw \\
         --checkpoint ~/TinyML/runs/sa12_10ep/best.pt --out ~/TinyML/eval/sa12_10ep_val
 
+For a separate test folder, use --split all to include every scene in it. Use
+--scenes to make sure the folder has exactly the scenes you expect.
+
 Files saved in <out>:
     results.json   average metrics
     per_image.csv  metrics for each image
@@ -27,7 +30,14 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, Subset
 
-from ase_dataset import IMAGENET_MEAN, IMAGENET_STD, ASEDataset, select_frames
+from ase_dataset import (
+    IMAGENET_MEAN,
+    IMAGENET_STD,
+    FRAME_SELECTIONS,
+    MAX_FRAMES_PER_SCENE,
+    ASEDataset,
+    select_frames,
+)
 from da3_teacher import DA3Teacher
 from depth_metrics import image_metrics, median_scale
 from fastvit_student import FastViTStudent, fuse_for_inference
@@ -123,6 +133,16 @@ def save_examples(path: Path, dataset: ASEDataset, examples: list[tuple[int, dic
     np.savez_compressed(path, **{name: np.stack(values) for name, values in saved.items()})
 
 
+def parse_scenes(text: str) -> list[int]:
+    """
+    Convert a range such as "400-409" to a list of scene IDs.
+    """
+    first, last = (int(value) for value in text.split("-"))
+    if last < first:
+        raise ValueError("the last scene must come after the first")
+    return list(range(first, last + 1))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -131,14 +151,27 @@ def main() -> None:
     parser.add_argument("--checkpoint", type=Path, required=True,
                         help="best.pt saved by train.py")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--split", default="val", choices=["val", "test"])
+    parser.add_argument("--split", default="val", choices=["val", "test", "all"])
+    parser.add_argument("--scenes", type=parse_scenes,
+                        help="expected scene IDs, such as 400-409 (stops if they don't match)")
+    parser.add_argument("--max-frames", type=int, default=MAX_FRAMES_PER_SCENE,
+                        help="frames per scene (0 = all)")
+    parser.add_argument("--frames", default="even", choices=FRAME_SELECTIONS,
+                        help="evenly spaced frames, or the first ones in each scene")
+    parser.add_argument("--label", help="name for the figures (default: the split)")
     parser.add_argument("--batch-size", type=int, default=49)
     parser.add_argument("--head-chunk", type=int, default=4,
                         help="images sent through the depth head at a time")
     parser.add_argument("--num-workers", type=int, default=8)
     args = parser.parse_args()
-    if min(args.batch_size, args.head_chunk) < 1 or args.num_workers < 0:
-        parser.error("batch sizes must be at least 1, and --num-workers can't be negative")
+    if min(args.batch_size, args.head_chunk) < 1 or min(args.num_workers, args.max_frames) < 0:
+        parser.error("batch sizes must be at least 1, and --num-workers and --max-frames "
+                     "can't be negative")
+    if args.split == "all" and args.scenes is None:
+        parser.error("--split all needs --scenes, so training scenes aren't included by mistake")
+    if args.split == "val" and (args.max_frames, args.frames) != (MAX_FRAMES_PER_SCENE, "even"):
+        parser.error("--split val needs the default --max-frames and --frames to check "
+                     "the training score")
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise SystemExit("FATAL: this needs a GPU that supports bf16, such as an L40S.")
 
@@ -151,10 +184,16 @@ def main() -> None:
     print(f"checkpoint: {args.checkpoint} (update {checkpoint['step']})")
 
     dataset = ASEDataset(args.root.expanduser(), split=args.split,
-                         size=settings["image_size"])
+                         size=settings["image_size"],
+                         max_frames_per_scene=args.max_frames or None,
+                         frame_selection=args.frames)
+    scenes = sorted({sample[0] for sample in dataset.samples})
+    if args.scenes is not None and scenes != args.scenes:
+        raise SystemExit(f"FATAL: expected scenes {args.scenes}, but found {scenes}")
     loader = DataLoader(dataset, batch_size=args.batch_size,
                         num_workers=args.num_workers, pin_memory=True)
-    print(f"{args.split}: {len(dataset)} images, batch size {args.batch_size}", flush=True)
+    print(f"{args.split}: {len(dataset)} images from {len(scenes)} scenes, "
+          f"batch size {args.batch_size}", flush=True)
 
     teacher = DA3Teacher(settings["teacher"]).cuda()
     student = FastViTStudent(settings["student"], pretrained=False,
@@ -209,7 +248,10 @@ def main() -> None:
         json.dump({
             "checkpoint": str(args.checkpoint), "step": checkpoint["step"],
             "teacher": settings["teacher"], "student": settings["student"],
-            "split": args.split, "images": len(rows), "images_with_gt": num_gt,
+            "split": args.split, "label": args.label or args.split,
+            "scenes": scenes, "max_frames_per_scene": args.max_frames or None,
+            "frame_selection": args.frames,
+            "images": len(rows), "images_with_gt": num_gt,
             "image_size": settings["image_size"], "fused": True,
             "head": "depth-only", "metrics": averages, "training_check": check,
         }, f, indent=2)

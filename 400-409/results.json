@@ -1,0 +1,50 @@
+{
+  "checkpoint": "/home/gwang2/TinyML/runs/sa12_10ep/best.pt",
+  "step": 6440,
+  "teacher": "depth-anything/DA3-GIANT",
+  "student": "fastvit_sa12.apple_dist_in1k",
+  "split": "all",
+  "label": "ASE 400-409",
+  "scenes": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409
+  ],
+  "max_frames_per_scene": 20,
+  "frame_selection": "first",
+  "images": 200,
+  "images_with_gt": 200,
+  "image_size": 700,
+  "fused": true,
+  "head": "depth-only",
+  "metrics": {
+    "student_vs_gt": {
+      "abs_rel": 0.031438245971221475,
+      "rmse": 0.15097334406338633,
+      "delta1": 0.986558332145214
+    },
+    "da3_vs_gt": {
+      "abs_rel": 0.009635379902319982,
+      "rmse": 0.06958768705837429,
+      "delta1": 0.9968590134382248
+    },
+    "student_vs_da3": {
+      "abs_rel": 0.02886645793914795,
+      "rmse": 0.048362937681376936,
+      "delta1": 0.989200440645218
+    },
+    "student_vs_da3_unscaled": {
+      "abs_rel": 0.030773702557198704,
+      "rmse": 0.0443461358640343,
+      "delta1": 0.9931011673808098
+    }
+  },
+  "training_check": null
+}

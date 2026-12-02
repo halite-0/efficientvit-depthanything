@@ -34,6 +34,9 @@ INVALID_DEPTH_MM = (0, 65535)
 
 SPLITS = ("train", "val", "test")
 MAX_FRAMES_PER_SCENE = 100
+# "even" spreads the chosen frames over each video. "first" takes the first
+# ones, which is what the team uses for the shared test scenes 400-409.
+FRAME_SELECTIONS = ("even", "first")
 
 # make_calibration.py saves its files here, next to this script.
 CALIBRATION_DIR = Path(__file__).resolve().parent / "calibration"
@@ -91,17 +94,23 @@ def depth_frames(scene: Path) -> dict[int, Path]:
     return index_frames(scene / "depth", (".png",))
 
 
-def select_frames(frame_ids, max_frames: int | None = MAX_FRAMES_PER_SCENE) -> list[int]:
+def select_frames(frame_ids, max_frames: int | None = MAX_FRAMES_PER_SCENE,
+                  selection: str = "even") -> list[int]:
     """
-    Choose up to max_frames evenly spaced frame IDs (None keeps them all).
+    Choose up to max_frames frame IDs (None keeps them all).
 
-    There's no randomness, so everyone gets the same frames. Each chosen frame
-    is the middle of one of max_frames equal parts of the video.
+    There's no randomness, so everyone gets the same frames. With "even", each
+    chosen frame is the middle of one of max_frames equal parts of the video.
+    With "first", they're the lowest frame IDs.
     """
+    if selection not in FRAME_SELECTIONS:
+        raise ValueError(f"selection must be one of {FRAME_SELECTIONS}, got {selection!r}")
     frame_ids = sorted(frame_ids)
     n = len(frame_ids)
     if max_frames is None or n <= max_frames:
         return frame_ids
+    if selection == "first":
+        return frame_ids[:max_frames]
     return [frame_ids[(2 * i + 1) * n // (2 * max_frames)] for i in range(max_frames)]
 
 
@@ -244,7 +253,7 @@ class FisheyeToPinhole:
 
 class ASEDataset(Dataset):
     """
-    Undistorted single frames from one scene-level split.
+    Undistorted single frames from one scene-level split, or from every scene.
 
     Each item contains:
         image        float32 [3, size, size], ImageNet-normalized
@@ -256,11 +265,15 @@ class ASEDataset(Dataset):
         depth_valid  bool    [size, size]
 
     Args:
+        split: "train", "val" or "test", based on the scene ID. "all" uses every
+            scene in root. Only use it for a separate folder, such as scenes
+            400-409, so training scenes aren't included.
         size: Output side length; must be a multiple of 14.
         focal: Pinhole focal length in pixels. A smaller value gives a wider
             view. By default, it's the native focal length scaled to ``size``.
-        max_frames_per_scene: Use at most this many evenly spaced frames from
-            each scene, so long scenes don't dominate. None keeps every frame.
+        frame_selection: "even" or "first", as in select_frames().
+        max_frames_per_scene: Use at most this many frames from each scene,
+            so long scenes don't dominate. None keeps every frame.
         rotate_cw90: Rotate 90 degrees clockwise after undistortion. Check the
             direction in the check_ase.py previews.
         load_depth: Set to False when only teacher outputs are needed.
@@ -273,26 +286,30 @@ class ASEDataset(Dataset):
         size: int = 700,
         focal: float | None = None,
         max_frames_per_scene: int | None = MAX_FRAMES_PER_SCENE,
+        frame_selection: str = "even",
         rotate_cw90: bool = True,
         load_depth: bool = True,
     ):
-        if split not in SPLITS:
-            raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
+        if split not in (*SPLITS, "all"):
+            raise ValueError(f"split must be one of {SPLITS} or 'all', got {split!r}")
         if size <= 0 or size % PATCH_SIZE:
             raise ValueError(f"size must be a positive multiple of {PATCH_SIZE}, got {size}")
         if max_frames_per_scene is not None and max_frames_per_scene < 1:
             raise ValueError("max_frames_per_scene must be at least 1, or None")
+        if frame_selection not in FRAME_SELECTIONS:
+            raise ValueError(f"frame_selection must be one of {FRAME_SELECTIONS}, "
+                             f"got {frame_selection!r}")
 
         self.rotate_cw90 = rotate_cw90
         self.load_depth = load_depth
         self.samples: list[tuple[int, int, Path, Path | None]] = []
         for scene in list_scenes(root):
             scene_id = int(scene.name)
-            if scene_split(scene_id) != split:
+            if split != "all" and scene_split(scene_id) != split:
                 continue
             rgb = rgb_frames(scene)
             depth = depth_frames(scene) if load_depth else {}
-            for frame_id in select_frames(rgb, max_frames_per_scene):
+            for frame_id in select_frames(rgb, max_frames_per_scene, frame_selection):
                 if load_depth and frame_id not in depth:
                     raise FileNotFoundError(
                         f"Scene {scene_id}, frame {frame_id} has RGB but no matching depth "
