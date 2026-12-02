@@ -68,9 +68,13 @@ def evenly_spaced(items: list[str], count: int) -> list[str]:
 
 
 def create_manifests(index_json: Path, zip_root: Path, out_dir: Path,
-                     frames_per_scene: int, min_frames: int, seed: int):
+                     frames_per_scene: int, min_frames: int, seed: int, single_split: str = ""):
     rows = read_index(index_json)
-    splits = split_scenes(rows, seed)
+    if single_split:
+        rows = sorted((r for r in rows if int(r.get("num_rgb", 0)) > 0), key=lambda r: int(r["scene_id"]))
+        splits = {single_split: rows}
+    else:
+        splits = split_scenes(rows, seed)
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {}
     for split, split_rows in splits.items():
@@ -149,7 +153,10 @@ class ASEMultiViewDataset(Dataset):
     def __init__(self, manifest, num_views=4, process_res=504,
                  process_res_method="upper_bound_resize", mode="train",
                  stride_range=(3, 15), repeats=1, load_depth=False,
-                 depth_scale=1000.0, cos_map=None):
+                 depth_scale=1000.0, cos_map=None, frames_per_scene=0, frame_pick="even"):
+        """frames_per_scene > 0 (eval only): one item per frame, up to that many evenly spaced
+        frames per scene, each run as its own `num_views`-view sample (num_views=1 = monocular).
+        """
         self.rows = [json.loads(l) for l in Path(manifest).read_text().splitlines() if l.strip()]
         if not self.rows:
             raise RuntimeError(f"Empty manifest: {manifest}")
@@ -179,8 +186,19 @@ class ASEMultiViewDataset(Dataset):
                 with zipfile.ZipFile(archive) as zf:
                     for r in rows:
                         r["all_frames"] = archive_rgb_members(zf, int(r["scene_id"]))
+        # Per-frame evaluation: (row, [frame], frame_index) items.
+        self.items = None
+        if frames_per_scene and mode != "train":
+            self.items = []
+            for r in self.rows:
+                picked = (r["all_frames"][:frames_per_scene] if frame_pick == "first"
+                          else evenly_spaced(r["all_frames"], frames_per_scene))
+                for k, fr in enumerate(picked):
+                    self.items.append((r, [fr], k))
 
     def __len__(self):
+        if self.items is not None:
+            return len(self.items)
         return len(self.rows) * (self.repeats if self.mode == "train" else 1)
 
     def _zip(self, archive: str) -> zipfile.ZipFile:
@@ -213,8 +231,12 @@ class ASEMultiViewDataset(Dataset):
         if self._proc is None:
             from depth_anything_3.utils.io.input_processor import InputProcessor
             self._proc = InputProcessor()
-        row = self.rows[index % len(self.rows)]
-        members = self._select(row["all_frames"], row["scene_id"])
+        frame_index = -1
+        if self.items is not None:
+            row, members, frame_index = self.items[index]
+        else:
+            row = self.rows[index % len(self.rows)]
+            members = self._select(row["all_frames"], row["scene_id"])
         zf = self._zip(row["archive"])
         images = []
         for m in members:
@@ -222,7 +244,8 @@ class ASEMultiViewDataset(Dataset):
                 images.append(Image.open(stream).convert("RGB").copy())
         imgs, _, _ = self._proc(images, None, None, self.process_res,
                                 self.process_res_method, num_workers=1, sequential=True)
-        out = {"images": imgs.float(), "scene_id": int(row["scene_id"]), "members": members}
+        out = {"images": imgs.float(), "scene_id": int(row["scene_id"]), "members": members,
+               "frame_index": frame_index}
         if self.load_depth:
             H, W = imgs.shape[-2:]
 
@@ -261,7 +284,8 @@ def collate_scenes(batch):
     import torch
     out = {"images": torch.stack([b["images"] for b in batch]),
            "scene_id": [b["scene_id"] for b in batch],
-           "members": [b["members"] for b in batch]}
+           "members": [b["members"] for b in batch],
+           "frame_index": [b.get("frame_index", -1) for b in batch]}
     for key in ("gt_depth", "gt_depth_ray"):
         if key in batch[0]:
             out[key] = torch.stack([b[key] for b in batch])
@@ -278,9 +302,11 @@ def main():
     p.add_argument("--frames-per-scene", type=int, default=8)
     p.add_argument("--min-frames", type=int, default=8)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--single-split", default="",
+                   help="put ALL indexed scenes in this one split (e.g. 'test' for a held-out set)")
     args = p.parse_args()
     create_manifests(Path(args.index_json), Path(args.zip_root), Path(args.out_dir),
-                     args.frames_per_scene, args.min_frames, args.seed)
+                     args.frames_per_scene, args.min_frames, args.seed, args.single_split)
 
 
 if __name__ == "__main__":

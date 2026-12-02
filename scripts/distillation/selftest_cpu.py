@@ -72,6 +72,16 @@ def main():
     assert all(p_.grad is None for p_ in net.parameters()), "teacher/head must stay frozen"
     print(f"student backbone params: {K.count_params(student)/1e6:.1f}M")
 
+    # depth-only head: same depth/conf as the full head, no ray outputs
+    with torch.no_grad():
+        full = snet(x, None, None, [], False, False, K.REF_VIEW_STRATEGY)
+        K.make_head_depth_only(net.head)  # head is shared with snet
+        lite = snet(x, None, None, [], False, False, K.REF_VIEW_STRATEGY)
+    assert torch.allclose(full.depth, lite.depth, atol=1e-5), \
+        f"depth-only head changed depth (max diff {float((full.depth - lite.depth).abs().max())})"
+    assert "ray" not in lite and "ray_conf" not in lite
+    print("[ok] depth-only head: depth identical to the full head, ray branch skipped")
+
     if a.manifest:
         from ase_zip_dataset import ASEMultiViewDataset, collate_scenes
         ds = ASEMultiViewDataset(a.manifest, num_views=4, process_res=504, mode="train",
