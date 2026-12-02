@@ -1,0 +1,2802 @@
+{
+ "scene400_f0000000_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   893.0000066757202,
+   7765.999794006348
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000001_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   907.0000052452087,
+   7666.999816894531
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000002_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   935.0000023841858,
+   7578.000068664551
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000003_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   978.9999723434448,
+   7490.0197792053405
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000004_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1026.9999504089355,
+   7407.9999923706055
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000005_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1049.9999523162842,
+   7320.000171661377
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000006_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1041.0000085830688,
+   7224.01997566225
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000007_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1031.999945640564,
+   7144.000053405762
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000008_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1113.9999628067017,
+   7085.000038146973
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000009_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1238.0000352859497,
+   6978.000164031982
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000010_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1202.0000219345093,
+   6368.99995803833
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000011_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1164.9999618530273,
+   5908.999919891357
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000012_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1133.0000162124634,
+   5677.000045776367
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000013_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1110.0000143051147,
+   5572.999954223633
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000014_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1100.000023841858,
+   6049.0197944641295
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000015_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1067.0000314712524,
+   5270.999908447266
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000016_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1552.0000457763672,
+   5127.999782562256
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000017_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1554.9999475479126,
+   5236.999988555908
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000018_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1554.9999475479126,
+   5309.999942779541
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene400_f0000019_fastvit_sa12_student.png": {
+  "scene": "400",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1508.0000162124634,
+   5051.000118255615
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000000_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1393.0000066757202,
+   4455.999851226807
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000001_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1381.9999694824219,
+   4353.000164031982
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000002_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1373.9999532699585,
+   4249.000072479248
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000003_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1368.0000305175781,
+   4144.999980926514
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000004_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1363.9999628067017,
+   4027.9998779296875
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000005_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1360.9999418258667,
+   3901.9999504089355
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000006_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1358.0000400543213,
+   3773.9999294281006
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000007_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1356.9999933242798,
+   3644.0000534057617
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000008_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1350.000023841858,
+   3512.00008392334
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000009_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1338.0000591278076,
+   3378.000020980835
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000010_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1327.9999494552612,
+   3243.000030517578
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000011_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1325.9999752044678,
+   3105.0000190734863
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000012_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1340.999960899353,
+   2967.9999351501465
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000013_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1302.9999732971191,
+   2828.9999961853027
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000014_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1207.0000171661377,
+   2690.000057220459
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000015_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1121.000051498413,
+   2552.000045776367
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000016_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1054.9999475479126,
+   2414.9999618530273
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000017_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1013.0000114440918,
+   2280.9998989105225
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000018_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1026.9999504089355,
+   2150.0000953674316
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene401_f0000019_fastvit_sa12_student.png": {
+  "scene": "401",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   935.9999895095825,
+   2028.0001163482666
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000000_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1419.9999570846558,
+   5401.999950408936
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000001_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1345.9999561309814,
+   5098.000049591064
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000002_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1152.999997138977,
+   5160.999774932861
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000003_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   845.0000286102295,
+   5163.000106811523
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000004_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   669.0000295639038,
+   4728.000164031982
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000005_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   521.0000276565552,
+   4288.000106811523
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000006_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   400.0000059604645,
+   6032.9999923706055
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000007_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   363.0000054836273,
+   5979.000091552734
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000008_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   363.0000054836273,
+   5835.999965667725
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000009_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   314.0000104904175,
+   3707.9999446868896
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000010_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   268.0000066757202,
+   4094.9997901916504
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000011_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   217.99999475479126,
+   5172.999858856201
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000012_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   207.0000022649765,
+   5881.020040512103
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000013_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1141.9999599456787,
+   6007.019968032855
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000014_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0000114440918,
+   5046.000003814697
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000015_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1276.0000228881836,
+   3835.9999656677246
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000016_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1220.0000286102295,
+   3141.9999599456787
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000017_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1166.0000085830688,
+   2888.000011444092
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000018_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1105.9999465942383,
+   2711.9998931884766
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene402_f0000019_fastvit_sa12_student.png": {
+  "scene": "402",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1146.0000276565552,
+   2569.999933242798
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000000_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   848.9999771118164,
+   9942.999839782715
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000001_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   791.0000085830688,
+   10064.000129699707
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000002_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   732.9999804496765,
+   10465.00015258789
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000003_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   680.0000071525574,
+   10364.999771118164
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000004_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   634.0000033378601,
+   10229.000091552734
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000005_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   587.0000123977661,
+   10093.000411987305
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000006_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   640.999972820282,
+   9956.000328063965
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000007_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   776.0000228881836,
+   9821.000099182129
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000008_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   774.9999761581421,
+   9685.0004196167
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000009_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   785.0000262260437,
+   9548.999786376953
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000010_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   948.0000138282776,
+   9416.000366210938
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000011_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   957.0000171661377,
+   9284.99984741211
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000012_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   968.999981880188,
+   9161.00025177002
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000013_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   963.9999866485596,
+   9048.00033569336
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000014_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   915.0000214576721,
+   8942.000389099121
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000015_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   794.0000295639038,
+   8821.000099182129
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000016_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   690.9999847412109,
+   8678.999900817871
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000017_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   662.9999876022339,
+   8545.000076293945
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000018_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   688.0000233650208,
+   8401.000022888184
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene403_f0000019_fastvit_sa12_student.png": {
+  "scene": "403",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   739.0000224113464,
+   8288.000106811523
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000000_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1097.000002861023,
+   4836.999893188477
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000001_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   814.9999976158142,
+   4800.000190734863
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000002_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   901.0000228881836,
+   4710.000038146973
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000003_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   863.9600205421457,
+   4678.999900817871
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000004_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   870.9999918937683,
+   4415.999889373779
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000005_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1039.9999618530273,
+   4294.000148773193
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000006_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1049.9999523162842,
+   4197.999954223633
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000007_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1442.9999589920044,
+   4107.999801635742
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000008_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1383.9999437332153,
+   4054.999828338623
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000009_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1268.0000066757202,
+   4395.999908447266
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000010_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1146.0000276565552,
+   4260.000228881836
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000011_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1029.0000438690186,
+   4152.9998779296875
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000012_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   944.9999928474426,
+   4034.9998474121094
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000013_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   888.0000114440918,
+   3915.9998893737793
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000014_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   838.9999866485596,
+   3802.000045776367
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000015_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   814.9999976158142,
+   3694.999933242798
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000016_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   810.0000023841858,
+   3594.0001010894775
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000017_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   805.0000071525574,
+   3496.000051498413
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000018_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   796.999990940094,
+   3447.000026702881
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene404_f0000019_fastvit_sa12_student.png": {
+  "scene": "404",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   787.9999876022339,
+   3345.9999561309814
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000000_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1279.9999713897705,
+   9782.999992370605
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000001_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1258.9999437332153,
+   9676.019649505633
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000002_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1059.999942779541,
+   9496.000289916992
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000003_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1305.999994277954,
+   9388.999938964844
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000004_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1340.999960899353,
+   9199.999809265137
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000005_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1399.999976158142,
+   9159.000396728516
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000006_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1338.9999866485596,
+   9062.999725341797
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000007_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1220.9999561309814,
+   8963.000297546387
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000008_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0000114440918,
+   8869.999885559082
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000009_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1121.999979019165,
+   8750.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000010_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1136.0000371932983,
+   8682.999610900879
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000011_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0000114440918,
+   8668.999671936035
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000012_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1231.9999933242798,
+   8678.000450134277
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000013_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1179.9999475479126,
+   8647.000312805176
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000014_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1075.0000476837158,
+   8600.000381469727
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000015_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   971.0000157356262,
+   8656.000137329102
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000016_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   851.9999980926514,
+   8937.000274658203
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000017_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   726.9999980926514,
+   8284.000396728516
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000018_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   610.0000143051147,
+   7548.999786376953
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene405_f0000019_fastvit_sa12_student.png": {
+  "scene": "405",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   527.999997138977,
+   5905.00020980835
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000000_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1677.0000457763672,
+   3165.9998893737793
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000001_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1697.9999542236328,
+   2969.0001010894775
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000002_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1626.9999742507935,
+   2845.0000286102295
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000003_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1608.9999675750732,
+   2789.0000343322754
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000004_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1623.9999532699585,
+   3174.0200233459655
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000005_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1514.0000581741333,
+   3450.999975204468
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000006_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1373.9999532699585,
+   3361.999988555908
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000007_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1261.9999647140503,
+   3267.9998874664307
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000008_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1195.0000524520874,
+   3178.999900817871
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000009_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1151.9999504089355,
+   3094.0001010894775
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000010_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1059.000015258789,
+   3007.999897003174
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000011_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   968.999981880188,
+   2914.9999618530273
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000012_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   882.0000290870667,
+   2818.000078201294
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000013_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   799.0000247955322,
+   2721.9998836517334
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000014_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   717.9999947547913,
+   2630.000114440918
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000015_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   638.9999985694885,
+   2539.9999618530273
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000016_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   559.0000152587891,
+   2447.999954223633
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000017_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   483.99999737739563,
+   2369.999885559082
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000018_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   414.000004529953,
+   2328.000068664551
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene406_f0000019_fastvit_sa12_student.png": {
+  "scene": "406",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   354.99998927116394,
+   2341.0000801086426
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000000_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1350.000023841858,
+   9854.999542236328
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000001_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1340.000033378601,
+   9494.999885559082
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000002_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1335.0000381469727,
+   9262.00008392334
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000003_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1327.0000219345093,
+   9055.999755859375
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000004_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1309.999942779541,
+   8899.999618530273
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000005_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1023.0000019073486,
+   8774.999618530273
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000006_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1180.999994277954,
+   8671.99993133545
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000007_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1161.9999408721924,
+   8585.000038146973
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000008_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1162.999987602234,
+   8522.99976348877
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000009_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1141.9999599456787,
+   8505.999565124512
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000010_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1110.0000143051147,
+   8543.000221252441
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000011_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1049.9999523162842,
+   8755.000114440918
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000012_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1003.9999485015869,
+   9320.019702911395
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000013_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   998.0000257492065,
+   9354.999542236328
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000014_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1001.0000467300415,
+   9285.019855499286
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000015_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1018.0000066757202,
+   9147.000312805176
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000016_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1049.9999523162842,
+   8961.000442504883
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000017_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1093.999981880188,
+   8800.000190734863
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000018_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1082.9999446868896,
+   8727.02022552492
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene407_f0000019_fastvit_sa12_student.png": {
+  "scene": "407",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1000.0,
+   8720.000267028809
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000000_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1026.0000228881836,
+   9015.020332336444
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000001_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1072.9999542236328,
+   8968.000411987305
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000002_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1342.0000076293945,
+   8769.000053405762
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000003_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1322.9999542236328,
+   8599.019985198993
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000004_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1256.00004196167,
+   8522.000312805176
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000005_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1159.000039100647,
+   8498.99959564209
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000006_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1032.9999923706055,
+   8482.999801635742
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000007_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   913.9799749851223,
+   8420.999526977539
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000008_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   833.9999914169312,
+   8298.00033569336
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000009_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   755.9999823570251,
+   8114.00032043457
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000010_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   723.9999771118164,
+   7876.999855041504
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000011_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   707.0000171661377,
+   7612.99991607666
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000012_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   694.9999928474426,
+   7331.01984977724
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000013_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   690.9999847412109,
+   7073.999881744385
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000014_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   708.0000042915344,
+   6894.000053405762
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000015_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   694.9999928474426,
+   6821.000099182129
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000016_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   725.0000238418579,
+   6919.000148773193
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000017_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   769.9999809265137,
+   7052.000045776367
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000018_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   892.0000195503235,
+   7128.019790649432
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene408_f0000019_fastvit_sa12_student.png": {
+  "scene": "408",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   912.0000004768372,
+   7125.0
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000000_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000000.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   939.9999976158142,
+   5382.999897003174
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000001_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000001.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   882.0000290870667,
+   5377.019853591937
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000002_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000002.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   930.9999942779541,
+   5421.999931335449
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000003_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000003.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1044.0000295639038,
+   5347.0001220703125
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000004_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000004.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1128.000020980835,
+   5238.999843597412
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000005_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000005.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1159.999966621399,
+   5098.000049591064
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000006_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000006.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1162.999987602234,
+   4899.00016784668
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000007_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000007.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1154.0000438690186,
+   4697.000026702881
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000008_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000008.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1143.0000066757202,
+   4549.0197944641295
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000009_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000009.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1136.0000371932983,
+   4474.01997566225
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000010_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000010.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1133.9999437332153,
+   4399.00016784668
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000011_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000011.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1138.0000114440918,
+   4335.999965667725
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000012_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000012.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1144.9999809265137,
+   4354.000091552734
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000013_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000013.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1149.0000486373901,
+   4910.999774932861
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000014_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000014.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1149.999976158142,
+   7367.000102996826
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000015_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000015.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1146.9999551773071,
+   8293.000221252441
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000016_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000016.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1144.0000534057617,
+   8215.02014160158
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000017_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000017.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1141.9999599456787,
+   8081.000328063965
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000018_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000018.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1141.0000324249268,
+   7984.000205993652
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ },
+ "scene409_f0000019_fastvit_sa12_student.png": {
+  "scene": "409",
+  "frame": "vignette0000019.jpg",
+  "size": [
+   700,
+   700
+  ],
+  "color_range": [
+   1141.9999599456787,
+   7913.000106811523
+  ],
+  "error_range": null,
+  "median_scaled_to_gt": true
+ }
+}

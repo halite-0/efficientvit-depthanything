@@ -1,0 +1,51 @@
+{
+  "checkpoint": "/home/gwang2/TinyML/runs/sa12_10ep/best.pt",
+  "step": 6440,
+  "teacher": "depth-anything/DA3-GIANT",
+  "student": "fastvit_sa12.apple_dist_in1k",
+  "split": "all",
+  "label": "ASE 400-409 (raw fisheye)",
+  "scenes": [
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409
+  ],
+  "max_frames_per_scene": 20,
+  "frame_selection": "first",
+  "images": 200,
+  "images_with_gt": 200,
+  "image_size": 700,
+  "fused": true,
+  "geometry": "raw fisheye, center crop, ray distance (RepViT branch)",
+  "head": "depth-only",
+  "metrics": {
+    "student_vs_gt": {
+      "abs_rel": 0.28260409850627183,
+      "rmse": 1.0686716043949127,
+      "delta1": 0.5510721846669913
+    },
+    "da3_vs_gt": {
+      "abs_rel": 0.1642920983210206,
+      "rmse": 0.6537764839082957,
+      "delta1": 0.7553964741528034
+    },
+    "student_vs_da3": {
+      "abs_rel": 0.2800570720434189,
+      "rmse": 0.2682351818680763,
+      "delta1": 0.5515936360508203
+    },
+    "student_vs_da3_unscaled": {
+      "abs_rel": 0.30985871955752375,
+      "rmse": 0.2513324803113937,
+      "delta1": 0.5228666045516729
+    }
+  },
+  "training_check": null
+}

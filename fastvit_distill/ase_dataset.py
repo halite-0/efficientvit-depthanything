@@ -277,6 +277,11 @@ class ASEDataset(Dataset):
         rotate_cw90: Rotate 90 degrees clockwise after undistortion. Check the
             direction in the check_ase.py previews.
         load_depth: Set to False when only teacher outputs are needed.
+        raw_fisheye: Match the RepViT branch's evaluation instead: crop the
+            center of the raw fisheye frame to size x size, without undistorting
+            or rotating it, and use ASE's raw ray distance (mm / 1000) as depth.
+            Only 0 and 65535 are masked, and image_valid is True everywhere.
+            There are no intrinsics, because the image isn't a pinhole camera.
     """
 
     def __init__(
@@ -289,6 +294,7 @@ class ASEDataset(Dataset):
         frame_selection: str = "even",
         rotate_cw90: bool = True,
         load_depth: bool = True,
+        raw_fisheye: bool = False,
     ):
         if split not in (*SPLITS, "all"):
             raise ValueError(f"split must be one of {SPLITS} or 'all', got {split!r}")
@@ -300,8 +306,11 @@ class ASEDataset(Dataset):
             raise ValueError(f"frame_selection must be one of {FRAME_SELECTIONS}, "
                              f"got {frame_selection!r}")
 
-        self.rotate_cw90 = rotate_cw90
+        # the raw frames are never rotated, as in the RepViT branch.
+        self.rotate_cw90 = rotate_cw90 and not raw_fisheye
         self.load_depth = load_depth
+        self.raw_fisheye = raw_fisheye
+        self.size = size
         self.samples: list[tuple[int, int, Path, Path | None]] = []
         for scene in list_scenes(root):
             scene_id = int(scene.name)
@@ -319,7 +328,8 @@ class ASEDataset(Dataset):
             raise RuntimeError(f"No {split!r} frames found in {root}. Scene IDs ending in "
                                "8 are val, 9 are test, and all others are train.")
 
-        self.camera = FisheyeToPinhole(size, focal)
+        # the raw frames don't need a camera mapping.
+        self.camera = None if raw_fisheye else FisheyeToPinhole(size, focal)
         self.mean = torch.tensor(IMAGENET_MEAN).view(3, 1, 1)
         self.std = torch.tensor(IMAGENET_STD).view(3, 1, 1)
 
@@ -331,8 +341,38 @@ class ASEDataset(Dataset):
         # safe to batch in DataLoader workers.
         return torch.rot90(x, k=-1, dims=(-2, -1)).contiguous() if self.rotate_cw90 else x
 
+    def _crop(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Take the center size x size pixels of a raw frame [..., H, W].
+        """
+        height, width = x.shape[-2:]
+        if min(height, width) < self.size:
+            raise ValueError(f"The raw frame is {height}x{width}, smaller than {self.size}")
+        top, left = (height - self.size) // 2, (width - self.size) // 2
+        return x[..., top:top + self.size, left:left + self.size].contiguous()
+
+    def _raw_item(self, scene_id: int, frame_id: int, rgb_path: Path,
+                  depth_path: Path | None) -> dict:
+        image = self._crop(load_rgb(rgb_path))
+        item = {
+            "image": (image - self.mean) / self.std,
+            "image_valid": torch.ones(self.size, self.size, dtype=torch.bool),
+            "scene_id": scene_id,
+            "frame_id": frame_id,
+        }
+        if self.load_depth:
+            raw = self._crop(torch.from_numpy(load_depth_mm(depth_path).astype(np.float32)))
+            valid = torch.ones_like(raw, dtype=torch.bool)
+            for value in INVALID_DEPTH_MM:
+                valid &= raw != value
+            item["depth"] = torch.where(valid, raw / 1000.0, torch.zeros_like(raw))
+            item["depth_valid"] = valid
+        return item
+
     def __getitem__(self, index: int) -> dict:
         scene_id, frame_id, rgb_path, depth_path = self.samples[index]
+        if self.raw_fisheye:
+            return self._raw_item(scene_id, frame_id, rgb_path, depth_path)
         image = self.camera.rgb(load_rgb(rgb_path))
         item = {
             "image": self._orient((image - self.mean) / self.std),

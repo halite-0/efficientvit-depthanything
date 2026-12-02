@@ -15,12 +15,19 @@ supports bf16 is required.
 
 Also saves depth_ranges.csv, with each file's color range in DA3's depth scale,
 which isn't meters. A color bar can be added later from it.
+
+With --raw-fisheye, the images match the RepViT branch's render_depth.py, so
+every student's images look the same: center-cropped raw fisheye frames, the
+student's depth median-scaled to the ground truth, a color range of the 2nd-98th
+percentile of the ground truth, every pixel colored, and files named
+scene400_f0000000_<model>_student.png, plus manifest_student.json.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 from pathlib import Path
 
 import numpy as np
@@ -47,6 +54,21 @@ def colorize(depth: np.ndarray, inside: np.ndarray) -> tuple[np.ndarray, float, 
     return rgb, float(low), float(high)
 
 
+def colorize_like_repvit(depth: np.ndarray, gt: np.ndarray,
+                         valid: np.ndarray) -> tuple[np.ndarray, float, float]:
+    """
+    Color the depth the way the RepViT branch does. Returns the image and its
+    color range in meters.
+
+    The prediction is median-scaled to the ground truth, and the color range is
+    the ground truth's 2nd-98th percentile. Every pixel is colored.
+    """
+    low, high = np.percentile(gt[valid], [2, 98])
+    scaled = depth * (np.median(gt[valid]) / max(float(np.median(depth[valid])), 1e-6))
+    values = np.clip((scaled - low) / max(high - low, 1e-9), 0, 1)
+    return (DEPTH_CMAP(values)[..., :3] * 255).round().astype(np.uint8), float(low), float(high)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -65,6 +87,10 @@ def main() -> None:
     parser.add_argument("--head-chunk", type=int, default=4,
                         help="images sent through the depth head at a time")
     parser.add_argument("--num-workers", type=int, default=8)
+    parser.add_argument("--raw-fisheye", action="store_true",
+                        help="match the RepViT branch's images (see above)")
+    parser.add_argument("--model-tag", default="fastvit_sa12",
+                        help="model name in the --raw-fisheye file names")
     args = parser.parse_args()
     if min(args.batch_size, args.head_chunk) < 1 or min(args.max_frames, args.num_workers) < 0:
         parser.error("batch sizes must be at least 1, and --max-frames and --num-workers "
@@ -76,8 +102,9 @@ def main() -> None:
                             weights_only=True)
     settings = checkpoint["settings"]
     dataset = ASEDataset(args.root.expanduser(), split="all", size=settings["image_size"],
-                         load_depth=False, max_frames_per_scene=args.max_frames or None,
-                         frame_selection=args.frames)
+                         load_depth=args.raw_fisheye,
+                         max_frames_per_scene=args.max_frames or None,
+                         frame_selection=args.frames, raw_fisheye=args.raw_fisheye)
     scenes = sorted({sample[0] for sample in dataset.samples})
     if scenes != args.scenes:
         raise SystemExit(f"FATAL: expected scenes {args.scenes}, but found {scenes}")
@@ -96,7 +123,7 @@ def main() -> None:
 
     out = args.out.expanduser()
     out.mkdir(parents=True, exist_ok=True)
-    rows = []
+    rows, manifest = [], {}
     with torch.no_grad():
         for batch in loader:
             images = batch["image"].cuda(non_blocking=True)
@@ -110,13 +137,27 @@ def main() -> None:
             depth, inside = depth.cpu().numpy(), batch["image_valid"].numpy()
             for i in range(images.shape[0]):
                 scene, frame = batch["scene_id"][i].item(), batch["frame_id"][i].item()
-                name = f"scene{scene}_frame{frame:04d}.png"
-                rgb, low, high = colorize(depth[i], inside[i])
+                if args.raw_fisheye:
+                    gt, valid = batch["depth"][i].numpy(), batch["depth_valid"][i].numpy()
+                    if not valid.any():
+                        raise SystemExit(f"FATAL: scene {scene}, frame {frame} has no valid depth")
+                    name = f"scene{scene}_f{frame:07d}_{args.model_tag}_student.png"
+                    rgb, low, high = colorize_like_repvit(depth[i], gt, valid)
+                    # RepViT's manifest stores the range in ASE's millimeters.
+                    manifest[name] = {"scene": str(scene), "frame": f"vignette{frame:07d}.jpg",
+                                      "size": [rgb.shape[1], rgb.shape[0]],
+                                      "color_range": [1000 * low, 1000 * high],
+                                      "error_range": None, "median_scaled_to_gt": True}
+                else:
+                    name = f"scene{scene}_frame{frame:04d}.png"
+                    rgb, low, high = colorize(depth[i], inside[i])
                 Image.fromarray(rgb).save(out / name)
                 rows.append({"file": name, "scene_id": scene, "frame_id": frame,
                              "near_color_depth": low, "far_color_depth": high})
             print(f"  {len(rows)}/{len(dataset)} saved", flush=True)
 
+    if args.raw_fisheye:
+        (out / "manifest_student.json").write_text(json.dumps(manifest, indent=1))
     with open(out / "depth_ranges.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()

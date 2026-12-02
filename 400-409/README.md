@@ -32,6 +32,20 @@ Encoder and head are timed separately and added. The student's encoder time incl
 
 GPU times use 49 of the 200 images, and CPU times use 10 (one from each scene). Medians of at least 10 runs after 2 warmup runs.
 
+## Raw fisheye setup (to compare with the other students)
+
+`raw_fisheye/` uses the same 200 images, evaluated like the RepViT branch: raw fisheye frames center-cropped to 700x700 (not undistorted or rotated), ASE's raw ray distance as ground truth, and only depth values 0 and 65535 masked. AbsRel is calculated the same way (per-image median scaling, then means). **Our student was trained on undistorted pinhole images, so raw fisheye images are new to it.** RepViT and TinyViT use DA3-LARGE, while we use DA3-GIANT.
+
+| Comparison | AbsRel ↓ | RMSE ↓ | δ1 ↑ |
+|---|---|---|---|
+| DA3 vs. ground truth | 0.1643 | 0.6538 m | 0.7554 |
+| **Student vs. ground truth** | **0.2826** | **1.0687 m** | **0.5511** |
+| Student vs. DA3 | 0.2801 | 0.2682 (DA3's scale) | 0.5516 |
+
+DA3's own error rises from 0.0096 to 0.1643 in this setup, because DA3 predicts z-depth for a standard camera, but the ground truth is ray distance on fisheye images. Speed doesn't depend on this setup.
+
+`raw_fisheye/depth_maps/` has the student's depth for all 200 images, in the same format as the RepViT branch (`scene<ID>_f<FRAME>_fastvit_sa12_student.png`, median-scaled to the ground truth, color range = ground truth's 2nd-98th percentile), with `manifest_student.json`.
+
 ## Files
 
 - `results.json`: accuracy, settings and the list of scenes

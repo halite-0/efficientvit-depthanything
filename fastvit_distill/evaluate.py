@@ -159,6 +159,9 @@ def main() -> None:
     parser.add_argument("--frames", default="even", choices=FRAME_SELECTIONS,
                         help="evenly spaced frames, or the first ones in each scene")
     parser.add_argument("--label", help="name for the figures (default: the split)")
+    parser.add_argument("--raw-fisheye", action="store_true",
+                        help="evaluate like the RepViT branch: center-cropped raw fisheye "
+                             "frames and raw ray-distance depth, instead of pinhole z-depth")
     parser.add_argument("--batch-size", type=int, default=49)
     parser.add_argument("--head-chunk", type=int, default=4,
                         help="images sent through the depth head at a time")
@@ -167,6 +170,8 @@ def main() -> None:
     if min(args.batch_size, args.head_chunk) < 1 or min(args.num_workers, args.max_frames) < 0:
         parser.error("batch sizes must be at least 1, and --num-workers and --max-frames "
                      "can't be negative")
+    if args.raw_fisheye and args.split == "val":
+        parser.error("--raw-fisheye can't check the training score, which used pinhole images")
     if args.split == "all" and args.scenes is None:
         parser.error("--split all needs --scenes, so training scenes aren't included by mistake")
     if args.split == "val" and (args.max_frames, args.frames) != (MAX_FRAMES_PER_SCENE, "even"):
@@ -186,7 +191,7 @@ def main() -> None:
     dataset = ASEDataset(args.root.expanduser(), split=args.split,
                          size=settings["image_size"],
                          max_frames_per_scene=args.max_frames or None,
-                         frame_selection=args.frames)
+                         frame_selection=args.frames, raw_fisheye=args.raw_fisheye)
     scenes = sorted({sample[0] for sample in dataset.samples})
     if args.scenes is not None and scenes != args.scenes:
         raise SystemExit(f"FATAL: expected scenes {args.scenes}, but found {scenes}")
@@ -253,6 +258,8 @@ def main() -> None:
             "frame_selection": args.frames,
             "images": len(rows), "images_with_gt": num_gt,
             "image_size": settings["image_size"], "fused": True,
+            "geometry": ("raw fisheye, center crop, ray distance (RepViT branch)"
+                         if args.raw_fisheye else "pinhole, rotated upright, z-depth"),
             "head": "depth-only", "metrics": averages, "training_check": check,
         }, f, indent=2)
     fields = ["index", "scene_id", "frame_id",
