@@ -5,3 +5,4 @@ __pycache__/
 logs/
 runs/*/last.pt
 runs/archive/
+results_raw/

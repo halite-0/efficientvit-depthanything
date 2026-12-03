@@ -63,6 +63,11 @@ def get_args(argv=None):
     ap.add_argument("--lat-scene", default=None,
                     help="time on REAL frames: the first N frames of this scene (N = batch size / view count), e.g. 400. "
                          "Needs --split-file (for the data root). Default: random input, which gives the same timings")
+    ap.add_argument("--depth-only-head", action="store_true",
+                    help="latency: patch the depth head to skip the ray branch (same as the tinyvit/fastvit benchmarks)")
+    ap.add_argument("--channels-last", action="store_true",
+                    help="latency: student weights in channels_last memory format (the default NCHW path is erratic and 5-15x slower at batch 2-6)")
+    ap.add_argument("--no-teacher-timing", action="store_true", help="latency: time only the student (teacher columns left empty)")
     ap.add_argument("--lat-mode", default="batch", choices=["batch", "views", "both"],
                     help="batch = N independent images; views = ONE scene with N views (teacher cross-view attention is active)")
     return ap.parse_args(argv)
@@ -299,9 +304,14 @@ def run_latency(a):
     torch.set_num_threads(a.threads)
     net, student, ck = load_models(a, torch.device("cpu"))
     student.reparameterize()                      # fuse RepViT branches (inference form)
+    if a.channels_last:
+        student.to(memory_format=torch.channels_last)
     sbb = _Fp32Out(student)
     amp = dict(device_type="cpu", enabled=False)
-    res = dict(ckpt=str(a.ckpt), threads=a.threads, torch=torch.__version__, repeats=a.lat_repeats, cpu=cpu_model(),
+    if a.depth_only_head:
+        from .head_utils import make_head_depth_only
+        make_head_depth_only(net.head)
+    res = dict(depth_only_head=a.depth_only_head, channels_last=a.channels_last, ckpt=str(a.ckpt), threads=a.threads, torch=torch.__version__, repeats=a.lat_repeats, cpu=cpu_model(),
                node=platform.node(), sizes={}, scaling={})
     batches = sorted(set(a.lat_batch_sizes) | {1})
     modes = ["batch", "views"] if a.lat_mode == "both" else [a.lat_mode]
@@ -324,10 +334,11 @@ def run_latency(a):
     def measure(x, B):
         reps = a.lat_repeats if B <= 4 else min(a.lat_repeats, 3)      # big batches are slow: fewer repeats
         warm = 2 if B <= 2 else 1
+        nan = float("nan")
         r = dict(
-            teacher_backbone_ms=sync_time(lambda: net.backbone(x, cam_token=None, export_feat_layers=[]), reps, warm),
+            teacher_backbone_ms=nan if a.no_teacher_timing else sync_time(lambda: net.backbone(x, cam_token=None, export_feat_layers=[]), reps, warm),
             student_backbone_ms=sync_time(lambda: student(x), reps, warm),
-            teacher_full_ms=sync_time(lambda: predict(net, net.backbone, x, amp), reps, warm),
+            teacher_full_ms=nan if a.no_teacher_timing else sync_time(lambda: predict(net, net.backbone, x, amp), reps, warm),
             student_full_ms=sync_time(lambda: predict(net, sbb, x, amp), reps, warm))
         r["backbone_speedup"] = r["teacher_backbone_ms"] / r["student_backbone_ms"]
         r["full_speedup"] = r["teacher_full_ms"] / r["student_full_ms"]
