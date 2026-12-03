@@ -20,7 +20,7 @@ KW = {"repvit": dict(marker="o", ms=16, lw=7, zorder=2, alpha=0.9), "tinyvit": d
       "da3_giant": dict(marker="o", ms=10, lw=3.5, zorder=1), "fastvit": dict(marker="o", ms=10, lw=3.5, zorder=1)}
 rows = list(csv.DictReader(open(ROOT / "results/compare/latency.csv")))
 last = {}                                                                # (panel key, model) -> value in seconds at the largest N
-fig, ax = plt.subplots(1, 2, figsize=(17.5, 6.6))
+fig, ax = plt.subplots(1, 2, figsize=(19, 6.6))
 PANELS = [(ax[0], "per_image_ms", "latency per image (s)", "per image"), (ax[1], "forward_ms", "latency per forward pass (s)", "whole N-view pass")]
 for a, key, ylab, title in PANELS:
     for m, (label, color) in STYLE.items():
@@ -54,10 +54,10 @@ for a, key, _, _ in PANELS:
     a.set_ylim(0, top * 1.22)                                            # room for the labels above the points
 handles, labels = ax[0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="center right", bbox_to_anchor=(0.995, 0.5), frameon=True, handlelength=2.2)
-fig.suptitle("CPU latency vs view count (700x700, 8 threads, fp32, depth-only head)", fontsize=24, fontweight="bold", x=0.45)
-fig.text(0.45, 0.005, "All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT / DA3-GIANT: one timed run. FastViT: not measured yet.",
+fig.suptitle("CPU latency vs view count (700x700, 8 threads, fp32, depth-only head)", fontsize=24, fontweight="bold", x=0.40)
+fig.text(0.40, 0.005, "All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT / DA3-GIANT: one timed run. FastViT: not measured yet.",
          ha="center", fontsize=13, color="#444")
-fig.tight_layout(rect=(0, 0.04, 0.82, 1))
+fig.tight_layout(rect=(0, 0.04, 0.79, 1))
 out = ROOT / "deliverables/3_latency"
 fig.savefig(out / "latency.png", dpi=140)
 shutil.copy(ROOT / "results/compare/latency.csv", out / "latency.csv")
