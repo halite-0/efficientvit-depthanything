@@ -2,6 +2,7 @@
 build the comparison tables. Re-runnable; reads the other branches through git, so run it inside the repo.
 
   python results/tools/build_results.py import     # copy images + per-image metrics from the branches (tinyvit, fastvit, RepViT files)
+  python results/tools/build_results.py latency    # views-mode CPU latency -> <model>/latency_cpu.csv + compare/latency.{csv,md,png}
   python results/tools/build_results.py compare    # results/compare/{summary.csv,summary.md,per_scene.csv,per_image.csv,metrics.png}
 
 Layout (all models identical):
@@ -170,5 +171,74 @@ def do_compare():
     print((out / "summary.md").read_text())
 
 
+# ------------------------------------------------------------------ latency (views mode) --
+LAT_COLS = ["model", "n_views", "forward_ms", "per_image_ms", "backbone_ms", "head_ms", "statistic"]
+
+
+def do_latency():
+    """CPU latency, VIEWS mode: one scene with N views (N = 1,2,4,8,16) in a single forward pass, 700x700, fp32, 8 threads, depth-only head.
+    forward_ms = preprocessed tensor in, depth out (backbone + head; image loading and preprocessing excluded). per_image_ms = forward_ms / N.
+      tinyvit, da3_giant: median over the 10 scenes of tinyvit's benchmark (one timed run per scene)
+      repvit:             scene 400, median of 5 (N<=4) or 3 repeats, student in channels_last (batch N=1 stands in for views N=1)
+      fastvit:            not available yet"""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    out: dict[str, list[dict]] = {}
+    for model, src in [("tinyvit", "tinyvit"), ("da3_giant", "da3_giant")]:
+        rows = list(csv.DictReader(git_show("origin/tinyvit", f"results/benchmarks/latency_cpu/{src}.csv").decode().splitlines()))
+        out[model] = []
+        for n in sorted({int(r["views"]) for r in rows}):
+            rs = [r for r in rows if int(r["views"]) == n]
+            med = lambda k: S.median(float(r[k]) for r in rs)  # noqa: E731
+            out[model].append(dict(model=model, n_views=n, forward_ms=med("forward_ms"), per_image_ms=med("forward_ms") / n,
+                                   backbone_ms=med("backbone_ms"), head_ms=med("head_ms"), statistic=f"median over {len(rs)} scenes"))
+    f = HOME_REPO / "runs/stage1_s320/latency_shared_scene400_cl_scaling.csv"
+    out["repvit"] = []
+    for r in csv.DictReader(open(f)):
+        n = int(r["batch"])
+        if r["mode"] == "views" or n == 1:
+            full, bb = float(r["student_full_ms"]), float(r["student_backbone_ms"])
+            out["repvit"].append(dict(model="repvit", n_views=n, forward_ms=full, per_image_ms=full / n, backbone_ms=bb, head_ms=full - bb,
+                                      statistic=f"scene 400, median of {r['repeats']} repeats"))
+    out["repvit"].sort(key=lambda r: r["n_views"])
+    allr = []
+    for m in MODELS:
+        if m not in out:
+            continue
+        with open(RES / m / "latency_cpu.csv", "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(LAT_COLS)
+            for r in out[m]:
+                w.writerow([r["model"], r["n_views"], *[f"{r[k]:.1f}" for k in LAT_COLS[2:6]], r["statistic"]])
+        allr += out[m]
+    cmp_ = RES / "compare"
+    with open(cmp_ / "latency.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(LAT_COLS)
+        for r in allr:
+            w.writerow([r["model"], r["n_views"], *[f"{r[k]:.1f}" for k in LAT_COLS[2:6]], r["statistic"]])
+    ns = sorted({r["n_views"] for r in allr})
+    g = {r["n_views"]: r["per_image_ms"] for r in out["da3_giant"]}
+    md = ["# CPU latency, views mode: one scene with N views per forward pass", "",
+          "700x700, fp32, 8 threads (AMD EPYC 9474F), depth-only head. Per-image forward time in seconds (backbone + head; loading and preprocessing "
+          "excluded); in brackets, speedup over DA3-GIANT at the same N.", "",
+          "| model | " + " | ".join(f"N={n}" for n in ns) + " |", "|---|" + "---|" * len(ns)]
+    for m in MODELS:
+        if m not in out:
+            continue
+        d = {r["n_views"]: r["per_image_ms"] for r in out[m]}
+        md.append(f"| {LABEL[m]} | " + " | ".join((f"{d[n] / 1000:.2f} s" + ("" if m == "da3_giant" else f" ({g[n] / d[n]:.1f}x)")) if n in d else "-" for n in ns) + " |")
+    md += ["", "RepViT is the student at scene 400 only (channels_last); TinyViT and DA3-GIANT are medians over 10 scenes; FastViT is not available yet."]
+    (cmp_ / "latency.md").write_text("\n".join(md) + "\n")
+    fig, ax = plt.subplots(figsize=(6.2, 4))
+    for m, c in zip(MODELS, ["#4C78A8", "#F58518", "#54A24B", "#9D9D9D"]):
+        if m in out:
+            ax.plot([r["n_views"] for r in out[m]], [r["per_image_ms"] / 1000 for r in out[m]], "o-", color=c, label=LABEL[m])
+    ax.set_xscale("log", base=2); ax.set_yscale("log"); ax.set_xticks(ns); ax.set_xticklabels(ns)
+    ax.set_xlabel("views per scene (N)"); ax.set_ylabel("seconds per image"); ax.grid(alpha=0.3); ax.legend(fontsize=8)
+    ax.set_title("CPU latency per image, 700x700, 8 threads, depth-only head", fontsize=10)
+    fig.tight_layout(); fig.savefig(cmp_ / "latency.png", dpi=130)
+    print((cmp_ / "latency.md").read_text())
+
+
 if __name__ == "__main__":
-    {"import": do_import, "compare": do_compare}[sys.argv[1]]()
+    {"import": do_import, "compare": do_compare, "latency": do_latency}[sys.argv[1]]()

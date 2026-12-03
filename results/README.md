@@ -22,4 +22,4 @@ results/
 - 704 -> 700: RepViT and FastViT center-crop, TinyViT resizes (DA3's own preprocessing). Tiny effect; DA3-GIANT's numbers are TinyViT's run.
 - FastViT's headline numbers (undistorted, z-depth GT, AbsRel 0.03) are **not** in this folder; only its `raw_fisheye/` setup matches this protocol.
 - Images are colorized depth only (`vis/`); raw uint16 depth is not included.
-- Latency is not included yet (batch vs views mode and the head setting must be agreed first).
+- Latency (`<model>/latency_cpu.csv`, `compare/latency.{csv,md,png}`) is **views mode** only: one scene with N = 1,2,4,8,16 views per forward pass, 700x700, fp32, 8 threads, depth-only head, forward time only (loading/preprocessing excluded). TinyViT and DA3-GIANT are medians over 10 scenes; RepViT is scene 400 only (median of 3-5 repeats, student in channels_last, monocular so its views are processed independently). **FastViT is missing** until its sweep is pushed.

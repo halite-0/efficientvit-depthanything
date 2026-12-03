@@ -1,0 +1,6 @@
+model,n_views,forward_ms,per_image_ms,backbone_ms,head_ms,statistic
+repvit,1,2085.6,2085.6,184.1,1901.5,"scene 400, median of 5 repeats"
+repvit,2,3445.5,1722.8,321.1,3124.4,"scene 400, median of 5 repeats"
+repvit,4,6335.7,1583.9,727.5,5608.2,"scene 400, median of 5 repeats"
+repvit,8,12655.4,1581.9,1718.6,10936.8,"scene 400, median of 3 repeats"
+repvit,16,25264.8,1579.0,4034.2,21230.6,"scene 400, median of 3 repeats"

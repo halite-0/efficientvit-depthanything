@@ -1,0 +1,6 @@
+model,n_views,forward_ms,per_image_ms,backbone_ms,head_ms,statistic
+tinyvit,1,1977.2,1977.2,512.0,1450.3,median over 10 scenes
+tinyvit,2,3351.5,1675.7,1207.9,2088.9,median over 10 scenes
+tinyvit,4,5996.3,1499.1,2176.0,3713.8,median over 10 scenes
+tinyvit,8,12318.1,1539.8,5130.4,7083.0,median over 10 scenes
+tinyvit,16,27333.1,1708.3,12673.7,14275.1,median over 10 scenes
