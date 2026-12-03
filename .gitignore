@@ -1,1 +1,11 @@
 **/.DS_Store
+
+# local-only
+env/
+logs/
+projectaria_tools/
+results_raw/
+__pycache__/
+*.pyc
+runs/*/last.pt
+runs/archive/
