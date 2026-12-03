@@ -9,7 +9,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STYLE = {"da3_giant": ("DA3-GIANT (teacher)", "#7f7f7f"), "tinyvit": ("TinyViT", "#F58518"), "repvit": ("RepViT", "#4C78A8"), "fastvit": ("FastViT", "#54A24B")}
@@ -22,10 +21,10 @@ for a, key, ylab, title in [(ax[0], "per_image_ms", "latency per image (s)", "pe
             ax_x, ax_y = [int(r["n_views"]) for r in rs], [float(r[key]) / 1000 for r in rs]
             a.plot(ax_x, ax_y, "o-", color=color, label=label, lw=2)
             if key == "per_image_ms":
-                a.annotate(f"{ax_y[-1]:.1f}", (ax_x[-1], ax_y[-1]), textcoords="offset points", xytext=(9, 0), fontsize=8, va="center", color=color)
-    a.set_xscale("log", base=2); a.set_yscale("log"); a.set_xlim(0.8, 22)
-    a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}")); a.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: f"{v:g}" if v in (2, 3, 5, 20, 30, 50, 200, 300) else "")); a.set_xticks([1, 2, 4, 8, 16]); a.set_xticklabels([1, 2, 4, 8, 16])
-    a.set_xlabel("view count (frames per scene, N)"); a.set_ylabel(ylab); a.set_title(title, fontsize=10); a.grid(alpha=0.3, which="both")
+                a.annotate(f"{ax_y[-1]:.1f}", (ax_x[-1], ax_y[-1]), textcoords="offset points", xytext=(9, {"tinyvit": 7, "repvit": -7}.get(m, 0)), fontsize=8, va="center", color=color)
+    a.set_xlim(0, 17.5); a.set_ylim(bottom=0)                                    # linear axes
+    a.set_xticks([1, 2, 4, 8, 16])
+    a.set_xlabel("view count (frames per scene, N)"); a.set_ylabel(ylab); a.set_title(title, fontsize=10); a.grid(alpha=0.3)
 ax[0].legend(fontsize=9)
 fig.suptitle("CPU latency vs view count: ASE 700x700, 8 threads, fp32, depth-only head", fontsize=11)
 fig.text(0.5, 0.005, "All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT / DA3-GIANT: one timed run. FastViT: not measured yet.", ha="center", fontsize=7.5, color="#555")
