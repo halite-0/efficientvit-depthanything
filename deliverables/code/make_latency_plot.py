@@ -24,13 +24,11 @@ for a, key, ylab, title in [(ax[0], "per_image_ms", "latency per image (s)", "pe
             # RepViT and TinyViT are within ~10% of each other: RepViT thick underneath, TinyViT thin solid with filled squares on top
             kw = {"repvit": dict(marker="o", ms=16, lw=7, zorder=2, alpha=0.9), "tinyvit": dict(marker="s", ms=9, lw=3, zorder=3)}.get(
                 m, dict(marker="o", ms=10, lw=3.5, zorder=1))
-            a.plot(ax_x, ax_y, color=color, label=label, **kw)
-            if key == "per_image_ms":
-                a.annotate(f"{ax_y[-1]:.1f}", (ax_x[-1], ax_y[-1]), textcoords="offset points", xytext=(9, {"tinyvit": 7, "repvit": -7}.get(m, 0)), fontsize=17, fontweight="bold", va="center", color=color)
-    a.set_xlim(0, 20.5); a.set_ylim(bottom=0)                                    # linear axes
+            a.plot(ax_x, ax_y, color=color, label=f"{label}: {ax_y[-1]:.1f} s" if key == "per_image_ms" else label, **kw)
+    a.set_xlim(0, 17); a.set_ylim(bottom=0)                                    # linear axes
     a.set_xticks([1, 2, 4, 8, 16])
     a.set_xlabel("view count N (frames per scene)"); a.set_ylabel(ylab); a.set_title(title, fontsize=22, fontweight="bold"); a.grid(alpha=0.3)
-ax[0].legend(fontsize=18, loc="center right")
+ax[0].legend(fontsize=17, loc="center right", bbox_to_anchor=(1.0, 0.33), title="per image at N=16", title_fontsize=17)
 fig.suptitle("CPU latency vs view count (700x700, 8 threads, fp32, depth-only head)", fontsize=24, fontweight="bold")
 fig.text(0.5, 0.005, "All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT / DA3-GIANT: one timed run. FastViT: not measured yet.", ha="center", fontsize=13, color="#444")
 fig.tight_layout(rect=(0, 0.04, 1, 1))
