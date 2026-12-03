@@ -19,7 +19,10 @@ for a, key, ylab, title in [(ax[0], "per_image_ms", "latency per image (s)", "pe
         rs = sorted((r for r in rows if r["model"] == m), key=lambda r: int(r["n_views"]))
         if rs:
             ax_x, ax_y = [int(r["n_views"]) for r in rs], [float(r[key]) / 1000 for r in rs]
-            a.plot(ax_x, ax_y, "o-", color=color, label=label, lw=2)
+            # RepViT and TinyViT are within ~10% of each other: RepViT thick underneath, TinyViT thin dashed with open squares on top
+            kw = {"repvit": dict(marker="o", ms=11, lw=5, zorder=2, alpha=0.9), "tinyvit": dict(marker="s", ms=7, lw=1.8, ls="--", zorder=3, mfc="white", mew=1.8)}.get(
+                m, dict(marker="o", ms=6, lw=2, zorder=1))
+            a.plot(ax_x, ax_y, color=color, label=label, **kw)
             if key == "per_image_ms":
                 a.annotate(f"{ax_y[-1]:.1f}", (ax_x[-1], ax_y[-1]), textcoords="offset points", xytext=(9, {"tinyvit": 7, "repvit": -7}.get(m, 0)), fontsize=8, va="center", color=color)
     a.set_xlim(0, 17.5); a.set_ylim(bottom=0)                                    # linear axes
