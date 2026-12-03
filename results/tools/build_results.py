@@ -91,9 +91,8 @@ def do_import():
     copy_images("fastvit", F, "400-409/raw_fisheye/depth_maps", "vis", fast_name)
 
     # RepViT: the per-frame CSV of the extra-set eval (rows pred=student, ref=gt, median aligned)
-    f = HOME_REPO / "runs/stage1_s320/eval_extra_400-409_first20s1_per_frame.csv"
     rows = []
-    for r in csv.DictReader(open(f)):
+    for r in csv.DictReader(git_show("origin/RepViT", "runs/stage1_s320/eval_extra_400-409_first20s1_per_frame.csv").decode().splitlines()):
         if r["pred"] == "student" and r["ref"] == "gt":
             rows.append(dict(scene_id=r["scene"], frame_idx=int(r["frame"][-7:]), abs_rel=float(r["absrel"]), delta1=float(r["delta1"]), rmse=float(r["rmse"])))
     write_per_image("repvit", rows)
@@ -178,7 +177,7 @@ LAT_COLS = ["model", "n_views", "forward_ms", "per_image_ms", "backbone_ms", "he
 def do_latency():
     """CPU latency, VIEWS mode: one scene with N views (N = 1,2,4,8,16) in a single forward pass, 700x700, fp32, 8 threads, depth-only head.
     forward_ms = preprocessed tensor in, depth out (backbone + head; image loading and preprocessing excluded). per_image_ms = forward_ms / N.
-      tinyvit, da3_giant: median over the 10 scenes of tinyvit's benchmark (one timed run per scene)
+      tinyvit, da3_giant: scene 400 row of tinyvit's benchmark (a single timed run after 1 warmup)
       repvit:             scene 400, median of 5 (N<=4) or 3 repeats, student in channels_last (batch N=1 stands in for views N=1)
       fastvit:            not available yet"""
     import matplotlib
@@ -189,13 +188,12 @@ def do_latency():
         rows = list(csv.DictReader(git_show("origin/tinyvit", f"results/benchmarks/latency_cpu/{src}.csv").decode().splitlines()))
         out[model] = []
         for n in sorted({int(r["views"]) for r in rows}):
-            rs = [r for r in rows if int(r["views"]) == n]
+            rs = [r for r in rows if int(r["views"]) == n and r["scene_id"] == "400"]          # scene 400 only, like RepViT
             med = lambda k: S.median(float(r[k]) for r in rs)  # noqa: E731
             out[model].append(dict(model=model, n_views=n, forward_ms=med("forward_ms"), per_image_ms=med("forward_ms") / n,
-                                   backbone_ms=med("backbone_ms"), head_ms=med("head_ms"), statistic=f"median over {len(rs)} scenes"))
-    f = HOME_REPO / "runs/stage1_s320/latency_shared_scene400_cl_scaling.csv"
+                                   backbone_ms=med("backbone_ms"), head_ms=med("head_ms"), statistic=f"scene 400, {len(rs)} timed run"))
     out["repvit"] = []
-    for r in csv.DictReader(open(f)):
+    for r in csv.DictReader(git_show("origin/RepViT", "runs/stage1_s320/latency_shared_scene400_cl_scaling.csv").decode().splitlines()):
         n = int(r["batch"])
         if r["mode"] == "views" or n == 1:
             full, bb = float(r["student_full_ms"]), float(r["student_backbone_ms"])
@@ -227,7 +225,7 @@ def do_latency():
             continue
         d = {r["n_views"]: r["per_image_ms"] for r in out[m]}
         md.append(f"| {LABEL[m]} | " + " | ".join((f"{d[n] / 1000:.2f} s" + ("" if m == "da3_giant" else f" ({g[n] / d[n]:.1f}x)")) if n in d else "-" for n in ns) + " |")
-    md += ["", "RepViT is the student at scene 400 only (channels_last); TinyViT and DA3-GIANT are medians over 10 scenes; FastViT is not available yet."]
+    md += ["", "All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT and DA3-GIANT: one timed run; FastViT: not available yet."]
     (cmp_ / "latency.md").write_text("\n".join(md) + "\n")
     fig, ax = plt.subplots(figsize=(6.2, 4))
     for m, c in zip(MODELS, ["#4C78A8", "#F58518", "#54A24B", "#9D9D9D"]):

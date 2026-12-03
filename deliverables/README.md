@@ -16,4 +16,4 @@ python deliverables/code/make_latency_plot.py     # 3. latency plot
 | 2 | `2_accuracy/accuracy.csv` | AbsRel, delta1, RMSE (m): mean over the 200 images, with 95% CI (bootstrap over the 10 scenes) and medians. Rows: DA3-GIANT, TinyViT, RepViT, FastViT. |
 | 3 | `3_latency/latency.png` (+ `latency.csv`) | CPU latency vs view count N = 1,2,4,8,16 (views mode, 8 threads, fp32, depth-only head): per image and per whole N-view pass. DA3-GIANT, TinyViT, RepViT; FastViT is not measured yet. |
 
-Caveats: RepViT latency is scene 400 only (TinyViT and DA3-GIANT are medians over 10 scenes); the RepViT student was distilled from DA3-LARGE, the others from DA3-GIANT (to be corrected).
+Caveats: latency is scene 400 only for every model (RepViT: median of 3-5 repeats; TinyViT and DA3-GIANT: one timed run); the RepViT student was distilled from DA3-LARGE, the others from DA3-GIANT (to be corrected).

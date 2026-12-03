@@ -28,7 +28,7 @@ for a, key, ylab, title in [(ax[0], "per_image_ms", "latency per image (s)", "pe
     a.set_xlabel("view count (frames per scene, N)"); a.set_ylabel(ylab); a.set_title(title, fontsize=10); a.grid(alpha=0.3, which="both")
 ax[0].legend(fontsize=9)
 fig.suptitle("CPU latency vs view count: ASE 700x700, 8 threads, fp32, depth-only head", fontsize=11)
-fig.text(0.5, 0.005, "TinyViT / DA3-GIANT: median over 10 scenes. RepViT: scene 400 only (channels_last). FastViT: not measured yet.", ha="center", fontsize=7.5, color="#555")
+fig.text(0.5, 0.005, "All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT / DA3-GIANT: one timed run. FastViT: not measured yet.", ha="center", fontsize=7.5, color="#555")
 fig.tight_layout(rect=(0, 0.03, 1, 1))
 out = ROOT / "deliverables/3_latency"
 fig.savefig(out / "latency.png", dpi=150)

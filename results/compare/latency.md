@@ -4,8 +4,8 @@
 
 | model | N=1 | N=2 | N=4 | N=8 | N=16 |
 |---|---|---|---|---|---|
-| RepViT-M1.5 | 2.09 s (6.4x) | 1.72 s (8.1x) | 1.58 s (10.3x) | 1.58 s (12.0x) | 1.58 s (16.5x) |
-| TinyViT | 1.98 s (6.8x) | 1.68 s (8.4x) | 1.50 s (10.9x) | 1.54 s (12.3x) | 1.71 s (15.3x) |
-| DA3-GIANT (teacher) | 13.42 s | 14.03 s | 16.27 s | 18.91 s | 26.12 s |
+| RepViT-M1.5 | 2.09 s (6.6x) | 1.72 s (8.1x) | 1.58 s (10.0x) | 1.58 s (11.9x) | 1.58 s (16.5x) |
+| TinyViT | 2.26 s (6.1x) | 1.66 s (8.4x) | 1.62 s (9.8x) | 1.56 s (12.0x) | 1.72 s (15.2x) |
+| DA3-GIANT (teacher) | 13.86 s | 13.92 s | 15.90 s | 18.76 s | 26.04 s |
 
-RepViT is the student at scene 400 only (channels_last); TinyViT and DA3-GIANT are medians over 10 scenes; FastViT is not available yet.
+All models: scene 400 only (first N frames). RepViT: median of 3-5 repeats, channels_last; TinyViT and DA3-GIANT: one timed run; FastViT: not available yet.
