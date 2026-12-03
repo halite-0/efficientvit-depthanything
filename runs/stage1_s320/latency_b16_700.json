@@ -1,0 +1,43 @@
+{
+ "ckpt": "runs/stage1_s320/last.pt",
+ "threads": 8,
+ "torch": "2.5.1+cu121",
+ "repeats": 5,
+ "cpu": "AMD EPYC 9474F 48-Core Processor",
+ "node": "node3309",
+ "sizes": {
+  "700x700": {
+   "teacher_backbone_ms": 5259.328672662377,
+   "student_backbone_ms": 189.60710056126118,
+   "teacher_full_ms": 9031.880371272564,
+   "student_full_ms": 2839.799378067255,
+   "backbone_speedup": 27.738036482252483,
+   "full_speedup": 3.180464240195584
+  }
+ },
+ "scaling": {
+  "700x700": {
+   "batch": {
+    "1": {
+     "teacher_backbone_ms": 5259.328672662377,
+     "student_backbone_ms": 189.60710056126118,
+     "teacher_full_ms": 9031.880371272564,
+     "student_full_ms": 2839.799378067255,
+     "backbone_speedup": 27.738036482252483,
+     "full_speedup": 3.180464240195584,
+     "repeats": 5
+    },
+    "16": {
+     "teacher_backbone_ms": 51756.195824593306,
+     "student_backbone_ms": 2050.6036672741175,
+     "teacher_full_ms": 126886.40412315726,
+     "student_full_ms": 48024.65986460447,
+     "backbone_speedup": 25.239492472669376,
+     "full_speedup": 2.6421093763263928,
+     "repeats": 3
+    }
+   }
+  }
+ },
+ "input": "scene 400, first N frames (vignette0000000.jpg ...)"
+}

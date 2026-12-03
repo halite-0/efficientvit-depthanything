@@ -1,0 +1,109 @@
+{
+ "depth_only_head": true,
+ "ckpt": "runs/stage1_s320/last.pt",
+ "threads": 8,
+ "torch": "2.5.1+cu121",
+ "repeats": 5,
+ "cpu": "AMD EPYC 9474F 48-Core Processor",
+ "node": "node2502",
+ "sizes": {
+  "700x700": {
+   "teacher_backbone_ms": NaN,
+   "student_backbone_ms": 230.1408313214779,
+   "teacher_full_ms": NaN,
+   "student_full_ms": 1775.8330833166838,
+   "backbone_speedup": NaN,
+   "full_speedup": NaN
+  }
+ },
+ "scaling": {
+  "700x700": {
+   "batch": {
+    "1": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 230.1408313214779,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 1775.8330833166838,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 5
+    },
+    "2": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 2679.5127354562283,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 5680.732334032655,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 5
+    },
+    "4": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 3761.6957370191813,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 9648.238891735673,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 5
+    },
+    "8": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 1521.739574149251,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 10446.939991787076,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 3
+    },
+    "16": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 3081.8159244954586,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 20994.000285863876,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 3
+    }
+   },
+   "views": {
+    "2": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 2948.7206172198057,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 4372.8360794484615,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 5
+    },
+    "4": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 2089.8769330233335,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 7170.54939083755,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 5
+    },
+    "8": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 1542.047182098031,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 10524.027155712247,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 3
+    },
+    "16": {
+     "teacher_backbone_ms": NaN,
+     "student_backbone_ms": 3050.309143960476,
+     "teacher_full_ms": NaN,
+     "student_full_ms": 21041.92692786455,
+     "backbone_speedup": NaN,
+     "full_speedup": NaN,
+     "repeats": 3
+    }
+   }
+  }
+ },
+ "input": "scene 400, first N frames (vignette0000000.jpg ...)"
+}
