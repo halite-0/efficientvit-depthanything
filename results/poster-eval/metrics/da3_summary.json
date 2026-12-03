@@ -1,0 +1,62 @@
+{
+  "model": "da3",
+  "teacher": "depth-anything/DA3-GIANT",
+  "manifest": "data/distillation/ase_holdout400/test.jsonl",
+  "protocol": "monocular, first 20 frames per scene, 700x700 input, per-image median scaling, depth-only head",
+  "metrics_vs_gt": {
+    "vs_gt_abs_rel": 0.17319676108658313,
+    "vs_gt_abs_rel_ci95": "[0.1521, 0.2035]",
+    "vs_gt_abs_rel_median": 0.15205101668834686,
+    "vs_gt_delta1": 0.7406077206436447,
+    "vs_gt_delta1_ci95": "[0.7155, 0.7669]",
+    "vs_gt_delta1_median": 0.7666581632653061,
+    "vs_gt_rmse": 0.6687161376327276,
+    "vs_gt_rmse_ci95": "[0.5297, 0.8286]",
+    "vs_gt_rmse_median": 0.5735640823841095
+  },
+  "n_images": 200,
+  "gpu_ms_per_image": 85.05315008694915,
+  "gpu": "NVIDIA L40S",
+  "cpu_latency_median_over_scenes": {
+    "threads": 8,
+    "res": 700,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "by_views": {
+      "1": {
+        "e2e_ms": 13606.39860946685,
+        "per_image_ms": 13606.39860946685,
+        "backbone_ms": 11896.697978489101,
+        "head_ms": 1539.232274517417,
+        "peak_rss_gb": 11.508136
+      },
+      "2": {
+        "e2e_ms": 28205.12767136097,
+        "per_image_ms": 14102.563835680485,
+        "backbone_ms": 25884.86918900162,
+        "head_ms": 2080.238375812769,
+        "peak_rss_gb": 11.508136
+      },
+      "4": {
+        "e2e_ms": 65201.22528076172,
+        "per_image_ms": 16300.30632019043,
+        "backbone_ms": 61267.48986169696,
+        "head_ms": 3797.717505134642,
+        "peak_rss_gb": 11.508136
+      },
+      "8": {
+        "e2e_ms": 151400.00280551612,
+        "per_image_ms": 18925.000350689515,
+        "backbone_ms": 144391.90857950598,
+        "head_ms": 7038.2787780836225,
+        "peak_rss_gb": 13.733872
+      },
+      "16": {
+        "e2e_ms": 418090.1758298278,
+        "per_image_ms": 26130.635989364237,
+        "backbone_ms": 404928.2461190596,
+        "head_ms": 13818.754844367504,
+        "peak_rss_gb": 15.74675
+      }
+    }
+  }
+}
