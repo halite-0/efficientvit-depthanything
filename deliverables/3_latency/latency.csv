@@ -1,0 +1,16 @@
+model,n_views,forward_ms,per_image_ms,backbone_ms,head_ms,statistic
+repvit,1,2085.6,2085.6,184.1,1901.5,"scene 400, median of 5 repeats"
+repvit,2,3445.5,1722.8,321.1,3124.4,"scene 400, median of 5 repeats"
+repvit,4,6335.7,1583.9,727.5,5608.2,"scene 400, median of 5 repeats"
+repvit,8,12655.4,1581.9,1718.6,10936.8,"scene 400, median of 3 repeats"
+repvit,16,25264.8,1579.0,4034.2,21230.6,"scene 400, median of 3 repeats"
+tinyvit,1,1977.2,1977.2,512.0,1450.3,median over 10 scenes
+tinyvit,2,3351.5,1675.7,1207.9,2088.9,median over 10 scenes
+tinyvit,4,5996.3,1499.1,2176.0,3713.8,median over 10 scenes
+tinyvit,8,12318.1,1539.8,5130.4,7083.0,median over 10 scenes
+tinyvit,16,27333.1,1708.3,12673.7,14275.1,median over 10 scenes
+da3_giant,1,13415.0,13415.0,11896.7,1539.2,median over 10 scenes
+da3_giant,2,28050.8,14025.4,25884.9,2080.2,median over 10 scenes
+da3_giant,4,65076.3,16269.1,61267.5,3797.7,median over 10 scenes
+da3_giant,8,151280.7,18910.1,144391.9,7038.3,median over 10 scenes
+da3_giant,16,417900.4,26118.8,404928.2,13818.8,median over 10 scenes
