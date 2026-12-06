@@ -34,12 +34,24 @@ class TinyViTEncoder(nn.Module):
     Each view is processed independently.
     """
 
-    def __init__(self, pretrained=True):
+    def __init__(self, pretrained=True, taps="post"):
         super().__init__()
 
         self.model = tiny_vit_21m_512(pretrained=pretrained)
 
-        self.out_channels = [192, 384, 576, 576]
+        # "post": output of each stage after its downsample -> strides 8/16/32/32 (original).
+        # "pre":  output of each stage before its downsample -> strides 4/8/16/32, the same
+        #         pyramid timm features_only gives for RepViT / FastViT / EfficientViT:
+        #         [B, V, 96, 128, 128], [B, V, 192, 64, 64], [B, V, 384, 32, 32], [B, V, 576, 16, 16]
+        assert taps in ("post", "pre"), taps
+        self.taps = taps
+        if taps == "pre":
+            # Feature extractor only, like timm features_only: drop the unused ImageNet classifier
+            # (~0.6M params) so parameter counts compare like for like. "post" keeps it so the
+            # original checkpoint still loads strictly.
+            self.model.norm_head = nn.Identity()
+            self.model.head = nn.Identity()
+        self.out_channels = [192, 384, 576, 576] if taps == "post" else [96, 192, 384, 576]
 
     def forward(self, images):
 
@@ -66,6 +78,22 @@ class TinyViTEncoder(nn.Module):
         x = self.model.patch_embed(x)
 
         features = []
+
+        if self.taps == "pre":
+            # Same computation as layer(x); just read x between the blocks and the downsample.
+            # Stage 0 (MBConv) works on [N, C, H, W]; later stages on [N, L, C].
+            for layer in self.model.layers:
+                for blk in layer.blocks:
+                    x = blk(x)
+                if x.ndim == 3:
+                    h, w = layer.input_resolution
+                    spatial = x.transpose(1, 2).reshape(B * V, x.shape[-1], h, w)
+                else:
+                    spatial = x
+                features.append(spatial.reshape(B, V, *spatial.shape[1:]))
+                if layer.downsample is not None:
+                    x = layer.downsample(x)
+            return features
 
         for i, layer in enumerate(self.model.layers):
 
@@ -118,3 +146,8 @@ class TinyViTEncoder(nn.Module):
 
 def build_tinyvit_encoder(pretrained=True):
     return TinyViTEncoder(pretrained=pretrained)
+
+
+def build_tinyvit_encoder_pre(pretrained=True):
+    """Strides 4/8/16/32 (pre-downsample taps); use via --encoder-factory."""
+    return TinyViTEncoder(pretrained=pretrained, taps="pre")
