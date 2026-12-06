@@ -1,25 +1,11 @@
 # Uniform distillation plan: DA3-GIANT -> 4 efficient students
 
-Status: **planning, nothing below is implemented yet** (as of 2026-12-05). The current code
-(`distill.py`, `student_models/da3_student.py`, `student_models/tinyvit_encoder.py`) still
-implements the *old* TinyViT run described in "Baseline" below. Branch: `tinyvit`.
+Branch: `adapter-plugin`. The adapter is implemented (see "Adapter interface"); training and
+evaluation scripts are owned by teammates.
 
 Goal: train TinyViT, RepViT, FastViT and EfficientViT (MIT Han Lab) with **one identical recipe**,
 so that the only difference between students is the trunk. Then compare accuracy (poster eval)
 and CPU latency fairly.
-
----
-
-## Baseline (what exists today, for reference)
-
-`results/distill/tinyvit_da3giant/` (TinyViT-21M, 48.3M total):
-
-- 105 train / 22 val / 23 test ASE scenes (ids 0-149, 70/15/15 split, seed 42).
-- DA3 input 504 px, 2 scenes x 4 views per step, 20k steps, ~0.8 s/step on 1 L40S (~4.5 h), 24 GB peak.
-- Loss: feat 1.0 + cam 0.5 + pose 1.0 + SILog depth 1.0 + grad 0.5 + conf 0.05.
-- AdamW, lr 3e-4 (adapter) / 6e-5 (trunk), 500-step trunk freeze, 500-step warm-up, cosine to 2%.
-- Best val AbsRel vs teacher 0.098 at step 17k. Poster eval (ASE 400-409, 200 frames, monocular,
-  700 px): AbsRel 0.178 vs DA3-GIANT 0.173. Pose stayed poor (~37 deg rotation error vs teacher).
 
 ---
 
@@ -33,7 +19,7 @@ and CPU latency fairly.
 ### Students (~20M trunk tier, all loaded through `timm`, ImageNet-pretrained)
 | Student | timm model (verify exact tag) | Notes |
 |---|---|---|
-| TinyViT-21M | `tiny_vit_21m_512.dist_in22k_ft_in1k` | currently vendored from Microsoft repo (`student_models/TinyViT`), 22k-distilled, native 512 |
+| TinyViT-21M | `tiny_vit_21m_512.dist_in22k_ft_in1k` | vendored official code (`student_models/TinyViT`), 22k-distilled, native 512 |
 | RepViT-M2.3 | `repvit_m2_3.*` | pure CNN, re-parameterizable |
 | FastViT-SA24 | `fastvit_sa24.*` | RepMixer, attention in last stage, re-parameterizable |
 | EfficientViT-B2 (MIT Han Lab) | `efficientvit_b2.r288_in1k` | NOT Microsoft's `efficientvit_m*` |
@@ -46,10 +32,8 @@ and CPU latency fairly.
 1. **Model input 700x700 for every student. Trunk resolution is per model** (see "Resolution"
    below): RepViT / FastViT / EfficientViT take the 700x700 image directly (`trunk_res=700`);
    TinyViT resizes it to 512x512 inside the student (`trunk_res=512`).
-2. **Re-tap TinyViT** at strides 4/8/16/32 (outputs *before* each stage's downsample:
-   96@128^2, 192@64^2, 384@32^2, 576@16^2). The current wrapper taps *after* downsample
-   (strides 8/16/32/32, channels 192/384/576/576). Keep the old mode available so the existing
-   checkpoint still loads (`encoder_factory` is saved in every checkpoint).
+2. **TinyViT taps at strides 4/8/16/32** (outputs *before* each stage's downsample:
+   96@128^2, 192@64^2, 384@32^2, 576@16^2), the same pyramid as the timm trunks.
 3. **Freeze BatchNorm statistics** in every trunk (BN layers in eval mode, weights still train):
    micro-batches are only 4 images.
 4. **Re-parameterize RepViT / FastViT before CPU latency** (`timm.utils.reparameterize_model`);
@@ -94,8 +78,7 @@ student.param_counts()             # {"trunk", "adapter", "total"}
 ```
 - `param_groups()` returns `[adapter, trunk]`; schedules per group (e.g. LambdaLR) go in that order.
 - Overridable keywords: `trunk_res`, `neck_dim`, `heads`, `cross_view`, `cam_out`, `freeze_trunk_bn`,
-  `antialias`, `global_pool`, `num_levels`. Building without `trunk=` gives the original TinyViT
-  student (old checkpoints and old scripts keep working).
+  `antialias`, `global_pool`, `num_levels`.
 - DA3 is unchanged: wrap with `DepthAnything3Net(net=student, head=..., cam_dec=..., cam_enc=...)` as before.
 
 | trunk | timm / source | trunk_res | stage channels | trunk params | adapter |
@@ -109,6 +92,23 @@ Trunk params are feature extractors only (no classifier). EfficientViT-B2 is ~24
 classifier, so it is the smallest trunk here. Adapter sizes differ only by the 1x1 input projections.
 
 ### Data
+- **Camera model: pinhole-rectified (decided, locked).** All train, val *and* test frames are
+  converted from ASE's Aria fisheye to an upright virtual pinhole camera before use. Nothing in
+  the pipeline uses raw fisheye frames any more.
+  - Script: `scripts/distillation/rectify_ase.py` (+ `rectify_ase.sbatch`), run once per scene in a
+    separate conda env with `projectaria-tools`. Per frame it:
+    1. resamples RGB (bilinear) and depth (nearest) onto a pinhole camera from projectaria_tools'
+       official ASE RGB calibration;
+    2. converts depth from distance along the ray to pinhole **Z-depth** (`z = r / ||K^-1 [u,v,1]||`),
+       which is what DA3 predicts;
+    3. rotates 90 deg clockwise so scenes are upright;
+    4. writes per-scene ZIPs with the original member names plus new manifests (`"depth_is_z": true`).
+  - **Output size: run it with `--size 700`**, so frames come out at DA3's 700x700 input directly.
+    `rectify_ase.sbatch` passes `--size ${SIZE:-700}` and writes to `pinhole_upright_<SIZE>/`.
+    The script skips scenes whose ZIP already exists, so never mix sizes in one folder. Use the default focal (`--focal 0` = the fisheye's
+    focal length) for every scene, and record size, focal and K in the write-up.
+  - **Test set too:** rectify scenes 400-429 the same way and rerun DA3-GIANT on them. The current
+  - Rectification crops the wide fisheye periphery (the pinhole FOV is narrower).
 - Download ASE scenes **0-399** (zip chunks 0-39, ~2.3 GB each; 0-14 already at
   `/orcd/scratch/orcd/013/radiaw/da3/datasets/ASE/raw_train_150/`) plus **400-429** for test
   (chunk 40 = 400-409 already at `raw_holdout_400/`). URLs:
@@ -146,7 +146,7 @@ classifier, so it is the smallest trunk here. Adapter sizes differ only by the 1
       shutil.copy(out / "best.pt", out / "best_stageA.pt"); save(out / "last_stageA.pt"); best = float("inf")
   ```
 
-### Optimizer / schedule (unchanged from baseline, one cosine over the whole run)
+### Optimizer / schedule (one cosine over the whole run)
 | | |
 |---|---|
 | Optimizer | AdamW, betas (0.9, 0.99), wd 0.05, grad clip 1.0 |
@@ -159,14 +159,16 @@ Keep the 500-step warm-up: with no freeze and no lower trunk LR, it is what prot
 trunk from the random adapter's large early gradients.
 
 ### Evaluation (same scripts as now)
-- `poster_eval.py` + `compare_models.py`: monocular, 700 px, first 20 frames per test scene,
-  per-image median scaling, AbsRel / RMSE / delta1, 95% CI by scene bootstrap.
+- `poster_eval.py` + `compare_models.py`: monocular, 700 px, first 20 frames per test scene
+  (scenes 400-429, **pinhole-rectified, Z-depth GT**), per-image median scaling,
+  AbsRel / RMSE / delta1, 95% CI by scene bootstrap. DA3-GIANT is re-evaluated on the same
+  rectified frames.
   Also add a multi-view (S=4) eval so accuracy and the multi-view latency claim match.
 - `latency_bench.py`: CPU, 8 threads, 700 px, N = 1/2/4/8/16, depth-only head.
 - Report each student twice: `best_stageA.pt` (feature-only) and `best.pt` (+ depth fine-tune),
   with trunk and adapter params listed separately.
 
-### Compute estimate (unverified, extrapolated from the 504 px run; no timing test planned)
+### Compute estimate (unverified; no timing test planned)
 ~1.0 s/step stage A, ~1.5 s/step stage B at 700 px on one L40S -> ~10 GPU-h per student,
 ~40 GPU-h total; ~10 h wall clock if the 4 run in parallel.
 
@@ -178,7 +180,7 @@ Three numbers, three different constraints:
 
 | Size | What | Why |
 |---|---|---|
-| **704x704** | ASE native RGB frame (fisheye) | dataset format |
+| **704x704** | ASE native RGB frame (fisheye) | dataset format; rectified to a 700x700 pinhole frame before use (`rectify_ase.py --size 700`) |
 | **700x700** | what DA3 (teacher, and the frozen head) sees | DA3 uses 14-px patches; 700 = 50 x 14 -> 50x50 token grid. 704 is not a multiple of 14. DA3's InputProcessor resizes 704 -> 700. |
 | **512x512** | what the student *trunk* sees | trunks downsample by 32, so their input should be a multiple of 32 (700 is not); TinyViT is pretrained at 512 with fixed attention windows |
 
@@ -211,14 +213,15 @@ not need a multiple of 14; only DA3's input, token grid and output do.
 - Confirm with teammates that RepViT/FastViT get this same adapter and recipe.
 
 ## To-do (implementation order)
-1. Re-tap TinyViT at strides 4/8/16/32 (keep old mode for the existing checkpoint).
+1. ~~TinyViT taps at strides 4/8/16/32~~ (done in the adapter).
 2. Generic trunk loader via timm (`--encoder-factory` / `--trunk` flag), per-trunk `trunk_res`
    default (700 for RepViT/FastViT/EfficientViT, 512 for TinyViT), BN frozen.
 3. Shrink adapter (d=256, 8 heads), drop camera/pose outputs (`cam_levels="none"`).
 4. `--stage-a-steps` loss switch; stage A skips the head; save `best_stageA.pt`, reset best.
 5. Batch sampler: random S in {1,2,4}, 8 images/step, gradient accumulation 2.
 6. Epoch sampler: 64 frames per scene per epoch (16 random windows).
-7. Download ASE 0-399 + 400-429; filter < 64 frames; 90/10 train/val split.
+7. Download ASE 0-399 + 400-429; rectify everything to pinhole at 700x700
+   (`rectify_ase.py --size 700`); filter < 64 frames; 90/10 train/val split.
 8. Launch the 4 students (no separate timing test; watch the first job's `sec_per_step` and
    `max_mem_gb` in `log.jsonl`, and drop to smaller micro-batches if stage B runs out of memory).
 9. Re-parameterize RepViT/FastViT before latency; run poster eval + latency for all.

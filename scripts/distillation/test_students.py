@@ -7,20 +7,18 @@ Random-init weights (no downloads). For every trunk in student_models.trunks.TRU
   3. param_groups() covers every parameter exactly once (adapter, trunk)
   4. rebuilding from student.config + state_dict gives identical outputs (checkpoint round trip)
   5. reparameterize() leaves outputs unchanged (RepViT / FastViT)
-Plus, once: cross-view attention mixes views of the same scene only, and (if present) the original
-TinyViT checkpoint still loads.
+Plus, once: cross-view attention mixes views of the same scene only.
 
-    python scripts/distillation/test_students.py [--trunks fastvit_sa24 ...] [--old-ckpt PATH]
+    python scripts/distillation/test_students.py [--trunks fastvit_sa24 ...]
 """
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 
 import torch
 
 import kd_utils  # noqa: F401  (sys.path setup)
-from student_models.da3_student import build_student, load_student_checkpoint
+from student_models.da3_student import build_student
 from student_models.trunks import TRUNKS
 
 E = 1536  # DA3-GIANT embed dim
@@ -89,7 +87,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trunks", nargs="+", default=list(TRUNKS))
     ap.add_argument("--res", type=int, default=700)
-    ap.add_argument("--old-ckpt", default="results/distill/tinyvit_da3giant/best.pt")
     ap.add_argument("--threads", type=int, default=4)
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
@@ -99,10 +96,6 @@ def main():
     unfused = next((s for s in built if not hasattr(s.encoder, "reparameterize")), None)
     if unfused is not None:
         check_cross_view(unfused, x)
-    if a.old_ckpt and Path(a.old_ckpt).exists():
-        old, _ = load_student_checkpoint(a.old_ckpt)
-        assert old.cam_out and old.cross_view and old.encoder_res == 512 and old.encoder.taps == "post"
-        print(f"[ok] original checkpoint {a.old_ckpt} still loads (strict), unchanged settings")
     print("ALL STUDENT CHECKS PASSED")
 
 

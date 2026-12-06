@@ -39,7 +39,7 @@ class TinyViTEncoder(nn.Module):
 
         self.model = tiny_vit_21m_512(pretrained=pretrained)
 
-        # "post": output of each stage after its downsample -> strides 8/16/32/32 (original).
+        # "post": output of each stage after its downsample -> strides 8/16/32/32.
         # "pre":  output of each stage before its downsample -> strides 4/8/16/32, the same
         #         pyramid timm features_only gives for RepViT / FastViT / EfficientViT:
         #         [B, V, 96, 128, 128], [B, V, 192, 64, 64], [B, V, 384, 32, 32], [B, V, 576, 16, 16]
@@ -47,8 +47,7 @@ class TinyViTEncoder(nn.Module):
         self.taps = taps
         if taps == "pre":
             # Feature extractor only, like timm features_only: drop the unused ImageNet classifier
-            # (~0.6M params) so parameter counts compare like for like. "post" keeps it so the
-            # original checkpoint still loads strictly.
+            # (~0.6M params) so parameter counts compare like for like.
             self.model.norm_head = nn.Identity()
             self.model.head = nn.Identity()
         self.out_channels = [192, 384, 576, 576] if taps == "post" else [96, 192, 384, 576]

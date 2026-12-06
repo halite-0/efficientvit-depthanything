@@ -100,8 +100,7 @@ class DA3TinyViTStudent(nn.Module):
         antialias: bool = False,
         trunk: str | None = None,
     ):
-        """Defaults reproduce the original TinyViT run (so old checkpoints load unchanged);
-        build_student(trunk=...) applies the uniform-plan settings instead.
+        """Use build_student(trunk=...), which applies the uniform-plan settings (PLAN_DEFAULTS).
 
         cross_view       global (cross-view) attention blocks; False = per-view only
         cam_out          real camera-token outputs for DA3's cam_dec; False = zeros (depth only,
@@ -285,7 +284,7 @@ def build_student(teacher_dim: int = 1536, pretrained_encoder: bool = True,
                       teacher_dim=1536)
 
     `trunk_res` overrides the trunk's input size (default per trunk in TRUNKS). Without `trunk`,
-    builds the original TinyViT student from `encoder_factory` (old checkpoints / old scripts).
+    the encoder is built from `encoder_factory` with the class defaults.
     """
     if "trunk_res" in cfg:
         cfg["encoder_res"] = cfg.pop("trunk_res")

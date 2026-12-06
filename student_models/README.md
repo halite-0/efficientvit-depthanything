@@ -99,7 +99,7 @@ tokens still exist inside the adapter (they mark the reference view in attention
   waste, and it crashes at exactly 700. The others take 700 directly. This is a known confound (TinyViT's
   trunk sees ~27% fewer pixels per side but does ~1.9x less trunk compute); report it.
 - **TinyViT taps:** read before each stage's downsample (strides 4/8/16/32), the same pyramid timm
-  gives the other trunks. The original run tapped after (8/16/32/32).
+  gives the other trunks.
 - **Frozen BatchNorm:** micro-batches are ~4 images, too few for BatchNorm statistics.
 - **Antialiased resizing:** shrinking stride-4 maps (e.g. 175 -> 50) with plain bilinear skips pixels.
 - All of these are flags; see "Options".
@@ -155,8 +155,7 @@ from student_models.da3_student import load_student_checkpoint
 student, ckpt = load_student_checkpoint(path)      # rebuilds the right trunk from the config
 ```
 
-`student.config` records the trunk name and every adapter setting. Checkpoints from the original
-TinyViT run, which have no `trunk` key, still load as before.
+`student.config` records the trunk name and every adapter setting.
 
 ### Eval and latency
 
@@ -184,8 +183,6 @@ Keywords to `build_student(...)`; anything not given uses the plan defaults.
 | `antialias` | True | antialiased resizing when shrinking |
 | `global_pool`, `num_levels`, `mlp_ratio` | 2, 4, 2.0 | |
 
-Without `trunk=`, `build_student()` builds the original TinyViT student: neck 384, 6 heads, camera
-outputs, old taps, no BN freeze. That keeps old scripts and checkpoints working.
 
 ### Self-test
 
@@ -199,8 +196,7 @@ It checks:
 - cross-view mixing within a scene only;
 - frozen BatchNorm;
 - that the parameter groups cover every parameter once;
-- that a config round trip and `reparameterize()` leave outputs unchanged;
-- that the original checkpoint still loads.
+- that a config round trip and `reparameterize()` leave outputs unchanged.
 
 ---
 
