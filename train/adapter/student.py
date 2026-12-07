@@ -1,4 +1,5 @@
-"""TinyViT student backbone that is a drop-in replacement for DA3's DinoV2 backbone.
+"""Student = pretrained single-image trunk + cross-view adapter; a drop-in replacement for DA3's DinoV2 backbone.
+(Design and code adapted from PR #1, adapter-plugin; the TinyViT-specific wrapper was dropped: TinyViT is a plain timm trunk here.)
 
 Output contract (verified against Depth-Anything-3/src/depth_anything_3/model/dinov2/
 vision_transformer.py::get_intermediate_layers and model/da3.py):
@@ -20,7 +21,7 @@ DA3 consumes it as:
 E = 1536 for DA3-GIANT (head dim_in 3072), 384 for da3-small, 768 for da3-base.
 
 Student design (cheap on CPU):
-    TinyViT-21M (4 stages) -> per-stage 1x1 proj to `neck_dim` -> resize to 14-px patch grid
+    trunk (4 stages at strides 4/8/16/32) -> per-stage 1x1 proj to `neck_dim` -> resize to 14-px patch grid
     -> sum + conv refine -> 4 "levels", each = [local (per-view) block, global (cross-view)
     block on a pooled grid] -> linear heads up to the teacher's 2E token width.
 A learnable reference / source camera token per view (mirrors DA3's camera_token) takes
@@ -28,18 +29,12 @@ part in attention and is decoded into the 2E camera token.
 """
 from __future__ import annotations
 
-import importlib
 import math
-from typing import Callable, Sequence
+from typing import Sequence
 
 import torch
 import torch.nn.functional as F
 from torch import nn
-
-
-def import_factory(path: str) -> Callable[..., nn.Module]:
-    module_name, function_name = path.split(":")
-    return getattr(importlib.import_module(module_name), function_name)
 
 
 def sincos_2d(h: int, w: int, dim: int, device, dtype) -> torch.Tensor:
@@ -81,7 +76,7 @@ class Block(nn.Module):
         return x + self.mlp(self.norm2(x))
 
 
-class DA3TinyViTStudent(nn.Module):
+class DA3Student(nn.Module):
     def __init__(
         self,
         encoder: nn.Module,
@@ -108,7 +103,7 @@ class DA3TinyViTStudent(nn.Module):
         freeze_trunk_bn  keep the trunk's BatchNorm layers in eval mode (ImageNet statistics)
                          even in student.train(); BN weights still train
         antialias        antialiased resizing when shrinking the input / stage maps
-        trunk            name in student_models.trunks.TRUNKS (recorded so checkpoints rebuild it)
+        trunk            name in train.adapter.trunks.TRUNKS (recorded so checkpoints rebuild it)
         """
         super().__init__()
         self.encoder = encoder
@@ -197,8 +192,6 @@ class DA3TinyViTStudent(nn.Module):
         feats = self.encoder(x)
         fused = 0
         for f, proj in zip(feats, self.stage_proj):
-            if f.ndim == 5:  # TinyViTEncoder returns [N,1,C,h,w]
-                f = f.flatten(0, 1)
             fused = fused + F.interpolate(proj(f), size=(ph, pw), mode="bilinear",
                                           align_corners=False, antialias=self.antialias)
         return fused + self.fuse(fused)
@@ -232,7 +225,7 @@ class DA3TinyViTStudent(nn.Module):
         b, s, _, h, w = x.shape
         ph, pw = h // self.patch_size, w // self.patch_size
         if cam_token is not None and not self._warned_cam:
-            print("[DA3TinyViTStudent] cam_token (GT-pose conditioning) is not supported; ignoring.")
+            print("[DA3Student] cam_token (GT-pose conditioning) is not supported; ignoring.")
             self._warned_cam = True
 
         neck = self._encode(x.reshape(b * s, *x.shape[2:]), ph, pw)        # [bs, d, ph, pw]
@@ -275,37 +268,28 @@ PLAN_DEFAULTS = dict(neck_dim=256, heads=8, mlp_ratio=2.0, global_pool=2, num_le
                      cross_view=True, cam_out=False, freeze_trunk_bn=True, antialias=True)
 
 
-def build_student(teacher_dim: int = 1536, pretrained_encoder: bool = True,
-                  encoder_factory: str = "student_models.tinyvit_encoder:build_tinyvit_encoder",
-                  trunk: str | None = None, **cfg) -> DA3TinyViTStudent:
-    """Build a student. Plug-in usage (any of the 4 trunks, uniform-plan adapter):
+def build_student(trunk: str, teacher_dim: int = 1536, pretrained_encoder: bool = True, **cfg) -> DA3Student:
+    """Build a student from a trunk name (train.adapter.trunks.TRUNKS) with the uniform-plan adapter settings (PLAN_DEFAULTS):
 
-        build_student(trunk="tinyvit_21m" | "repvit_m2_3" | "fastvit_sa24" | "efficientvit_b2",
-                      teacher_dim=1536)
+        build_student("repvit_m2_3" | "fastvit_sa24" | "efficientvit_b2" | "tinyvit_21m", teacher_dim=1536)
 
-    `trunk_res` overrides the trunk's input size (default per trunk in TRUNKS). Without `trunk`,
-    the encoder is built from `encoder_factory` with the class defaults.
+    `trunk_res` overrides the trunk's input size (default per trunk in TRUNKS); other keyword arguments override PLAN_DEFAULTS.
+    pretrained_encoder=False builds a randomly initialised trunk (tests).
     """
+    from train.adapter.trunks import TRUNKS, build_trunk
     if "trunk_res" in cfg:
         cfg["encoder_res"] = cfg.pop("trunk_res")
-    if trunk is not None:
-        from student_models.trunks import TRUNKS, build_trunk
-        encoder = build_trunk(trunk, pretrained=pretrained_encoder)
-        cfg = {**PLAN_DEFAULTS, "encoder_res": TRUNKS[trunk]["res"], **cfg}
-    else:
-        encoder = import_factory(encoder_factory)(pretrained=pretrained_encoder)
-    stage_channels = cfg.pop("stage_channels", getattr(encoder, "out_channels", (192, 384, 576, 576)))
-    return DA3TinyViTStudent(encoder, stage_channels=stage_channels, teacher_dim=teacher_dim,
-                             trunk=trunk, **cfg)
+    encoder = build_trunk(trunk, pretrained=pretrained_encoder)
+    cfg = {**PLAN_DEFAULTS, "encoder_res": TRUNKS[trunk]["res"], **cfg}
+    stage_channels = cfg.pop("stage_channels", encoder.out_channels)
+    return DA3Student(encoder, stage_channels=stage_channels, teacher_dim=teacher_dim, trunk=trunk, **cfg)
 
 
-def load_student_checkpoint(path: str, map_location="cpu") -> tuple[DA3TinyViTStudent, dict]:
+def load_student_checkpoint(path: str, map_location="cpu") -> tuple[DA3Student, dict]:
+    """Rebuild a student from a checkpoint that stores `student_config` (train.py writes it) and load its weights."""
     ckpt = torch.load(path, map_location=map_location, weights_only=False)
     cfg = dict(ckpt["student_config"])
-    teacher_dim = cfg.pop("teacher_dim")
-    student = build_student(teacher_dim=teacher_dim, pretrained_encoder=False,
-                            encoder_factory=ckpt.get("encoder_factory",
-                                                     "student_models.tinyvit_encoder:build_tinyvit_encoder"),
-                            **cfg)
+    teacher_dim, trunk = cfg.pop("teacher_dim"), cfg.pop("trunk")
+    student = build_student(trunk, teacher_dim=teacher_dim, pretrained_encoder=False, **cfg)
     student.load_state_dict(ckpt["student"], strict=True)
     return student, ckpt

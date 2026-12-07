@@ -1,20 +1,20 @@
-"""Connects the training loop's registry call, build(out_dim, n_layers, **kwargs), to the shared adapter in student_models/ (PR #1):
-    student_models.da3_student.build_student(trunk=..., teacher_dim=...)   with teacher_dim = out_dim // 2 (the adapter doubles it: local + global)
+"""Connects the training loop's registry call, build(out_dim, n_layers, **kwargs), to the shared adapter in train/adapter/:
+    train.adapter.build_student(trunk=..., teacher_dim=...)   with teacher_dim = out_dim // 2 (the adapter doubles it: local + global)
 
 The four registered names only differ in the default trunk (override with --student-kwargs '{"trunk": "..."}'):
-    repvit -> repvit_m2_3   tinyvit -> tinyvit_21m (needs the TinyViT git submodule)   fastvit -> fastvit_sa24   efficientvit -> efficientvit_b2
+    repvit -> repvit_m2_3   tinyvit -> tinyvit_21m   fastvit -> fastvit_sa24   efficientvit -> efficientvit_b2
 Other kwargs go straight to build_student: pretrained_encoder (False = random trunk, for tests), trunk_res, cross_view, cam_out, neck_dim, heads, ...
 The adapter returns zero camera tokens unless cam_out=True, so train with --cam-weight 0 for these students.
 
 Pretrained trunk weights normally come from the Hugging Face cache (timm downloads them). To use a file you stored yourself instead, pass
     --student-kwargs '{"trunk_weights": "/path/to/the/timm/checkpoint.pth"}'     (a timm checkpoint for that trunk: .pth / .bin / .safetensors)
-No cache and no network are then needed for the trunk. (TinyViT's official weights are fetched by its own code into $TORCH_HOME; put the file there instead.)
+No cache and no network are then needed for the trunk (all four trunks are timm models).
 """
 from __future__ import annotations
 
 from contextlib import contextmanager
 
-from student_models.da3_student import build_student
+from train.adapter import build_student
 
 DEFAULT_TRUNK = {"repvit": "repvit_m2_3", "tinyvit": "tinyvit_21m", "fastvit": "fastvit_sa24", "efficientvit": "efficientvit_b2"}
 

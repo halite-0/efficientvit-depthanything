@@ -15,7 +15,7 @@ from __future__ import annotations
 import importlib
 
 LAZY = {
-    # the shared adapter + one of four timm/TinyViT trunks (student_models/, PR #1); see adapter.py
+    # the shared adapter (train/adapter/) + one of four timm trunks; see adapter.py
     "repvit": "train.students.adapter:build_repvit",
     "tinyvit": "train.students.adapter:build_tinyvit",
     "fastvit": "train.students.adapter:build_fastvit",

@@ -1,6 +1,6 @@
 # Stage-1 distillation: DA3-GIANT -> small student
 
-One recipe for RepViT, TinyViT, FastViT and EfficientViT: same data, loss, optimizer and schedule; only the trunk differs. The student (trunk + shared cross-view adapter, `../student_models/`) replaces DA3's backbone and is trained to reproduce the frozen DA3-GIANT teacher's 4 feature layers on 4-view windows of ASE scenes. No depth labels; DA3's depth head stays frozen and is not part of the student.
+One recipe for RepViT, TinyViT, FastViT and EfficientViT: same data, loss, optimizer and schedule; only the trunk differs. The student (trunk + shared cross-view adapter, `adapter/`) replaces DA3's backbone and is trained to reproduce the frozen DA3-GIANT teacher's 4 feature layers on 4-view windows of ASE scenes. No depth labels; DA3's depth head stays frozen and is not part of the student.
 
 ## How it works
 ```
@@ -20,8 +20,7 @@ ASE scene -> 4-frame window -> rectified 700x700 pinhole, upright  [1, 4, 3, 700
 1. **Paths.** `cp train/paths.example.env train/paths.env` and fill it in: `PYTHON`, `DATA_ROOT` (folder with scene folders `0..399`, each with `rgb/vignette*.jpg`), `OUT_ROOT` (checkpoints are 100-500 MB), and where the weights are (step 2).
 2. **Weights, once.** On a node with internet (compute nodes may be offline), into a cache (`HF_HOME`) or as plain files:
    - Teacher: `HF_HOME=<dir> python -c "from huggingface_hub import snapshot_download as d; d('depth-anything/DA3-GIANT')"` (~5 GB), or put a folder with `config.json` + `model.safetensors` anywhere and set `TEACHER=<folder>` in `paths.env`.
-   - Trunk (timm): `HF_HOME=<dir> python -c "import timm; timm.create_model('repvit_m2_3.dist_450e_in1k', pretrained=True)"` (`fastvit_sa24.apple_dist_in1k`, `efficientvit_b2.r288_in1k` for the others), or pass a checkpoint file: `STUDENT_KWARGS='{"trunk_weights": "/path/ckpt.pth"}'`.
-   - TinyViT: `git submodule update --init student_models/TinyViT`; its official weights go to `$TORCH_HOME`.
+   - Trunk (timm): `HF_HOME=<dir> python -c "import timm; timm.create_model('repvit_m2_3.dist_450e_in1k', pretrained=True)"` (`tiny_vit_21m_512.dist_in22k_ft_in1k`, `fastvit_sa24.apple_dist_in1k`, `efficientvit_b2.r288_in1k` for the others), or pass a checkpoint file: `STUDENT_KWARGS='{"trunk_weights": "/path/ckpt.pth"}'`.
 3. **Check (CPU, no weights needed).**
    ```bash
    export PYTHONPATH=.
@@ -74,9 +73,9 @@ If feature loss plateaus or depth agreement is poor: `EXTRA_ARGS="--cam-weight 0
 | `teacher.py` | loads the frozen DA3, teacher features, depth through the head |
 | `losses.py` | feature loss and the stage-B depth loss |
 | `train.py` | the training loop (`python -m train.train --help`) |
-| `students/__init__.py`, `students/adapter.py` | student registry and the contract a student follows; maps the 4 names onto `student_models/` |
+| `students/__init__.py`, `students/adapter.py` | student registry and the contract a student follows; maps the 4 names onto `adapter/` |
+| `adapter/` (`student.py`, `trunks.py`, own README) | the shared adapter and the trunk registry (4 timm trunks); a new trunk is one line in `trunks.py` |
 | `run_train.sh`, `paths.example.env` | Slurm script and its paths template |
 | `test_data.py`, `test_student.py` | data checks; student contract check (shapes, gradients, cross-view mixing, parameter count) |
-| `../student_models/` | the shared adapter and trunk registry (own README); a new trunk is one line in `trunks.py` |
 
 Local only, git-ignored: `paths.env`, `dev/`.
