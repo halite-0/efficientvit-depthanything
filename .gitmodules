@@ -1,0 +1,3 @@
+[submodule "student_models/TinyViT"]
+	path = student_models/TinyViT
+	url = https://github.com/wkcn/TinyViT.git
