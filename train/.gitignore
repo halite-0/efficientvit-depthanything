@@ -1,0 +1,8 @@
+# local config, dev-only files, generated data (nested so the repo-root .gitignore stays untouched and cannot conflict with other branches)
+paths.env
+dev/
+_preview/
+calibration/*.npz
+!calibration/ase_pinhole_700.npz
+__pycache__/
+*.pyc
