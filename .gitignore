@@ -7,3 +7,5 @@ logs/
 runs/*/last.pt
 runs/archive/
 results_raw/
+# depth maps from evaluation/evaluate.py: ASE data, ~0.5 GB per model
+consistent_depthmaps/
