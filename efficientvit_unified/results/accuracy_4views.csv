@@ -1,0 +1,4 @@
+model,comparison,views,absrel,rmse,delta1,absrel_ci95_low,absrel_ci95_high,rmse_ci95_low,rmse_ci95_high,delta1_ci95_low,delta1_ci95_high,n_images,trunk,trunk_res,params_trunk_m,params_adapter_m,params_total_m,checkpoint,step,date
+efficientvit_b2,student_vs_gt,4,0.0698,0.2616,0.9557,0.0545,0.0868,0.1688,0.3624,0.9237,0.9791,200,efficientvit_b2,700,14.98,8.75,23.72,/home/ethan915/orcd/scratch/depthanything_testing/efficientvit_depthanything/distill_unified/efficientvit/best.pt,115200,2026-12-09
+DA3-GIANT,teacher_vs_gt,4,0.0063,0.063,0.9982,0.0048,0.0079,0.0386,0.0879,0.9971,0.999,200,,,,,,,,2026-12-09
+efficientvit_b2,student_vs_teacher,4,0.0684,0.0893,0.9573,0.0535,0.0849,0.0592,0.1233,0.927,0.9796,200,efficientvit_b2,700,14.98,8.75,23.72,/home/ethan915/orcd/scratch/depthanything_testing/efficientvit_depthanything/distill_unified/efficientvit/best.pt,115200,2026-12-09
