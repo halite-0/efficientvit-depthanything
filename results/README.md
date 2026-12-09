@@ -31,6 +31,15 @@ Depth maps are `<scene>_<frame>.png`, 700x700. Figures built from these are in `
 | RepViT-M2.3 | 0.0528 | 0.204 | 0.975 | 0.0513 |
 | DA3-GIANT (teacher) | 0.0063 | 0.063 | 0.998 | |
 
+## Model sizes (parameters, millions)
+Each student is a trunk plus the shared cross-view adapter; together they replace DA3's backbone. Counts are from the scored checkpoints (`params_*_m` in `accuracy_4views.csv`; RepViT fused for inference).
+
+| Model | Trunk | Adapter | Student total | Trunk input |
+|---|---|---|---|---|
+| FastViT-SA24 | 20.33 | 8.81 | 29.14 | 700 px |
+| TinyViT-21M | 20.68 | 8.88 | 29.56 | 512 px (resized inside the trunk) |
+| RepViT-M2.3 | 22.29 | 8.87 | 31.15 | 700 px |
+
 ## Things to know
 - **Latency was timed on two kinds of CPU.** RepViT's job ran on an AMD EPYC 9474F, FastViT's and TinyViT's on an EPYC 9654 (8 threads, fp32, depth-only head). Each job also timed DA3-GIANT, and that teacher is about 2x slower on the 9654 at 4+ views (e.g. 46 s vs 24 s per image at N = 16, the same in both 9654 jobs). Compare each student with the teacher from its own job (`timed_with`, `speedup_vs_teacher`), not raw milliseconds across models. The latency figure uses the teacher from RepViT's job.
 - Checkpoints differ in which file was scored (see `checkpoint` and `step` in the accuracy CSV; RepViT is `final.pt`, FastViT is at step 109,440).
