@@ -14,7 +14,7 @@ python deliverables/code/make_grids.py --select 400:11 401:0 403:14 404:15 405:0
 
 | Folder | What |
 |---|---|
-| `1_grids/all_images_grid.png` | All 200 test images, one row each: (scene, frame) label, then columns Image, Ground truth, DA3-GIANT, TinyViT, RepViT, FastViT. Depth in the shared blue scale (light = near, dark = far; range per frame = ground truth 2nd-98th percentile; predictions median-scaled to it). |
+| `1_grids/all_images_grid.png` | All 200 test images, one row each: (scene, frame) label, then columns Image, Ground truth, DA3-GIANT, TinyViT, RepViT, FastViT, EfficientViT. Depth in the shared blue scale (light = near, dark = far; range per frame = ground truth 2nd-98th percentile; predictions median-scaled to it). |
 | `1_grids/selected_grid_transposed.png`, `selected_grid.png` | Hand-picked frames (400, f11), (401, f00), (403, f14), (404, f15), (405, f00), (406, f16), (407, f00) at 420 px, sorted by scene: rows = frames / columns = frames. |
 | `2_accuracy/accuracy.csv` | AbsRel, RMSE (m), delta1 vs ground truth with 95% CI, and AbsRel / delta1 vs the teacher. 4 views, 200 images. |
-| `3_latency/latency.png`, `latency.csv` | CPU latency vs view count N = 1, 2, 4, 8, 16: per image and per whole N-view pass, linear axes. FastViT and TinyViT ran on a different CPU than RepViT and DA3-GIANT, so compare their `speedup_vs_teacher` rather than raw seconds. `latency.csv` has every timing behind the plot (`timed_with` = the job a row came from, plus CPU, threads, encoder / head / total ms). |
+| `3_latency/latency.png`, `latency.csv` | CPU latency vs view count N = 1, 2, 4, 8, 16: per image and per whole N-view pass, linear axes. FastViT and TinyViT ran on a different CPU than RepViT, EfficientViT and the DA3-GIANT line, so compare their `speedup_vs_teacher` rather than raw seconds. `latency.csv` has every timing behind the plot (`timed_with` = the job a row came from, plus CPU, threads, encoder / head / total ms). |

@@ -1,8 +1,10 @@
 model,comparison,views,absrel,rmse,delta1,absrel_ci95_low,absrel_ci95_high,rmse_ci95_low,rmse_ci95_high,delta1_ci95_low,delta1_ci95_high,n_images,trunk,trunk_res,params_trunk_m,params_adapter_m,params_total_m,checkpoint,step,date
 fastvit_sa24,student_vs_gt,4,0.0467,0.2013,0.9744,0.0376,0.0568,0.1251,0.2824,0.9562,0.9889,200,fastvit_sa24,700,20.33,8.81,29.14,/orcd/scratch/orcd/007/gwang2/runs/fastvit/best.pt,109440,2026-12-08
 fastvit_sa24,student_vs_teacher,4,0.0456,0.0674,0.9759,0.0369,0.0552,0.0428,0.0957,0.9586,0.9898,200,fastvit_sa24,700,20.33,8.81,29.14,/orcd/scratch/orcd/007/gwang2/runs/fastvit/best.pt,109440,2026-12-08
-repvit_m2_3,student_vs_gt,4,0.0528,0.2039,0.9745,0.0431,0.0645,0.1312,0.2818,0.9552,0.9885,200,repvit_m2_3,700,22.29,8.87,31.15,/home/joycequ/orcd/scratch/runs/repvit/final.pt,115200,2026-12-08
-repvit_m2_3,student_vs_teacher,4,0.0513,0.0687,0.9765,0.0422,0.0628,0.0458,0.0963,0.959,0.9896,200,repvit_m2_3,700,22.29,8.87,31.15,/home/joycequ/orcd/scratch/runs/repvit/final.pt,115200,2026-12-08
 tinyvit_21m,student_vs_gt,4,0.0494,0.218,0.9738,0.0405,0.0588,0.1372,0.3028,0.9563,0.9887,200,tinyvit_21m,512,20.68,8.88,29.56,/orcd/scratch/orcd/013/radiaw/da3/runs/tinyvit/best.pt,115200,2026-12-08
 tinyvit_21m,student_vs_teacher,4,0.0483,0.0728,0.9757,0.0396,0.0572,0.0479,0.1007,0.96,0.9894,200,tinyvit_21m,512,20.68,8.88,29.56,/orcd/scratch/orcd/013/radiaw/da3/runs/tinyvit/best.pt,115200,2026-12-08
+repvit_m2_3,student_vs_gt,4,0.0528,0.2039,0.9745,0.0431,0.0645,0.1312,0.2818,0.9552,0.9885,200,repvit_m2_3,700,22.29,8.87,31.15,/home/joycequ/orcd/scratch/runs/repvit/final.pt,115200,2026-12-08
+repvit_m2_3,student_vs_teacher,4,0.0513,0.0687,0.9765,0.0422,0.0628,0.0458,0.0963,0.959,0.9896,200,repvit_m2_3,700,22.29,8.87,31.15,/home/joycequ/orcd/scratch/runs/repvit/final.pt,115200,2026-12-08
+efficientvit_b2,student_vs_gt,4,0.0698,0.2616,0.9557,0.0545,0.0868,0.1688,0.3624,0.9237,0.9791,200,efficientvit_b2,700,14.98,8.75,23.72,/home/ethan915/orcd/scratch/depthanything_testing/efficientvit_depthanything/distill_unified/efficientvit/best.pt,115200,2026-12-09
+efficientvit_b2,student_vs_teacher,4,0.0684,0.0893,0.9573,0.0535,0.0849,0.0592,0.1233,0.927,0.9796,200,efficientvit_b2,700,14.98,8.75,23.72,/home/ethan915/orcd/scratch/depthanything_testing/efficientvit_depthanything/distill_unified/efficientvit/best.pt,115200,2026-12-09
 DA3-GIANT,teacher_vs_gt,4,0.0063,0.063,0.9982,0.0048,0.0079,0.0387,0.0878,0.9971,0.999,200,,,,,,,,2026-12-08

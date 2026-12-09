@@ -1,4 +1,4 @@
-# Results: standardized stage-1 students (RepViT, TinyViT, FastViT) vs the DA3-GIANT teacher
+# Results: standardized stage-1 students (RepViT, TinyViT, FastViT, EfficientViT) vs the DA3-GIANT teacher
 
 Students trained with `train/` (same data, loss, adapter and loop; DA3-GIANT teacher; 4-view windows of rectified 700x700 pinhole ASE frames) and scored with `evaluation/`. The older fisheye / 1-view comparison is not in git any more (kept locally in the ignored `archive/`).
 
@@ -9,7 +9,7 @@ results/
   inputs/                  the 200 rectified 700x700 test images, <scene>_<frame>.jpg
   gt/depthmaps/            ground-truth depth, same colormap and range as the predictions
   da3_giant/depthmaps/     the teacher's depth maps
-  repvit/  tinyvit/  fastvit/
+  repvit/  tinyvit/  fastvit/  efficientvit/
     per_image.csv          every image's AbsRel, RMSE, delta1 for student_vs_gt / student_vs_teacher / teacher_vs_gt
     summary.json           what was run: checkpoint, step, parameters, test set, metrics
     depthmaps/             the student's 200 depth maps
@@ -29,6 +29,7 @@ Depth maps are `<scene>_<frame>.png`, 700x700. Figures built from these are in `
 | FastViT-SA24 | 0.0467 | 0.201 | 0.974 | 0.0456 |
 | TinyViT-21M | 0.0494 | 0.218 | 0.974 | 0.0483 |
 | RepViT-M2.3 | 0.0528 | 0.204 | 0.975 | 0.0513 |
+| EfficientViT-B2 | 0.0698 | 0.262 | 0.956 | 0.0684 |
 | DA3-GIANT (teacher) | 0.0063 | 0.063 | 0.998 | |
 
 ## Model sizes (parameters, millions)
@@ -39,7 +40,8 @@ Each student is a trunk plus the shared cross-view adapter; together they replac
 | FastViT-SA24 | 20.33 | 8.81 | 29.14 | 700 px |
 | TinyViT-21M | 20.68 | 8.88 | 29.56 | 512 px (resized inside the trunk) |
 | RepViT-M2.3 | 22.29 | 8.87 | 31.15 | 700 px |
+| EfficientViT-B2 | 14.98 | 8.75 | 23.72 | 700 px |
 
 ## Things to know
-- **Latency was timed on two kinds of CPU.** RepViT's job ran on an AMD EPYC 9474F, FastViT's and TinyViT's on an EPYC 9654 (8 threads, fp32, depth-only head). Each job also timed DA3-GIANT, and that teacher is about 2x slower on the 9654 at 4+ views (e.g. 46 s vs 24 s per image at N = 16, the same in both 9654 jobs). Compare each student with the teacher from its own job (`timed_with`, `speedup_vs_teacher`), not raw milliseconds across models. The latency figure uses the teacher from RepViT's job.
+- **Latency was timed on two kinds of CPU.** RepViT's and EfficientViT's jobs ran on an AMD EPYC 9474F, FastViT's and TinyViT's on an EPYC 9654 (8 threads, fp32, depth-only head). Each job also timed DA3-GIANT, and that teacher is about 2x slower on the 9654 at 4+ views (e.g. 46 s vs 24 s per image at N = 16, the same in both 9654 jobs). Compare each student with the teacher from its own job (`timed_with`, `speedup_vs_teacher`), not raw milliseconds across the two CPU groups; RepViT and EfficientViT can be compared directly. The latency figure uses the teacher from RepViT's job.
 - Checkpoints differ in which file was scored (see `checkpoint` and `step` in the accuracy CSV; RepViT is `final.pt`, FastViT is at step 109,440).

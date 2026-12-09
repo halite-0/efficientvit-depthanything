@@ -9,7 +9,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NAMES = {"DA3-GIANT": "DA3-GIANT (teacher)", "tinyvit_21m": "TinyViT", "repvit_m2_3": "RepViT", "fastvit_sa24": "FastViT"}
+NAMES = {"DA3-GIANT": "DA3-GIANT (teacher)", "tinyvit_21m": "TinyViT", "repvit_m2_3": "RepViT", "fastvit_sa24": "FastViT", "efficientvit_b2": "EfficientViT"}
 ORDER = list(NAMES)
 rows = list(csv.DictReader(open(ROOT / "results/accuracy_4views.csv")))
 by = {(r["model"], r["comparison"]): r for r in rows}

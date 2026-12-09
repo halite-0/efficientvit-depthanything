@@ -1,4 +1,4 @@
-"""Deliverable 1: grids. Columns = frames; rows = (scene, frame) label, input image, ground truth, DA3-GIANT, TinyViT, RepViT, FastViT.
+"""Deliverable 1: grids. Columns = frames; rows = (scene, frame) label, input image, ground truth, DA3-GIANT, TinyViT, RepViT, FastViT, EfficientViT.
 Reads results/ (see results/README.md).
 
   python deliverables/code/make_grids.py                       # 10 grids, one per scene, 20 frame columns  -> deliverables/1_grids/scene<ID>_grid.png
@@ -19,7 +19,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
 ROWS = [("Image", "inputs", None), ("Ground truth", "gt", None), ("DA3-GIANT", "da3_giant", None),
-        ("TinyViT", "tinyvit", None), ("RepViT", "repvit", None), ("FastViT", "fastvit", None)]
+        ("TinyViT", "tinyvit", None), ("RepViT", "repvit", None), ("FastViT", "fastvit", None),
+        ("EfficientViT", "efficientvit", None)]
 
 
 def tile_path(folder: str, prefix: str | None, scene: str, frame: int) -> Path:
