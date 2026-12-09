@@ -84,26 +84,48 @@ def get_tile(p: Path, folder: str, scene: str, frame: int, tile: int, ranges: di
 
 
 def scale_sizes(tile: int):
-    f = max(12, tile // 11)
-    return f, max(10, tile // 12)                                 # tick font size, bar thickness
+    return max(12, tile // 12), max(10, tile // 10)                 # tick font size, bar thickness
 
 
-def draw_vbar(canvas, d, x, y, h, lo, hi, font, bw, n=3):
-    """Vertical depth scale (meters) of height h at (x, y): hi at the top, lo at the bottom, mid tick in between."""
+def nice_ticks(lo: float, hi: float, max_ticks: int = 5) -> list[float]:
+    """Round tick values (0.25 / 0.5 / 1 / 2 / 5 m steps) inside [lo, hi], at most max_ticks of them."""
+    for step in (0.25, 0.5, 1.0, 2.0, 5.0):
+        first = np.ceil(lo / step - 1e-9) * step
+        ticks = [round(float(v), 2) for v in np.arange(first, hi + 1e-9, step)]
+        if len(ticks) <= max_ticks:
+            return ticks
+    return [lo, hi]
+
+
+def tick_label(v: float) -> str:
+    return f"{v:g} m"
+
+
+def draw_vbar(canvas, d, x, y, h, lo, hi, font, bw, inset=0.0):
+    """Vertical depth scale at (x, y), height h: far (hi) on top, near (lo) at the bottom, round tick values labeled in meters.
+    inset = fraction of h left empty above and below the bar, so a bar sits clear of the neighbouring rows."""
+    m = int(h * inset)
+    y, h = y + m, h - 2 * m
     canvas.paste(gradient(h, bw, True), (x, y))
     d.rectangle([x, y, x + bw - 1, y + h - 1], outline="#444444")
-    ticks = [(hi - k * (hi - lo) / (n - 1), y + round(k * (h - 1) / (n - 1)), "lt" if k == 0 else "ls" if k == n - 1 else "lm") for k in range(n)]
-    for v, yy, anchor in ticks:                                          # end labels stay inside the bar's height
-        d.line([x + bw, yy, x + bw + 4, yy], fill="#444444")
-        d.text((x + bw + 7, yy), f"{v:.1f} m", fill="black", font=font, anchor=anchor)
+    ticks = [(v, y + round((hi - v) / (hi - lo) * (h - 1))) for v in nice_ticks(lo, hi)]
+    ticks = [(v, yy) for v, yy in ticks if yy - y > 1.3 * font.size] + [(hi, y)]      # the far end is labeled too; ticks that would collide with it are dropped
+    for v, yy in ticks:
+        d.line([x + bw - 1, yy, x + bw + 9, yy], fill="#222222", width=2)
+        d.text((x + bw + 15, yy), tick_label(v if v != hi else round(hi, 1)), fill="black", font=font, anchor="lm")
 
 
-def draw_hbar(canvas, d, x, y, w, lo, hi, font, bh, n=3):
-    """Horizontal depth scale (meters) of width w at (x, y): lo (near) on the left, hi (far) on the right, labels underneath."""
+def draw_hbar(canvas, d, x, y, w, lo, hi, font, bh, inset=0.0, max_ticks=3):
+    """Horizontal depth scale at (x, y), width w: near (lo) on the left, far (hi) on the right, round tick values labeled underneath."""
+    m = int(w * inset)
+    x, w = x + m, w - 2 * m
     canvas.paste(gradient(w, bh, False), (x, y))
     d.rectangle([x, y, x + w - 1, y + bh - 1], outline="#444444")
-    for v, xx, anchor in [(lo + k * (hi - lo) / (n - 1), x + round(k * (w - 1) / (n - 1)), "la" if k == 0 else "ra" if k == n - 1 else "ma") for k in range(n)]:
-        d.text((xx, y + bh + 3), f"{v:.1f} m", fill="black", font=font, anchor=anchor)
+    ticks = [(v, x + round((v - lo) / (hi - lo) * (w - 1)), "ma") for v in nice_ticks(lo, hi, max_ticks)]
+    ticks = [t for t in ticks if x + w - 1 - t[1] > 4.6 * font.size] + [(hi, x + w - 1, "ra")]   # the far end is labeled too (right-aligned); ticks too close to it are dropped
+    for v, xx, anchor in ticks:
+        d.line([xx, y + bh - 1, xx, y + bh + 9], fill="#222222", width=2)
+        d.text((xx, y + bh + 13), tick_label(v if v != hi else round(hi, 1)), fill="black", font=font, anchor=anchor)
 
 
 def make_grid(columns: list[tuple[str, int]], out: Path, tile: int, side: str, label_font: int | None, header_font: int | None, common=None):
@@ -116,7 +138,7 @@ def make_grid(columns: list[tuple[str, int]], out: Path, tile: int, side: str, l
     pad = max(4, tile // 40)
     head = int(f_col.size * 2.2)
     left = int(f_row.size * 1.9)                       # one vertical text line + margins
-    foot = pad + bh + int(f_tick.size * 1.8) if ranges else 0
+    foot = pad * 3 + bh + int(f_tick.size * 2.6) if ranges else 0
     W, H = left + len(columns) * (tile + pad), head + len(ROWS) * (tile + pad) + foot
     canvas = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(canvas)
@@ -133,9 +155,9 @@ def make_grid(columns: list[tuple[str, int]], out: Path, tile: int, side: str, l
                 d.rectangle([x, y, x + tile - 1, y + tile - 1], outline="#bbbbbb")
                 d.text((x + tile // 2, y + tile // 2), "n/a", fill="#888888", font=f_col, anchor="mm")
         if not common and (scene, frame) in ranges:     # the scale of this frame's depth tiles, under the column
-            draw_hbar(canvas, d, x, head + len(ROWS) * (tile + pad), tile, *ranges[(scene, frame)], f_tick, bh)
+            draw_hbar(canvas, d, x, head + len(ROWS) * (tile + pad) + pad * 2, tile, *ranges[(scene, frame)], f_tick, bh, inset=0.08)
     if common:                                          # one shared scale under the whole grid
-        draw_hbar(canvas, d, x0, head + len(ROWS) * (tile + pad), len(columns) * (tile + pad) - pad, *common, f_tick, bh, n=5)
+        draw_hbar(canvas, d, x0, head + len(ROWS) * (tile + pad) + pad * 2, len(columns) * (tile + pad) - pad, *common, f_tick, bh, max_ticks=5)
     for r, (label, _, _) in enumerate(ROWS):
         im = vertical_text(label, f_row, side)
         y = head + r * (tile + pad) + (tile - im.height) // 2
@@ -158,7 +180,7 @@ def make_grid_transposed(items: list[tuple[str, int]], out: Path, tile: int, sid
     pad = max(4, tile // 40)
     head = int(f_head.size * 2.0)
     left = int(f_row.size * 1.9)
-    bar_area = pad + bw + 7 + int(f_tick.size * 3.6) + pad if ranges else 0
+    bar_area = pad * 3 + bw + 15 + int(f_tick.size * 3.7) + pad * 2 if ranges else 0
     W, H = left + len(ROWS) * (tile + pad) + bar_area, head + len(items) * (tile + pad)
     canvas = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(canvas)
@@ -176,12 +198,12 @@ def make_grid_transposed(items: list[tuple[str, int]], out: Path, tile: int, sid
     for r, (scene, frame) in enumerate(items):
         y = head + r * (tile + pad)
         if not common and (scene, frame) in ranges:
-            draw_vbar(canvas, d, x0 + len(ROWS) * (tile + pad) + pad, y, tile, *ranges[(scene, frame)], f_tick, bw)
+            draw_vbar(canvas, d, x0 + len(ROWS) * (tile + pad) + pad * 3, y, tile, *ranges[(scene, frame)], f_tick, bw, inset=0.08)
         im = vertical_text(f"({scene}, f{frame:02d})", f_row, side)
         x = (left - im.width) // 2 if side == "left" else x0 + len(ROWS) * (tile + pad) + bar_area + (left - im.width) // 2
         canvas.paste(im, (x, y + (tile - im.height) // 2), im)
     if common:                                          # one shared scale at the right of the whole grid
-        draw_vbar(canvas, d, x0 + len(ROWS) * (tile + pad) + pad, head, len(items) * (tile + pad) - pad, *common, f_tick, bw, n=5)
+        draw_vbar(canvas, d, x0 + len(ROWS) * (tile + pad) + pad * 3, head, len(items) * (tile + pad) - pad, *common, f_tick, bw)
     out.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out, optimize=True)
     print(f"wrote {out}  ({W}x{H})", flush=True)
