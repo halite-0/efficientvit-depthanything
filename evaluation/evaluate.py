@@ -28,9 +28,9 @@ With --save-depth DIR, also saves each scene's depth maps as DIR/<scene>.npz:
     <comparison>_scale     per-image median scale factors, such as student_vs_gt_scale [20]
 In meters: student * student_vs_gt_scale[:, None, None]. Outside the fisheye
 image (gt == 0 at the corners) the predictions are not scored. It also saves
-DIR/previews/teacher/ and DIR/previews/student/ with <scene>_<frame>.png (700x700
-blue-colormap depth maps) for picking report figures. Both contain ASE data, so
-keep them out of git.
+DIR/previews/teacher/<scene>_<frame>.png (700x700 blue-colormap depth maps) for
+picking report figures. The student's maps always go to results/eval/<name>/depthmaps/
+(small enough for git). DIR contains ASE data, so keep it out of git.
 """
 
 from __future__ import annotations
@@ -68,30 +68,30 @@ def colorize(d: torch.Tensor, lo: float, hi: float, valid: torch.Tensor) -> np.n
     return rgb
 
 
-def save_previews(folder: Path, scene: int, frames: list, images: torch.Tensor, gt: torch.Tensor,
+def save_previews(folders: dict, scene: int, frames: list, gt: torch.Tensor,
                   maps: dict, scales: dict, inside: torch.Tensor) -> None:
     """
-    One 700x700 PNG per frame and model, in folder/teacher/ (DA3-GIANT) and folder/student/.
+    One 700x700 PNG per frame, <scene>_<frame>.png, in folders["student"] and/or folders["teacher"].
 
     Each prediction is median-scaled to the ground truth and uses its color range
     (2nd-98th percentile of the frame's valid depth), so the teacher's and every
     student's PNGs of a frame share one scale. Ground truth is in the .npz files.
     """
     from PIL import Image
-    for name in ("teacher", "student"):
+    for name, folder in folders.items():
         if name in maps:
-            (folder / name).mkdir(parents=True, exist_ok=True)
+            folder.mkdir(parents=True, exist_ok=True)
     for i, frame in enumerate(frames):
         g = gt[i]
         valid = g > 0
         if int(valid.sum()) < 100:
             continue
         lo, hi = torch.quantile(g[valid].float(), torch.tensor([0.02, 0.98])).tolist()
-        for name in ("teacher", "student"):
+        for name, folder in folders.items():
             scale = scales[f"{name}_vs_gt"][i].item()
             if name in maps and np.isfinite(scale):
                 Image.fromarray(colorize(maps[name][i] * scale, lo, hi, inside)).save(
-                    folder / name / f"{scene}_{frame}.png")
+                    folder / f"{scene}_{frame}.png")
 
 
 def main() -> None:
@@ -130,6 +130,11 @@ def main() -> None:
         args.save_depth = args.save_depth.expanduser()
         args.save_depth.mkdir(parents=True, exist_ok=True)
 
+    out = (args.out or Path("results/eval") / args.name).expanduser()
+    folders = {"student": out / "depthmaps"}          # next to this model's per_image.csv, for git
+    if args.save_depth:
+        folders["teacher"] = args.save_depth / "previews" / "teacher"
+
     rows, start = [], time.time()
     for scene in args.scenes:
         images, gt = test.scene_frames(scene)
@@ -161,16 +166,15 @@ def main() -> None:
                     for m in METRICS:
                         row[f"{comparison}_{m}"] = None if value is None else value[m]
                 rows.append(row)
+        if not backbone:
+            del maps["student"]
         if args.save_depth:
-            if not backbone:
-                del maps["student"]
             # raw (unscaled) predictions; multiply by the *_scale arrays to get meters
             np.savez_compressed(args.save_depth / f"{scene}.npz", frames=np.array(frames),
                                 gt=gt.half().numpy(),
                                 **{k: v.half().numpy() for k, v in maps.items()},
                                 **{f"{c}_scale": s.numpy() for c, s in scales.items()})
-            save_previews(args.save_depth / "previews", scene, frames, images, gt, maps, scales,
-                          test.inside)
+        save_previews(folders, scene, frames, gt, maps, scales, test.inside)
         print(f"  scene {scene} done ({time.time() - start:.0f}s)", flush=True)
 
     summary = {"model": args.name, **info, "teacher": args.teacher, "views": args.views,
@@ -213,7 +217,6 @@ def main() -> None:
                        checkpoint="", step="")
     upsert_csv(args.csv, table, key=("model", "comparison", "views"))
 
-    out = (args.out or Path("results/eval") / args.name).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     with open(out / "per_image.csv", "w", newline="") as f:
