@@ -1,6 +1,6 @@
 """Deliverable 3: CPU latency vs view count (scene 400, frames 0..N-1 per forward pass; 700x700, fp32, 8 threads, encoder + depth-only head).
 Left: seconds per image; right: seconds for the whole N-view forward pass. One shared legend on the right; the N=16 values are labelled.
-DA3-GIANT is the teacher timed in RepViT's job (EPYC 9474F). Each student was timed in its own job.
+DA3-GIANT is the teacher as timed in FastViT's job (EPYC 9654). Each student was timed in its own job (RepViT and EfficientViT on an EPYC 9474F, FastViT and TinyViT on the 9654).
 Source: results/latency_vs_views.csv   -> deliverables/3_latency/latency.png (+ a copy of the CSV, latency.csv)
 
   python deliverables/code/make_latency_plot.py
@@ -16,8 +16,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 plt.rcParams.update({"font.size": 18, "axes.titlesize": 22, "axes.labelsize": 20, "xtick.labelsize": 18, "ytick.labelsize": 18,
                      "legend.fontsize": 19, "axes.linewidth": 1.4})      # poster-sized text
 ROOT = Path(__file__).resolve().parents[2]
-# (model, job it was timed in) -> legend label, color, plot kwargs, label offset (points) for the N=16 value. DA3-GIANT = the one timed in RepViT's job.
-STYLE = {("DA3-GIANT", "repvit_m2_3"): ("DA3-GIANT", "#7f7f7f", dict(marker="o", ms=10, lw=3.5, zorder=1), (-8, 12)),
+# (model, job it was timed in) -> legend label, color, plot kwargs, label offset (points) for the N=16 value. DA3-GIANT = the one timed in FastViT's job (rises steadily with N; RepViT's and EfficientViT's runs on the 9474F dip at N = 4).
+STYLE = {("DA3-GIANT", "fastvit_sa24"): ("DA3-GIANT", "#7f7f7f", dict(marker="o", ms=10, lw=3.5, zorder=1), (-8, 12)),
          ("repvit_m2_3", "repvit_m2_3"): ("RepViT", "#4C78A8", dict(marker="o", ms=16, lw=7, zorder=2, alpha=0.9), (-142, 12)),
          ("tinyvit_21m", "tinyvit_21m"): ("TinyViT", "#F58518", dict(marker="s", ms=9, lw=3, zorder=4), (-8, 12)),
          ("fastvit_sa24", "fastvit_sa24"): ("FastViT", "#54A24B", dict(marker="D", ms=10, lw=3.5, zorder=3), (-75, 12)),
