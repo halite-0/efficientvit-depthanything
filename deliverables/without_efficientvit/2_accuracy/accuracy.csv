@@ -1,0 +1,5 @@
+model,n_images,absrel_vs_gt,absrel_vs_gt_ci95_low,absrel_vs_gt_ci95_high,rmse_m_vs_gt,rmse_m_vs_gt_ci95_low,rmse_m_vs_gt_ci95_high,delta1_vs_gt,delta1_vs_gt_ci95_low,delta1_vs_gt_ci95_high,absrel_vs_teacher,delta1_vs_teacher,params_total_m,checkpoint_step
+DA3-GIANT (teacher),200,0.0063,0.0048,0.0079,0.063,0.0387,0.0878,0.9982,0.9971,0.999,,,,
+TinyViT,200,0.0494,0.0405,0.0588,0.218,0.1372,0.3028,0.9738,0.9563,0.9887,0.0483,0.9757,29.56,115200
+RepViT,200,0.0528,0.0431,0.0645,0.2039,0.1312,0.2818,0.9745,0.9552,0.9885,0.0513,0.9765,31.15,115200
+FastViT,200,0.0467,0.0376,0.0568,0.2013,0.1251,0.2824,0.9744,0.9562,0.9889,0.0456,0.9759,29.14,109440
