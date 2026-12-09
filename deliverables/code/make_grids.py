@@ -223,8 +223,10 @@ def main():
     ap.add_argument("--common-range", nargs="*", type=float, default=None, metavar="M",
                     help="color every frame over ONE depth range with a single scale bar: no value = from the shown frames, or LO HI in meters (e.g. 0.4 8). "
                          "Default: each frame uses its own range (ground truth 2nd-98th percentile) with a scale bar per frame")
+    ap.add_argument("--exclude", nargs="+", default=[], metavar="FOLDER", help="leave these model columns out, by their results/ folder name, e.g. efficientvit")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "deliverables" / "1_grids")
     a = ap.parse_args()
+    ROWS[:] = [r for r in ROWS if r[1] not in a.exclude]
     cols_all = [(s.split(":")[0], int(s.split(":")[1])) for s in a.select] if a.select else [(sc, c) for sc in a.scenes for c in range(a.frames)]
     common = None
     if a.common_range is not None:

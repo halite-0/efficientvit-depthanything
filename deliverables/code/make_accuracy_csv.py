@@ -5,12 +5,18 @@ One row per model: AbsRel, RMSE (m) and delta1 against ground truth (mean over t
 
   python deliverables/code/make_accuracy_csv.py
 """
+import argparse
 import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMES = {"DA3-GIANT": "DA3-GIANT (teacher)", "tinyvit_21m": "TinyViT", "repvit_m2_3": "RepViT", "fastvit_sa24": "FastViT", "efficientvit_b2": "EfficientViT"}
 ORDER = list(NAMES)
+ap = argparse.ArgumentParser()
+ap.add_argument("--exclude", nargs="+", default=[], metavar="MODEL", help="leave these models out, by their name in the CSV, e.g. efficientvit_b2")
+ap.add_argument("--out-dir", type=Path, default=ROOT / "deliverables/2_accuracy")
+args = ap.parse_args()
+ORDER = [m for m in ORDER if m not in args.exclude]
 rows = list(csv.DictReader(open(ROOT / "results/accuracy_4views.csv")))
 by = {(r["model"], r["comparison"]): r for r in rows}
 cols = ["model", "n_images"]
@@ -29,7 +35,7 @@ for model in ORDER:
         row[f"{dst}_vs_gt_ci95_low"], row[f"{dst}_vs_gt_ci95_high"] = gt[f"{src}_ci95_low"], gt[f"{src}_ci95_high"]
     row["absrel_vs_teacher"], row["delta1_vs_teacher"] = (te["absrel"], te["delta1"]) if te else ("", "")
     out.append(row)
-dest = ROOT / "deliverables/2_accuracy"
+dest = args.out_dir
 dest.mkdir(parents=True, exist_ok=True)
 with open(dest / "accuracy.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=cols)
