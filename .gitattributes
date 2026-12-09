@@ -1,3 +1,4 @@
+*.pt filter=lfs diff=lfs merge=lfs -text
 /efficientvit_unified/weights_unified/efficientvit/best.pt filter=lfs diff=lfs merge=lfs -text
 /efficientvit_unified/weights_unified/efficientvit/final.pt filter=lfs diff=lfs merge=lfs -text
 /efficientvit_unified/weights_unified/efficientvit/last.pt filter=lfs diff=lfs merge=lfs -text
