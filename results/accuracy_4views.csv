@@ -1,0 +1,4 @@
+model,comparison,views,absrel,rmse,delta1,absrel_ci95_low,absrel_ci95_high,rmse_ci95_low,rmse_ci95_high,delta1_ci95_low,delta1_ci95_high,n_images,trunk,trunk_res,params_trunk_m,params_adapter_m,params_total_m,checkpoint,step,date
+repvit_m2_3,student_vs_gt,4,0.0528,0.2039,0.9745,0.0431,0.0645,0.1312,0.2818,0.9552,0.9885,200,repvit_m2_3,700,22.29,8.87,31.15,/home/joycequ/orcd/scratch/runs/repvit/final.pt,115200,2026-12-08
+DA3-GIANT,teacher_vs_gt,4,0.0063,0.063,0.9982,0.0048,0.0079,0.0387,0.0878,0.9971,0.999,200,,,,,,,,2026-12-08
+repvit_m2_3,student_vs_teacher,4,0.0513,0.0687,0.9765,0.0422,0.0628,0.0458,0.0963,0.959,0.9896,200,repvit_m2_3,700,22.29,8.87,31.15,/home/joycequ/orcd/scratch/runs/repvit/final.pt,115200,2026-12-08
