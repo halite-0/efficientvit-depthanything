@@ -29,10 +29,8 @@ One script for every student, so all results use the same test set, geometry and
    Accuracy takes ~15 min on an L40S. Each CPU job takes ~1-2 h, almost all of it DA3-GIANT.
 3. Commit the updated `results/*.csv`.
 
-Compare CPU times only between rows with the same `hardware` and `threads`. Details per image are saved in `results/eval/<NAME>/` (`per_image.csv`, `summary.json`).
+Compare CPU times only between rows with the same `hardware` and `threads`. Details per image are saved in `results/eval/<NAME>/` (`per_image.csv`, `summary.json`, and `depthmaps/`).
 
-**Depth maps for figures:** the accuracy job also saves all 200 depth maps to `consistent_depthmaps/<NAME>/` in the repo (git-ignored; set `DEPTH_DIR` to change). Copy them to your laptop with `scp -r <cluster>:<repo>/consistent_depthmaps/<NAME> consistent_depthmaps/`.
-- `<scene>.npz`: `frames`, `gt` (z-depth in m), and raw `teacher`/`student` maps (float16, [20, 700, 700]), plus per-image median scales (`student_vs_gt_scale`, ...). In meters: `student * student_vs_gt_scale[:, None, None]`.
-- `previews/teacher/` and `previews/student/` (`<scene>_<frame>.png`): 700x700 depth maps in the team's blue colormap, median-scaled to the ground truth and sharing its color range, so the two are directly comparable. Use these to pick frames for figures.
-
-Both contain ASE data and are large (~0.5 GB per model), so the folder is in `.gitignore`. Commit only the final figures.
+**Depth maps for figures:**
+- `results/eval/<NAME>/depthmaps/<scene>_<frame>.png`: the student's 200 depth maps, 700x700 in the team's blue colormap, median-scaled to the ground truth and sharing its color range. About 25 MB, so commit them with the CSV (this is where all deliverables live).
+- `consistent_depthmaps/<NAME>/` (git-ignored; set `DEPTH_DIR` to change; ~0.5 GB per model because it contains ASE data): `<scene>.npz` with `frames`, `gt` (z-depth in m), raw `teacher`/`student` maps (float16, [20, 700, 700]) and per-image median scales (`student * student_vs_gt_scale[:, None, None]` is in meters), plus `previews/teacher/` with the same kind of PNGs for DA3-GIANT. Copy to your laptop with `scp -r <cluster>:<repo>/consistent_depthmaps/<NAME> consistent_depthmaps/`.
