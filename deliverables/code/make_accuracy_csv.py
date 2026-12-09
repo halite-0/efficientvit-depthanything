@@ -1,22 +1,38 @@
-"""Deliverable 2: accuracy table. One row per model (DA3-GIANT, TinyViT, RepViT, FastViT), columns = AbsRel, delta1, RMSE.
-Headline = mean over the 200 images (per-image median scaling to GT); the 95% CI (bootstrap over the 10 scenes) and the medians follow.
-Source: results/compare/summary.csv (built by results/tools/build_results.py compare).   -> deliverables/2_accuracy/accuracy.csv
+"""Deliverable 2: accuracy table. results/accuracy_4views.csv -> deliverables/2_accuracy/accuracy.csv
+
+One row per model: AbsRel, RMSE (m) and delta1 against ground truth (mean over the 200 test images, with the 95% interval from resampling the
+10 scenes), plus AbsRel and delta1 against the DA3-GIANT teacher. 4 views per input, rectified 700x700 pinhole (see results/README.md).
+
+  python deliverables/code/make_accuracy_csv.py
 """
 import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ORDER = [("da3_giant", "DA3-GIANT"), ("tinyvit", "TinyViT"), ("repvit", "RepViT"), ("fastvit", "FastViT")]
-src = {r["model"]: r for r in csv.DictReader(open(ROOT / "results/compare/summary.csv"))}
-cols = ["model", "abs_rel", "delta1", "rmse_m",
-        "abs_rel_ci95_lo", "abs_rel_ci95_hi", "delta1_ci95_lo", "delta1_ci95_hi", "rmse_m_ci95_lo", "rmse_m_ci95_hi",
-        "abs_rel_median", "delta1_median", "rmse_m_median", "n_images"]
-out = ROOT / "deliverables/2_accuracy/accuracy.csv"
-with open(out, "w", newline="") as f:
-    w = csv.writer(f); w.writerow(cols)
-    for key, label in ORDER:
-        s = src[key]
-        g = lambda k: f"{float(s[k]):.4f}"  # noqa: E731
-        w.writerow([label, g("abs_rel"), g("delta1"), g("rmse"), g("abs_rel_ci95_lo"), g("abs_rel_ci95_hi"), g("delta1_ci95_lo"), g("delta1_ci95_hi"),
-                    g("rmse_ci95_lo"), g("rmse_ci95_hi"), g("abs_rel_median"), g("delta1_median"), g("rmse_median"), s["n_images"]])
-print(open(out).read())
+NAMES = {"DA3-GIANT": "DA3-GIANT (teacher)", "tinyvit_21m": "TinyViT", "repvit_m2_3": "RepViT", "fastvit_sa24": "FastViT"}
+ORDER = list(NAMES)
+rows = list(csv.DictReader(open(ROOT / "results/accuracy_4views.csv")))
+by = {(r["model"], r["comparison"]): r for r in rows}
+cols = ["model", "n_images"]
+for m in ("absrel", "rmse_m", "delta1"):
+    cols += [f"{m}_vs_gt", f"{m}_vs_gt_ci95_low", f"{m}_vs_gt_ci95_high"]
+cols += ["absrel_vs_teacher", "delta1_vs_teacher", "params_total_m", "checkpoint_step"]
+out = []
+for model in ORDER:
+    gt = by.get((model, "student_vs_gt")) or by.get((model, "teacher_vs_gt"))
+    if gt is None:
+        continue
+    te = by.get((model, "student_vs_teacher"))
+    row = {"model": NAMES[model], "n_images": gt["n_images"], "params_total_m": gt.get("params_total_m", ""), "checkpoint_step": gt.get("step", "")}
+    for src, dst in (("absrel", "absrel"), ("rmse", "rmse_m"), ("delta1", "delta1")):
+        row[f"{dst}_vs_gt"] = gt[src]
+        row[f"{dst}_vs_gt_ci95_low"], row[f"{dst}_vs_gt_ci95_high"] = gt[f"{src}_ci95_low"], gt[f"{src}_ci95_high"]
+    row["absrel_vs_teacher"], row["delta1_vs_teacher"] = (te["absrel"], te["delta1"]) if te else ("", "")
+    out.append(row)
+dest = ROOT / "deliverables/2_accuracy"
+dest.mkdir(parents=True, exist_ok=True)
+with open(dest / "accuracy.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=cols)
+    w.writeheader()
+    w.writerows(out)
+print("wrote", dest / "accuracy.csv")

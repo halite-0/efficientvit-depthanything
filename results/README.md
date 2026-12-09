@@ -1,27 +1,36 @@
-# Results: DA3 distillation, 4-way comparison (RepViT, TinyViT, FastViT students + DA3-GIANT teacher)
+# Results: standardized stage-1 students (RepViT, TinyViT, FastViT) vs the DA3-GIANT teacher
 
-**Newer results (standardized training and evaluation, 4 views, rectified pinhole input) are in [`standardized/`](standardized/README.md); the folders below are the older fisheye, 1-view comparison.**
-
-One folder per model, identical layout. Everything is rebuilt by `results/tools/build_results.py` (`import`, then `compare`).
+Students trained with `train/` (same data, loss, adapter and loop; DA3-GIANT teacher; 4-view windows of rectified 700x700 pinhole ASE frames) and scored with `evaluation/`. The older fisheye / 1-view comparison is not in git any more (kept locally in the ignored `archive/`).
 
 ```
 results/
-  inputs/            the 200 700x700 RGB inputs (shared)         frames.csv: frame index -> ASE frame file
-  <model>/           repvit | tinyvit | fastvit | da3_giant
-    per_image.csv    model, scene_id, frame_idx, file, abs_rel, delta1, rmse   (vs ground truth, 200 rows)
-    vis/             colorized depth, <model>_scene400_frame00.png
-  compare/           summary.csv/.md (mean, median, 95% CI), per_scene.csv, per_image.csv, metrics.png
+  accuracy_4views.csv      one row per model and comparison (mean over 200 images + 95% CI)
+  latency_vs_views.csv     CPU latency for N = 1, 2, 4, 8, 16 views (scene 400); timed_with = which job a row came from
+  inputs/                  the 200 rectified 700x700 test images, <scene>_<frame>.jpg
+  gt/depthmaps/            ground-truth depth, same colormap and range as the predictions
+  da3_giant/depthmaps/     the teacher's depth maps
+  repvit/  tinyvit/  fastvit/
+    per_image.csv          every image's AbsRel, RMSE, delta1 for student_vs_gt / student_vs_teacher / teacher_vs_gt
+    summary.json           what was run: checkpoint, step, parameters, test set, metrics
+    depthmaps/             the student's 200 depth maps
+  tools/make_inputs_and_gt.py   rebuilds inputs/ and gt/ (run from the RepViT or main branch: needs train/ and evaluation/)
 ```
+Depth maps are `<scene>_<frame>.png`, 700x700. Figures built from these are in `../deliverables/`.
 
-## Protocol (the same for every model)
-- ASE scenes 400-409, the **first 20 consecutive frames** of each scene = **200 images**, each run alone (1 view).
-- Raw fisheye frames at 700x700 (not undistorted), ground truth = raw ASE depth (ray distance, uint16 mm; 0 and 65535 invalid).
-- Per-image median scaling of the prediction to GT, then AbsRel (mean over pixels of |p-g|/g), δ1 (max(p/g,g/p) < 1.25) and RMSE (m).
-- Headline = **mean over the 200 images**; the median and a 95% CI (bootstrap resampling the 10 scenes, 2000 draws, seed 0) are in `compare/`.
+## Protocol
+- Test set: ASE scenes 400-409, the first 20 frames of each (200 images), 4 views per input (5 groups of 4 consecutive frames per scene), rectified to a 700x700 upright pinhole image (focal ~295.9 px).
+- Ground truth: ASE depth on the same grid, converted from ray distance to z-depth, in meters. Invalid depth (0, 65535) and pixels outside the fisheye image are not scored.
+- Per image: the prediction is median-scaled to the reference, then AbsRel, RMSE (m) and delta1 (< 1.25). Mean over the 200 images, 95% interval from 1000 scene resamples.
+- Depth maps: blue map (near = light, far = dark navy), range = 2nd-98th percentile of the frame's ground truth, prediction median-scaled to it, so the teacher's and every student's map of a frame share one scale. Gray = outside the fisheye image.
 
-## Known differences / gaps
-- TODO: the RepViT student was distilled from DA3-LARGE, the others from DA3-GIANT. Treated as the same for now (to be corrected later); student-vs-teacher numbers are not in the shared files.
-- 704 -> 700: RepViT and FastViT center-crop, TinyViT resizes (DA3's own preprocessing). Tiny effect; DA3-GIANT's numbers are TinyViT's run.
-- FastViT's headline numbers (undistorted, z-depth GT, AbsRel 0.03) are **not** in this folder; only its `raw_fisheye/` setup matches this protocol.
-- Images are colorized depth only (`vis/`); raw uint16 depth is not included.
-- Latency (`<model>/latency_cpu.csv`, `compare/latency.{csv,md,png}`) is **views mode** only: one scene with N = 1,2,4,8,16 views per forward pass, 700x700, fp32, 8 threads, depth-only head, forward time only (loading/preprocessing excluded). all models use scene 400 only (the first N frames): TinyViT and DA3-GIANT are a single timed run, RepViT the median of 3-5 repeats ( student in channels_last, monocular so its views are processed independently). **FastViT is missing** until its sweep is pushed.
+## Accuracy (4 views, 200 images)
+| Model | AbsRel vs GT | RMSE vs GT (m) | delta1 vs GT | AbsRel vs teacher |
+|---|---|---|---|---|
+| FastViT-SA24 | 0.0467 | 0.201 | 0.974 | 0.0456 |
+| TinyViT-21M | 0.0494 | 0.218 | 0.974 | 0.0483 |
+| RepViT-M2.3 | 0.0528 | 0.204 | 0.975 | 0.0513 |
+| DA3-GIANT (teacher) | 0.0063 | 0.063 | 0.998 | |
+
+## Things to know
+- **Latency was timed on two kinds of CPU.** RepViT's job ran on an AMD EPYC 9474F, FastViT's and TinyViT's on an EPYC 9654 (8 threads, fp32, depth-only head). Each job also timed DA3-GIANT, and that teacher is about 2x slower on the 9654 at 4+ views (e.g. 46 s vs 24 s per image at N = 16, the same in both 9654 jobs). Compare each student with the teacher from its own job (`timed_with`, `speedup_vs_teacher`), not raw milliseconds across models. The latency figure uses the teacher from RepViT's job.
+- Checkpoints differ in which file was scored (see `checkpoint` and `step` in the accuracy CSV; RepViT is `final.pt`, FastViT is at step 109,440).

@@ -18,14 +18,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results"
-ROWS = [("Image", "inputs", None), ("Ground truth", "gt", "gt"), ("DA3-GIANT", "da3_giant", "da3_giant"),
-        ("TinyViT", "tinyvit", "tinyvit"), ("RepViT", "repvit", "repvit"), ("FastViT", "fastvit", "fastvit")]
+ROWS = [("Image", "inputs", None), ("Ground truth", "gt", None), ("DA3-GIANT", "da3_giant", None),
+        ("TinyViT", "tinyvit", None), ("RepViT", "repvit", None), ("FastViT", "fastvit", None)]
 
 
 def tile_path(folder: str, prefix: str | None, scene: str, frame: int) -> Path:
     if folder == "inputs":
-        return RES / "inputs" / f"scene{scene}_frame{frame:02d}.png"
-    return RES / folder / "vis" / f"{prefix}_scene{scene}_frame{frame:02d}.png"
+        return RES / "inputs" / f"{scene}_{frame}.jpg"
+    return RES / folder / "depthmaps" / f"{scene}_{frame}.png"
 
 
 def vertical_text(text: str, font, side: str, fill="black"):

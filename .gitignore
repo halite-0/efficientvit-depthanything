@@ -9,3 +9,6 @@ __pycache__/
 *.pyc
 runs/*/last.pt
 runs/archive/
+
+# old fisheye-protocol results and deliverables, kept locally only
+archive/

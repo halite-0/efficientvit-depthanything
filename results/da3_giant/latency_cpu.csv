@@ -1,6 +1,0 @@
-model,n_views,forward_ms,per_image_ms,backbone_ms,head_ms,statistic
-da3_giant,1,13859.0,13859.0,12224.5,1614.5,"scene 400, 1 timed run"
-da3_giant,2,27847.0,13923.5,25808.4,1999.4,"scene 400, 1 timed run"
-da3_giant,4,63619.8,15905.0,59796.2,3768.4,"scene 400, 1 timed run"
-da3_giant,8,150078.7,18759.8,142937.2,7123.5,"scene 400, 1 timed run"
-da3_giant,16,416691.5,26043.2,402575.8,14051.0,"scene 400, 1 timed run"
