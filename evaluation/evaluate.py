@@ -28,8 +28,9 @@ With --save-depth DIR, also saves each scene's depth maps as DIR/<scene>.npz:
     <comparison>_scale     per-image median scale factors, such as student_vs_gt_scale [20]
 In meters: student * student_vs_gt_scale[:, None, None]. Outside the fisheye
 image (gt == 0 at the corners) the predictions are not scored. It also saves
-DIR/previews/<scene>_<frame>.png (image | ground truth | DA3 | student) for
-picking report figures. Both contain ASE data, so keep them out of git.
+DIR/previews/teacher/ and DIR/previews/student/ with <scene>_<frame>.png (700x700
+blue-colormap depth maps) for picking report figures. Both contain ASE data, so
+keep them out of git.
 """
 
 from __future__ import annotations
@@ -70,23 +71,27 @@ def colorize(d: torch.Tensor, lo: float, hi: float, valid: torch.Tensor) -> np.n
 def save_previews(folder: Path, scene: int, frames: list, images: torch.Tensor, gt: torch.Tensor,
                   maps: dict, scales: dict, inside: torch.Tensor) -> None:
     """
-    One PNG per frame, student depth only (DA3-GIANT's when there is no student), 700x700.
+    One 700x700 PNG per frame and model, in folder/teacher/ (DA3-GIANT) and folder/student/.
 
-    The prediction is median-scaled to the ground truth and uses its color range
-    (2nd-98th percentile of the frame's valid depth), so every model's PNGs of a
-    frame share one scale. Ground truth and DA3 are in the .npz files.
+    Each prediction is median-scaled to the ground truth and uses its color range
+    (2nd-98th percentile of the frame's valid depth), so the teacher's and every
+    student's PNGs of a frame share one scale. Ground truth is in the .npz files.
     """
     from PIL import Image
-    folder.mkdir(parents=True, exist_ok=True)
-    name = "student" if "student" in maps else "teacher"
+    for name in ("teacher", "student"):
+        if name in maps:
+            (folder / name).mkdir(parents=True, exist_ok=True)
     for i, frame in enumerate(frames):
         g = gt[i]
         valid = g > 0
-        scale = scales[f"{name}_vs_gt"][i].item()
-        if int(valid.sum()) < 100 or not np.isfinite(scale):
+        if int(valid.sum()) < 100:
             continue
         lo, hi = torch.quantile(g[valid].float(), torch.tensor([0.02, 0.98])).tolist()
-        Image.fromarray(colorize(maps[name][i] * scale, lo, hi, inside)).save(folder / f"{scene}_{frame}.png")
+        for name in ("teacher", "student"):
+            scale = scales[f"{name}_vs_gt"][i].item()
+            if name in maps and np.isfinite(scale):
+                Image.fromarray(colorize(maps[name][i] * scale, lo, hi, inside)).save(
+                    folder / name / f"{scene}_{frame}.png")
 
 
 def main() -> None:
