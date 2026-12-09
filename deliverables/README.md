@@ -27,6 +27,6 @@ python deliverables/code/make_grids.py --select 400:11 403:14 405:0 406:16 407:0
 D=deliverables/without_efficientvit
 python deliverables/code/make_accuracy_csv.py --exclude efficientvit_b2 --out-dir $D/2_accuracy
 python deliverables/code/make_latency_plot.py --exclude efficientvit_b2 --out-dir $D/3_latency
-python deliverables/code/make_grids.py --exclude efficientvit --out-dir $D/1_grids --select 400:11 403:14 405:0 406:16 407:0 --tile 420 --transpose --name selected_grid_transposed
+python deliverables/code/make_grids.py --exclude efficientvit --out-dir $D/1_grids --select 400:11 405:0 406:16 407:0 --tile 420 --transpose --name selected_grid_transposed
 ```
-(the other grids use the same flags; `all_images_grid.png` here has a scale bar per row.)
+(the other grids use the same flags; this set's selected grids use four frames, (400, f11), (405, f00), (406, f16) and (407, f00), where the full set uses five. `all_images_grid.png` here has a scale bar per row.)
