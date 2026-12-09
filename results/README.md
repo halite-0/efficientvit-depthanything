@@ -1,5 +1,7 @@
 # Results: DA3 distillation, 4-way comparison (RepViT, TinyViT, FastViT students + DA3-GIANT teacher)
 
+**Newer results (standardized training and evaluation, 4 views, rectified pinhole input) are in [`standardized/`](standardized/README.md); the folders below are the older fisheye, 1-view comparison.**
+
 One folder per model, identical layout. Everything is rebuilt by `results/tools/build_results.py` (`import`, then `compare`).
 
 ```
