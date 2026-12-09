@@ -1,11 +1,12 @@
 """Deliverable 3: CPU latency vs view count (scene 400, frames 0..N-1 per forward pass; 700x700, fp32, 8 threads, encoder + depth-only head).
 Left: seconds per image; right: seconds for the whole N-view forward pass. One shared legend on the right; the N=16 values are labelled.
 DA3-GIANT is the teacher timed in RepViT's job (EPYC 9474F). Each student was timed in its own job.
-Source: results/latency_vs_views.csv   -> deliverables/3_latency/latency.png
+Source: results/latency_vs_views.csv   -> deliverables/3_latency/latency.png (+ a copy of the CSV, latency.csv)
 
   python deliverables/code/make_latency_plot.py
 """
 import csv
+import shutil
 from pathlib import Path
 
 import matplotlib
@@ -46,4 +47,5 @@ fig.tight_layout(rect=(0, 0.07, 0.79, 1))
 out = ROOT / "deliverables/3_latency"
 out.mkdir(parents=True, exist_ok=True)
 fig.savefig(out / "latency.png", dpi=140)
-print("wrote", out / "latency.png")
+shutil.copy(ROOT / "results/latency_vs_views.csv", out / "latency.csv")
+print("wrote", out / "latency.png", "and latency.csv")
