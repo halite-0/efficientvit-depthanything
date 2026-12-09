@@ -8,6 +8,7 @@ results/
   latency_vs_views.csv     CPU latency for N = 1, 2, 4, 8, 16 views (scene 400); timed_with = which job a row came from
   inputs/                  the 200 rectified 700x700 test images, <scene>_<frame>.jpg
   gt/depthmaps/            ground-truth depth, same colormap and range as the predictions
+  gt/depth_range.csv       per-frame color range in meters (lo_m, hi_m = ground truth 2nd-98th percentile), for the grids' depth scales
   da3_giant/depthmaps/     the teacher's depth maps
   repvit/  tinyvit/  fastvit/  efficientvit/
     per_image.csv          every image's AbsRel, RMSE, delta1 for student_vs_gt / student_vs_teacher / teacher_vs_gt
