@@ -33,6 +33,6 @@ Compare CPU times only between rows with the same `hardware` and `threads`. Deta
 
 **Depth maps for figures:** the accuracy job also saves all 200 depth maps to `consistent_depthmaps/<NAME>/` in the repo (git-ignored; set `DEPTH_DIR` to change). Copy them to your laptop with `scp -r <cluster>:<repo>/consistent_depthmaps/<NAME> consistent_depthmaps/`.
 - `<scene>.npz`: `frames`, `gt` (z-depth in m), and raw `teacher`/`student` maps (float16, [20, 700, 700]), plus per-image median scales (`student_vs_gt_scale`, ...). In meters: `student * student_vs_gt_scale[:, None, None]`.
-- `previews/<scene>_<frame>.png`: image | ground truth | DA3 | student. Predictions are median-scaled to the ground truth and share its color range. Use these to pick frames for figures.
+- `previews/teacher/` and `previews/student/` (`<scene>_<frame>.png`): 700x700 depth maps in the team's blue colormap, median-scaled to the ground truth and sharing its color range, so the two are directly comparable. Use these to pick frames for figures.
 
 Both contain ASE data and are large (~0.5 GB per model), so the folder is in `.gitignore`. Commit only the final figures.

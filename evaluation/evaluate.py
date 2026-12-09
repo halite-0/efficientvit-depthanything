@@ -28,8 +28,9 @@ With --save-depth DIR, also saves each scene's depth maps as DIR/<scene>.npz:
     <comparison>_scale     per-image median scale factors, such as student_vs_gt_scale [20]
 In meters: student * student_vs_gt_scale[:, None, None]. Outside the fisheye
 image (gt == 0 at the corners) the predictions are not scored. It also saves
-DIR/previews/<scene>_<frame>.png (image | ground truth | DA3 | student) for
-picking report figures. Both contain ASE data, so keep them out of git.
+DIR/previews/teacher/ and DIR/previews/student/ with <scene>_<frame>.png (700x700
+blue-colormap depth maps) for picking report figures. Both contain ASE data, so
+keep them out of git.
 """
 
 from __future__ import annotations
@@ -47,47 +48,50 @@ from evaluation.common import (COMPARISONS, FRAMES_PER_SCENE, METRICS, TestSet, 
                                load_models, parse_scenes, summarize, upsert_csv, view_groups)
 
 
-def colorize(d: torch.Tensor, lo: float, hi: float, valid: torch.Tensor, cmap) -> np.ndarray:
+# The team's depth colormap (as in distill/render_depth.py): near = light blue, far = dark navy.
+DEPTH_COLORS = np.array([[0xf3, 0xf9, 0xff], [0x9d, 0xc8, 0xf7], [0x33, 0x8c, 0xed],
+                         [0x17, 0x57, 0xac], [0x07, 0x1f, 0x42]], dtype=np.float64)
+INVALID_RGB = (0x9c, 0x9c, 0x9c)
+
+
+def colorize(d: torch.Tensor, lo: float, hi: float, valid: torch.Tensor) -> np.ndarray:
     """
-    Depth in meters -> uint8 RGB [H, W, 3] on a fixed lo..hi range; invalid pixels are black.
+    Depth in meters -> uint8 RGB [H, W, 3] on a fixed lo..hi range; invalid pixels are gray.
     """
-    t = ((d - lo) / (hi - lo)).clamp(0, 1).numpy()
-    rgb = cmap(t)[..., :3] if cmap is not None else np.repeat(t[..., None], 3, axis=-1)
-    rgb[~valid.numpy()] = 0
-    return (rgb * 255).astype(np.uint8)
+    t = ((d - lo) / (hi - lo)).clamp(0, 1).numpy().astype(np.float64)
+    pos = t * (len(DEPTH_COLORS) - 1)
+    i = np.minimum(pos.astype(int), len(DEPTH_COLORS) - 2)
+    frac = (pos - i)[..., None]
+    rgb = DEPTH_COLORS[i] * (1 - frac) + DEPTH_COLORS[i + 1] * frac
+    rgb = rgb.round().astype(np.uint8)
+    rgb[~valid.numpy()] = INVALID_RGB
+    return rgb
 
 
 def save_previews(folder: Path, scene: int, frames: list, images: torch.Tensor, gt: torch.Tensor,
                   maps: dict, scales: dict, inside: torch.Tensor) -> None:
     """
-    One PNG per frame for picking report figures: image | ground truth | DA3 | student.
+    One 700x700 PNG per frame and model, in folder/teacher/ (DA3-GIANT) and folder/student/.
 
-    Predictions are median-scaled to the ground truth and share its color range
-    (2nd-98th percentile of the frame's valid depth); half resolution (350 px).
+    Each prediction is median-scaled to the ground truth and uses its color range
+    (2nd-98th percentile of the frame's valid depth), so the teacher's and every
+    student's PNGs of a frame share one scale. Ground truth is in the .npz files.
     """
     from PIL import Image
-    from train.data import IMAGENET_MEAN, IMAGENET_STD
-    try:
-        from matplotlib import colormaps
-        cmap = colormaps["turbo"]
-    except ImportError:
-        cmap = None  # grayscale
-    folder.mkdir(parents=True, exist_ok=True)
+    for name in ("teacher", "student"):
+        if name in maps:
+            (folder / name).mkdir(parents=True, exist_ok=True)
     for i, frame in enumerate(frames):
         g = gt[i]
         valid = g > 0
         if int(valid.sum()) < 100:
             continue
         lo, hi = torch.quantile(g[valid].float(), torch.tensor([0.02, 0.98])).tolist()
-        rgb = (images[i] * IMAGENET_STD + IMAGENET_MEAN).clamp(0, 1).permute(1, 2, 0).numpy()
-        panels = [(rgb * 255).astype(np.uint8), colorize(g, lo, hi, valid, cmap)]
         for name in ("teacher", "student"):
             scale = scales[f"{name}_vs_gt"][i].item()
             if name in maps and np.isfinite(scale):
-                panels.append(colorize(maps[name][i] * scale, lo, hi, inside, cmap))
-        strip = Image.fromarray(np.concatenate(panels, axis=1))
-        strip = strip.resize((strip.width // 2, strip.height // 2), Image.BILINEAR)
-        strip.save(folder / f"{scene}_{frame}.png")
+                Image.fromarray(colorize(maps[name][i] * scale, lo, hi, inside)).save(
+                    folder / name / f"{scene}_{frame}.png")
 
 
 def main() -> None:
