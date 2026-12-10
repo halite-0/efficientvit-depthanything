@@ -20,7 +20,12 @@ from __future__ import annotations
 import argparse
 import sys
 import time
+import types
 from pathlib import Path
+
+# DA3 imports pycolmap at load time but only uses it for COLMAP export. pycolmap ships its own libomp, which
+# aborts on macOS next to torch's ("OMP: Error #15"), so the demo never loads the real one.
+sys.modules["pycolmap"] = types.ModuleType("pycolmap")
 
 import numpy as np
 import torch
