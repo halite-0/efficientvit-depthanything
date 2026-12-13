@@ -109,6 +109,60 @@ def make_head_depth_only(head):
 
 
 
+def make_head_fast(head, bf16: bool = True, channels_last: bool = True, compile: bool = False):
+    """Depth-only head for inference with two independent options (both on by default). Patches `head` in place.
+
+    bf16: run the head under bf16 autocast. channels_last: channels-last conv weights and activations.
+    compile: torch.compile the head in place (needs a C++ compiler; the first call per input shape takes 10-40 s to compile).
+
+    The last 1x1 conv and the output activations stay in fp32: depth is exp(logit), so bf16 there would cost precision.
+    The head turns autocast on itself, so it also applies when the caller (head_depth, DA3Net) has it off.
+    """
+    import types
+    from depth_anything_3.model.dualdpt import create_uv_grid, custom_interpolate, position_grid_to_embed
+
+    def _add_pos_embed(self, x, W, H, ratio=0.1):
+        # built in fp32 (a bf16 coordinate grid is too coarse), then cast; broadcasts over the batch
+        _, C, h, w = x.shape
+        pe = create_uv_grid(w, h, aspect_ratio=W / H, dtype=torch.float32, device=x.device)
+        pe = position_grid_to_embed(pe, C) * ratio
+        pe = pe.permute(2, 0, 1)[None].to(x.dtype)
+        return x + (pe if channels_last else pe.contiguous())   # same layout as x
+
+    def _forward_impl(self, feats, H, W, patch_start_idx):
+        B, _, C = feats[0].shape
+        ph, pw = H // self.patch_size, W // self.patch_size
+        with torch.autocast(device_type=feats[0].device.type, dtype=torch.bfloat16, enabled=bf16):
+            resized = []
+            for stage_idx, take_idx in enumerate(self.intermediate_layer_idx):
+                x = self.norm(feats[take_idx][:, patch_start_idx:])
+                x = x.reshape(B, ph, pw, C).permute(0, 3, 1, 2).contiguous(
+                    memory_format=torch.channels_last if channels_last else torch.contiguous_format)
+                x = self.projects[stage_idx](x)
+                if self.pos_embed:
+                    x = self._add_pos_embed(x, W, H)
+                resized.append(self.resize_layers[stage_idx](x))
+            fused, _ = self._fuse(resized)
+            fused = custom_interpolate(fused, (int(ph * self.patch_size / self.down_ratio),
+                                               int(pw * self.patch_size / self.down_ratio)),
+                                       mode="bilinear", align_corners=True)
+            if self.pos_embed:
+                fused = self._add_pos_embed(fused, W, H)
+            hidden = self.scratch.output_conv2[:-1](fused)
+        with torch.autocast(device_type=hidden.device.type, enabled=False):
+            fmap = self.scratch.output_conv2[-1](hidden.float()).permute(0, 2, 3, 1)
+            return {self.head_main: self._apply_activation_single(fmap[..., :-1], self.activation).squeeze(-1),
+                    f"{self.head_main}_conf": self._apply_activation_single(fmap[..., -1], self.conf_activation)}
+
+    make_head_depth_only(head)          # same fusion without the ray branch
+    head.to(memory_format=torch.channels_last if channels_last else torch.contiguous_format)
+    head._add_pos_embed = types.MethodType(_add_pos_embed, head)
+    head._forward_impl = types.MethodType(_forward_impl, head)
+    if compile:
+        head.compile()                  # in place, so callers that ignore the return value still get it
+    return head
+
+
 def head_depth(net: nn.Module, feats, H: int, W: int) -> torch.Tensor:
     """Depth [B, S, H, W] from DA3's frozen depth head on 4 x (patch, camera) features. Gradients flow back into `feats`.
     Like DA3's own forward, the head runs with autocast off (fp32)."""
