@@ -89,7 +89,7 @@ When merging them, keep the union of rows: one `DA3-GIANT teacher_vs_gt` accurac
 latency DA3-GIANT row, since each belongs to the sweep that ran on its own CPU.
 
 ## Demo: any student vs DA3-GIANT on a laptop
-**Recording:** [screen recording of the demo on a laptop](https://drive.google.com/REPLACE_WITH_LINK) (Google Drive), shown with
+**Recording:** [screen recording of the demo on a laptop]([https://drive.google.com/REPLACE_WITH_LINK](https://drive.google.com/file/d/1DGic8gARBEzX2teDAdleTVF8Pet8ragq/view?usp=sharing)) (Google Drive), shown with
 TinyViT. It shows what the script below does when run on your own machine: take a webcam photo, run a student and DA3-GIANT
 on the CPU, and compare the depth maps and times side by side.
 
