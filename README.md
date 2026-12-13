@@ -7,7 +7,7 @@ DA3's depth head is kept frozen and shared, so student and teacher differ only i
 
 Four students were trained with one recipe and scored with one evaluation: **RepViT-M2.3, TinyViT-21M, FastViT-SA24
 and EfficientViT-B2**. `main` holds the shared code, the combined figures and tables (`deliverables/`) and a laptop demo;
-each student's raw results live on its own branch (see [Branches](#branches)).
+each student's raw results live on its own branch, and all four are combined on `results-consolidation` (see [Branches](#branches)).
 
 ## What is on `main`
 | Folder | What | Docs |
@@ -45,7 +45,8 @@ All commands from the repo root; details and settings are in the two folder READ
    `results/eval/<NAME>/` (`summary.json`, `per_image.csv`, `depthmaps/`). Commit those on your branch.
 
 ## Results (standardized recipe, as committed on each branch)
-The same numbers, plus figures, are in [`deliverables/`](deliverables/README.md) (`2_accuracy/accuracy.csv`, `3_latency/latency.png`).
+The same numbers, plus figures, are in [`deliverables/`](deliverables/README.md) (`2_accuracy/accuracy.csv`, `3_latency/latency.png`),
+built from the combined `results/` on the `results-consolidation` branch.
 
 Accuracy: 200 test images in 4-view groups, per-image median scaling, mean with a 95% interval from resampling scenes.
 
@@ -83,18 +84,30 @@ Each teammate works on their own branch; `main` gets the shared code. Pull a bra
 | `fastvit` | gracewang | FastViT-SA24 results: `results/accuracy_4views.csv`, `results/latency_vs_views.csv`, `results/eval/fastvit_sa24/` | Same layout as above |
 | `RepViT` | joycequ | RepViT-M2.3 results: `results/accuracy_4views.csv`, `results/latency_vs_views.csv`, `results/eval/repvit_m2_3/` | Same layout as above |
 | `efficientvit` | halite-0 | EfficientViT-B2 results: `efficientvit_unified/results/accuracy_4views.csv`, `latency_vs_views.csv`, `eval/efficientvit_b2/` | Note the `efficientvit_unified/` prefix |
+| `results-consolidation` | joycequ | All four students and DA3-GIANT in one layout: `results/accuracy_4views.csv`, `results/latency_vs_views.csv` (`timed_with` = which job a row came from), `results/<model>/` (`per_image.csv`, `summary.json`, `depthmaps/`), the rectified test inputs and ground-truth depth maps; `deliverables/without_efficientvit/` | The source of `deliverables/`; see `results/README.md` there |
 
-**Combining the CSVs:** every branch has its own copy of `results/accuracy_4views.csv` and `results/latency_vs_views.csv`.
-When merging them, keep the union of rows: one `DA3-GIANT teacher_vs_gt` accuracy row (identical on all branches), but keep each
+**Weights:** each student's trained checkpoint (`best.pt`, the one scored above) belongs on that student's own branch, tracked
+with Git LFS (never on `main`), so the evaluation and the demo can be rerun without training. Run `git lfs install` once, then
+`git lfs pull` on the branch to download the real files. Committed so far:
+
+| Student | Branch | Checkpoint |
+|---|---|---|
+| FastViT-SA24 | `fastvit` | `weights/fastvit_sa24/best.pt` |
+| EfficientViT-B2 | `efficientvit` | `efficientvit_unified/weights_unified/efficientvit/best.pt` |
+| TinyViT-21M | `tinyvit-stage1` | `tinyvit/weights/best.pt` |
+| RepViT-M2.3 | `RepViT` | not yet committed (`final.pt`) |
+
+**Combining the CSVs:** every student branch has its own copy of `results/accuracy_4views.csv` and `results/latency_vs_views.csv`;
+`results-consolidation` already holds the merged tables. When merging them, keep the union of rows: one `DA3-GIANT teacher_vs_gt` accuracy row (identical on all branches), but keep each
 latency DA3-GIANT row, since each belongs to the sweep that ran on its own CPU.
 
 ## Demo: any student vs DA3-GIANT on a laptop
-**Recording:** [screen recording of the demo on a laptop]([https://drive.google.com/REPLACE_WITH_LINK](https://drive.google.com/file/d/1DGic8gARBEzX2teDAdleTVF8Pet8ragq/view?usp=sharing)) (Google Drive), shown with
+**Recording:** [screen recording of the demo on a laptop](https://drive.google.com/file/d/1DGic8gARBEzX2teDAdleTVF8Pet8ragq/view?usp=sharing) (Google Drive), shown with
 TinyViT. It shows what the script below does when run on your own machine: take a webcam photo, run a student and DA3-GIANT
 on the CPU, and compare the depth maps and times side by side.
 
 **Run it yourself** (from the repo root). `demo/live_demo.py` takes any student checkpoint from `train/` (RepViT, TinyViT,
-FastViT or EfficientViT `best.pt`); DA3-GIANT is downloaded from Hugging Face on first use (~5 GB):
+FastViT or EfficientViT `best.pt`, from that student's branch, see [Weights](#branches)); DA3-GIANT is downloaded from Hugging Face on first use (~5 GB):
 ```bash
 pip install "moviepy<2" plyfile trimesh e3nn evo pillow_heif opencv-python timm
 PYTHONPATH=. python demo/live_demo.py --ckpt best.pt --camera        # webcam: SPACE = capture + run, q = quit
@@ -114,7 +127,8 @@ PYTHONPATH=. python demo/live_demo.py --ckpt best.pt --image photo.jpg
   speed up much more than the students, so the measured speedup is smaller (~3-4x on an Apple laptop vs ~9x for one view on the cluster).
 
 ## Things to know
-- Do not commit checkpoints (`.pt`), `.npz` depth dumps or raw ASE data; the repository is public and ASE data is not ours to redistribute.
+- Checkpoints (`.pt`) go only on their student's branch, through Git LFS (see [Branches](#branches)). Do not commit `.npz` depth dumps
+  or raw ASE data anywhere; the repository is public and ASE data is not ours to redistribute.
 - Test scenes 400-409 are never used for training, validation or model selection.
 - The students predict relative depth (like DA3); all metrics median-scale each prediction first.
 - Pose and camera rays are not distilled; only depth through DA3's head is meaningful.
